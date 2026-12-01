@@ -271,9 +271,9 @@ const inputsAreValid = () => {
   return (
     <div className='page__content'>
       <div className='page__component'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <Alert
           className="sticky-alert"
           show={dismissCountDown > 0}
@@ -352,7 +352,7 @@ const inputsAreValid = () => {
           }
           
         {(canEdit && canCreate)
-          ? <section className='page__section'>
+          ? <div className='page__section'>
           <Link className={'button button--cancel button__animation--md button__arrow button__arrow--md button__animation button--secondary'}
           to={'/questions'} id='cancelButton' aria-label="cancel question editing">
               Cancel
@@ -361,7 +361,7 @@ const inputsAreValid = () => {
           onClick={handleSubmit} aria-label="submit your questions">
               Submit
           </button>
-        </section>
+        </div>
           : null}
         </div>
       </div>

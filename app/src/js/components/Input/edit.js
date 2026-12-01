@@ -207,9 +207,9 @@ class Questions extends React.Component {
 
     return (
       <div className="page__component">
-        <section className="page__section page__section__controls">
+        <div className="page__section page__section__controls">
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <div className='heading__wrapper--border'>
           <h2 className='heading--medium heading--shared-content with-description'>{inputId ? 'Edit Input' : 'Add Input'}</h2>
         </div>

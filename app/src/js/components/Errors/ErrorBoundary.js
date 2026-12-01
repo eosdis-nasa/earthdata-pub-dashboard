@@ -84,7 +84,7 @@ class ErrorBoundary extends Component {
 
     if (hasError) {
       return (
-        <div id="main-content" className="crash-screen" role="alert" tabIndex={-1}>
+        <main id="main-content" className="crash-screen" role="alert" tabIndex={-1}>
           <div className="crash-screen__card">
           <div className="crash-screen__brand">
             <img src={mainLogo} alt="" />
@@ -128,7 +128,7 @@ class ErrorBoundary extends Component {
             </div>
           )}
           </div>
-        </div>
+        </main>
       );
     }
 

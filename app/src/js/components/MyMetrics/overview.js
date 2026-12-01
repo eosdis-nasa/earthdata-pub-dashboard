@@ -317,9 +317,9 @@ const formatDuration = (start, end) => {
 
 return (
   <div className='page__component'>
-    <section className='page__section page__section__controls'>
+    <div className='page__section page__section__controls'>
       <Breadcrumbs config={[{ label: 'Dashboard Home', href: '/' }, { label: 'My Metrics', active: true }]} />
-    </section>
+    </div>
 
     {loading ? (
           <Loading />

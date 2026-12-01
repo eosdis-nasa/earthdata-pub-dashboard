@@ -179,9 +179,9 @@ class ActionRequestsOverview extends React.Component {
       const query = this.generateQuery(list);
       return (
         <div className='page__component'>
-          <section className='page__section page__section__controls'>
+          <div className='page__section page__section__controls'>
             <Breadcrumbs config={breadcrumbConfig} />
-          </section>
+          </div>
           <section className='page__section page__section__header-wrapper'>
             <div className='page__section__header'>
               <h2 className='heading--large heading--shared-content with-description '>

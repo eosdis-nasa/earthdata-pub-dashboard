@@ -255,9 +255,9 @@ class WorkflowsOverview extends React.Component {
 
     return (
       <div className='page__component'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <section className='page__section page__section__header-wrapper'>
           <div className='page__section__header'>
             <h2 className='heading--large heading--shared-content with-description '>{strings.workflow_overview}</h2>
@@ -275,7 +275,7 @@ class WorkflowsOverview extends React.Component {
             <h2 className='heading--medium heading--shared-content with-description'>{strings.all_workflows} <span className='num--title'>{workflows.list.data.length}</span></h2>
           </div>
         </section>
-        <section className='page__section'>
+        <div className='page__section'>
           <div>
             {canRead && <List
               list={workflows.list}
@@ -291,7 +291,7 @@ class WorkflowsOverview extends React.Component {
             </List>}
           </div>
           { requestId && canReassign
-            ? <section className='page__section'>
+            ? <div className='page__section'>
               <button
                 className={'button button--cancel button__animation--md button__arrow button__arrow--md button__animation button--secondary'}
                 id="cancelButton"
@@ -302,9 +302,9 @@ class WorkflowsOverview extends React.Component {
                     aria-label="select workflow">
                 Select
               </Link>
-            </section>
+            </div>
             : null }
-        </section>
+        </div>
         <Modal show={this.state.showConfirmPopup} onHide={this.closeConfirmPopup} className="custom-modal">
         <Modal.Header closeButton>
           <Modal.Title>Confirm Edit Workflow</Modal.Title>

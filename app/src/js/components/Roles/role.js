@@ -64,14 +64,14 @@ class Roles extends React.Component {
 
     return (
       <div className='page__component'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <h2 className='heading--large heading--shared-content with-description '>
           Role Overview
         </h2>
         <br /><br />
-        <section className='page__section'>
+        <div className='page__section'>
           { record.inflight
             ? <Loading />
             : record.error
@@ -88,7 +88,7 @@ class Roles extends React.Component {
                 </div>
                 : null
           }
-        </section>
+        </div>
       </div>
     );
   }

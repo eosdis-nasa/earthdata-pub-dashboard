@@ -80,9 +80,9 @@ class InputOverview extends React.Component {
 
     return (
       <div className='page__component'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <section className='page__section page__section__header-wrapper'>
           { record.inflight && <Loading /> }
           { record.error

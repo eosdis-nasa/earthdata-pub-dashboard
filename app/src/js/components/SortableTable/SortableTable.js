@@ -186,6 +186,7 @@ const SortableTable = ({
           pageIndex={pageIndex}
           pageSize={pageSize}
         />
+        <div className='table-scroll'>
         <div className='table' {...getTableProps()} role="table">
           <div className='thead' role="rowgroup">
             {headerGroups.map(headerGroup => (
@@ -245,6 +246,7 @@ const SortableTable = ({
               );
             })}
           </div>
+        </div>
         </div>
         <PaginationTableFooter
           canPreviousPage={canPreviousPage}
