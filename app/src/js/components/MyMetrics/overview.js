@@ -8,6 +8,7 @@ import {
 } from 'recharts';
 import { listRequests, listCloudMetrics, listInactiveRequests } from '../../actions';
 import Breadcrumbs from '../Breadcrumbs/Breadcrumbs';
+import Loading from '../LoadingIndicator/loading-indicator';
 import { daacOptionNames } from '../../selectors';
 import './chart.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -316,12 +317,12 @@ const formatDuration = (start, end) => {
 
 return (
   <div className='page__component'>
-    <section className='page__section page__section__controls'>
+    <div className='page__section page__section__controls'>
       <Breadcrumbs config={[{ label: 'Dashboard Home', href: '/' }, { label: 'My Metrics', active: true }]} />
-    </section>
+    </div>
 
     {loading ? (
-          <div className="loading-spinner">Loading Metrics...</div>
+          <Loading />
         ) : (
               <div className="metrics-overview-wrapper">
       {/* ===== Total Count ===== */}

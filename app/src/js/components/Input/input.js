@@ -14,7 +14,7 @@ import Breadcrumbs from '../Breadcrumbs/Breadcrumbs';
 function Question ({ title, version, text, help, inputs }) {
   return (
     <div>
-      <h1>Title: {title}</h1>
+      <h2>Title: {title}</h2>
       <h2>Version: {version}</h2>
       <h3>Text: {text}</h3>
       <h3>Help: {help}</h3>
@@ -80,9 +80,9 @@ class InputOverview extends React.Component {
 
     return (
       <div className='page__component'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <section className='page__section page__section__header-wrapper'>
           { record.inflight && <Loading /> }
           { record.error

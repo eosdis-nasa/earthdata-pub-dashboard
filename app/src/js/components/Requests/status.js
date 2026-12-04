@@ -179,14 +179,14 @@ class ActionRequestsOverview extends React.Component {
       const query = this.generateQuery(list);
       return (
         <div className='page__component'>
-          <section className='page__section page__section__controls'>
+          <div className='page__section page__section__controls'>
             <Breadcrumbs config={breadcrumbConfig} />
-          </section>
+          </div>
           <section className='page__section page__section__header-wrapper'>
             <div className='page__section__header'>
-              <h1 className='heading--large heading--shared-content with-description '>
+              <h2 className='heading--large heading--shared-content with-description '>
                 {displayCaseView}
-              </h1>
+              </h2>
               {lastUpdated(queriedAt)}
             </div>
           </section>
@@ -220,7 +220,7 @@ class ActionRequestsOverview extends React.Component {
         </div>
       );
     }
-    return null;
+    return <Loading />;
   }
 }
 

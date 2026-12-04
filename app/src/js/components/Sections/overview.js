@@ -51,14 +51,14 @@ class SectionsOverview extends React.Component {
 
     return (
       <div className='page__component sections-overview'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <section className='page__section page__section__header-wrapper'>
           <div className='page__section__header'>
-            <h1 className='heading--large heading--shared-content with-description '>
+            <h2 className='heading--large heading--shared-content with-description '>
               Sections Overview
-            </h1>
+            </h2>
             {queriedAt ? lastUpdated(queriedAt) : null}
           </div>
         </section>
@@ -80,7 +80,7 @@ class SectionsOverview extends React.Component {
             )}
           </div>
         </section>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <div>
             {!canRead || loading ? (
               <Loading />
@@ -96,7 +96,7 @@ class SectionsOverview extends React.Component {
               />
             )}
           </div>
-        </section>
+        </div>
       </div>
     );
   }

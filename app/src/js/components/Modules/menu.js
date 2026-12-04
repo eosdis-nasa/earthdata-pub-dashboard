@@ -20,9 +20,9 @@ const ModulesMenu = ({ dispatch, modules }) => {
   return (
     <div className='page__content--shortened'>
       <div className='page__component'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <section className='page__section'>
           <div className='heading__wrapper--border'>
             <h2 className='heading--medium heading--shared-content with-description'>Modules <span className='num--title'>{modules.list.data.length}</span></h2>
@@ -31,7 +31,7 @@ const ModulesMenu = ({ dispatch, modules }) => {
             <ul>
               { modules.list.data.map(module => (
                 <li key={module.id}>
-                  <Link to={`/modules/${module.short_name}`} aria-label="View your modules" title="View your modules">
+                  <Link to={`/modules/${module.short_name}`} title="View your modules">
                     {module.long_name}
                   </Link>
                 </li>

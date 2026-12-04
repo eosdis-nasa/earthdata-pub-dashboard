@@ -131,7 +131,7 @@ class ApprovalStep extends React.Component {
     const tableColumns = [
       {
         Header: 'Name',
-        accessor: row => <Link to={`/forms/id/${row.id}?requestId=${request.id}`} aria-label="View your form details">{row.long_name}</Link>,
+        accessor: row => <Link to={`/forms/id/${row.id}?requestId=${request.id}`}>{row.long_name}</Link>,
         id: 'long_name'
       },
       {
@@ -142,11 +142,11 @@ class ApprovalStep extends React.Component {
     ];
     return (
       <div className='page__component'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <section className='page__section'>
-          <h1 className='heading--large heading--shared-content with-description width--three-quarters'>{requestId}</h1>
+          <h2 className='heading--large heading--shared-content with-description width--three-quarters'>{requestId}</h2>
           {request && lastUpdated(request.last_change, 'Updated')}
           {request
             ? <dl className='status--process'>

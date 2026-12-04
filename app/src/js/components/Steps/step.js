@@ -14,7 +14,7 @@ import Breadcrumbs from '../Breadcrumbs/Breadcrumbs';
 function Step ({ step_id, step_name, step_status_label, type, action_id, form_id, service_id }) {
   return (
     <div>
-      <h1>ID: {step_id}</h1>
+      <h2>ID: {step_id}</h2>
       <h2>Name: {step_name}</h2>
       <h3>Status Label: {step_status_label}</h3>
       <h3>Type: {type}</h3>
@@ -63,9 +63,9 @@ class StepOverview extends React.Component {
 
     return (
       <div className='page__component'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <section className='page__section page__section__header-wrapper'>
           { record.inflight && <Loading /> }
           { record.error

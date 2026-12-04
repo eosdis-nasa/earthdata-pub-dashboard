@@ -1,8 +1,18 @@
+.table--wrapper,
+.table--wrapper form {
+  max-width: 100%;
+  min-width: 0;
+}
 .table--wrapper {
-  overflow-x: scroll;
   border-radius: 8px 8px 0px 0px;
   /*border: 1px solid #ECEAEA;
   box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.08);*/
+}
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
 }
 div.th {
   background-color: $ocean-blue
@@ -29,6 +39,9 @@ div.th {
   }
 
   .thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
     background-color: $ocean-blue;
     .th {
       color: $white;
@@ -42,21 +55,49 @@ div.th {
     min-width: fit-content;
     .tr {
       border-bottom: 1px solid $lightest-grey;
+      background-color: $background-white;
+      &:nth-child(odd) {
+        background-color: darken($background-white, 2%);
+      }
       .td {
         font-size: .86em;
         padding: 1em 2em;
         vertical-align: middle;
         overflow: hidden;
         text-overflow: ellipsis;
+        background-color: inherit;
+        &:has(.next-action-cell) {
+          overflow: visible;
+          text-overflow: unset;
+        }
+        .next-action-cell {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          gap: 8px;
+          width: auto;
+        }
+        .next-action-cell__label {
+          flex: 0 1 auto;
+          min-width: 0;
+        }
+        .next-action-cell__label .button {
+          white-space: normal;
+          height: auto;
+          line-height: 1.3;
+        }
+        .next-action-info {
+          flex: 0 0 auto;
+          padding: 0;
+          background: none;
+          line-height: 1;
+        }
         /*&:first-of-type {
           padding: 1em 0 1em 2em;
         }*/
       }
       .table__main-asset {
         font-weight: $base-font-semibold;
-      }
-      &:nth-child(odd) {
-        background-color: darken($background-white, 2%);
       }
     }
   }
@@ -323,7 +364,7 @@ div.th {
     display: inline-block;
     margin: 0 .4em;
   }
-  a, a:visited {
+  a, a:visited, button {
     color: $lighter-grey;
     transition: all 0.3s ease 0s;
     -webkit-transition: all 0.3s;
@@ -377,7 +418,8 @@ div.th {
     color: darken($lightest-grey, 45%);
     text-decoration: none;
   }
-  .pagination__link--active a, .pagination__link--active a:visited {
+  .pagination__link--active a, .pagination__link--active a:visited,
+  .pagination__link--active button {
     color: $ocean-blue;
     font-weight: $base-font-semibold;
     border-bottom: 2px solid $ocean-blue;

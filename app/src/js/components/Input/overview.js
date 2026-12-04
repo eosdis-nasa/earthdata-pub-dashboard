@@ -51,12 +51,12 @@ class InputsOverview extends React.Component {
     const { queriedAt } = list.meta;
     return (
       <div className='page__component questions-overview'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <section className='page__section page__section__header-wrapper'>
           <div className='page__section__header'>
-            <h1 className='heading--large heading--shared-content with-description '>{strings.input_overview}</h1>
+            <h2 className='heading--large heading--shared-content with-description '>{strings.input_overview}</h2>
             {list.meta ? lastUpdated(queriedAt) : null}
           </div>
         </section>
@@ -71,7 +71,7 @@ class InputsOverview extends React.Component {
               : null}
           </div>
         </section>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <div>
           {!list
             ? <Loading />
@@ -87,7 +87,7 @@ class InputsOverview extends React.Component {
               </List>
           }
           </div>
-        </section>
+        </div>
       </div>
     );
   }

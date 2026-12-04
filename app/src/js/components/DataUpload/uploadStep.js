@@ -75,9 +75,9 @@ const UploadStep = ({ privileges, location, history}) => {
 
   return (
     <div className='page__component'>
-      <section className='page__section page__section__controls'>
+      <div className='page__section page__section__controls'>
         <Breadcrumbs config={breadcrumbConfig} />
-      </section>
+      </div>
       <Alert
         className="sticky-alert"
         show={dismissCountDown > 0}

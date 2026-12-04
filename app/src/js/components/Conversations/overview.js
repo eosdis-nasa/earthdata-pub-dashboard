@@ -53,12 +53,12 @@ const ConversationOverview = ({ dispatch, conversations }) => {
   return (
     <div className='page__content--shortened'>
       <div className='page__component'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <section className='page__section page__section__header-wrapper'>
           <div className='page__section__header'>
-            <h1 className='heading--large heading--shared-content with-description '>{strings.conversation_overview}</h1>
+            <h2 className='heading--large heading--shared-content with-description '>{strings.conversation_overview}</h2>
             {lastUpdated(queriedAt)}
           </div>
         </section>

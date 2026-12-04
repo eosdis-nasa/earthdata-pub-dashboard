@@ -23,7 +23,6 @@ import { AddAttachmentButton, DisplayAttachmentButton } from './attachment';
 
 const textRef = React.createRef();
 const Conversation = ({ dispatch, conversation, privileges, match, user }) => {
-  const current_user_id = JSON.parse(window.localStorage.getItem('auth-user')).id;
   const { conversationId } = match.params;
   const [showSearch, setShowSearch] = useState(false);
   const [level, setLevel] = useState(false);
@@ -45,7 +44,9 @@ const Conversation = ({ dispatch, conversation, privileges, match, user }) => {
     const newData = await dispatch(getConversation(conversationId, lvl));
     if(newData?.data?.notes) setDisplayNotes(newData?.data?.notes);
   };
-  const { data, inflight, meta } = conversation;
+  const data = conversation?.data || {};
+  const inflight = conversation?.inflight;
+  const meta = conversation?.meta || {};
   const { subject, notes = [], participants = [] } = data;
   const { queriedAt } = meta;
   const { canReply, canAddUser, canRemoveUser } = notePrivileges(privileges);
@@ -295,14 +296,14 @@ const checkForUpdates = async (retryCount = 0) => {
   return (
     <div className='page__content--shortened'>
       <div className='page__component'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <section className='page__section page__section__header-wrapper'>
           <div className='page__section__header'>
-            <h1 className='heading--large heading--shared-content with-description '>
+            <h2 className='heading--large heading--shared-content with-description '>
               Conversation: {subject}
-            </h1>
+            </h2>
             {lastUpdated(queriedAt)}
           </div>
           <div className="filter_buttons_div">
@@ -324,7 +325,7 @@ const checkForUpdates = async (retryCount = 0) => {
         {showSearch && <SearchModal {...searchOptions} />}
         { inflight && <LoadingOverlay /> }
         { notes &&
-          <section className='page__section flex__row'>
+          <div className='page__section flex__row'>
             <section className='page__section flex__item--grow-1'>
               <div className='heading__wrapper--border'>
                 <h2 className='heading--medium heading--shared-content with-description'>
@@ -428,7 +429,7 @@ const checkForUpdates = async (retryCount = 0) => {
                 }
               </div>
             </section>
-          </section>
+          </div>
         }
       </div>
     </div>
