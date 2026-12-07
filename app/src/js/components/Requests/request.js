@@ -403,7 +403,7 @@ class RequestOverview extends React.Component {
       },
       {
         label: 'Communication',
-        accessor: conversationId => <Link to={`/conversations/id/${conversationId}`}>{conversationId ? 'Conversation' : null}</Link>,
+        accessor: (conversationId) => conversationId ? <Link to={`/conversations/id/${conversationId}`}>Conversation</Link> : null,
         property: 'conversation_id'
       }
     ];
@@ -433,9 +433,9 @@ class RequestOverview extends React.Component {
     ];
     return (
       <div className='page__component'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
 
         <section className='page__section'>
           <h2 className='heading--large heading--shared-content with-description width--three-quarters'>{requestId}</h2>

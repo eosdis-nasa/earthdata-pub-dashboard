@@ -49,35 +49,27 @@ const NextActionCell = ({ value, row, workflowId }) => {
         </div>
       )}
 
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        width: value === 'Completed' ? '50%' : '100%'
-      }}>
-        <div style={{ flex: '1 1 auto', minWidth: 0 }}>
+      <div className="next-action-cell">
+        <div className="next-action-cell__label">
           {value}
         </div>
-        <div style={{ flex: '0 0 auto', width: '12px', textAlign: 'center' }}>
-          <button
-            type="button"
-            onClick={handleShowInfo}
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: '1rem',
-              padding: 0,
-              width: '100%',
-              lineHeight: 1,
-              marginLeft: '10px'
-            }}
-            aria-label="More info about this action"
-            title="Workflow information"
-          >
-            <i className="fas fa-info-circle"></i>
-          </button>
-        </div>
+        <button
+          type="button"
+          className="next-action-info"
+          onClick={handleShowInfo}
+          style={{
+            background: 'none',
+            border: 'none',
+            cursor: 'pointer',
+            fontSize: '1rem',
+            lineHeight: 1,
+            color: '#206EA7'
+          }}
+          aria-label="More info about this action"
+          title="Workflow information"
+        >
+          <i className="fas fa-info-circle" aria-hidden="true"></i>
+        </button>
 
         {showInfo && (
           <PopupInfoModal

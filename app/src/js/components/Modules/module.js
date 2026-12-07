@@ -36,10 +36,10 @@ const Module = ({ dispatch, modules, match }) => {
   return (
     <div ref={pageRef} className='page__content--shortened'>
       <div className='page__component'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
-        <section className='page__section'>
+        </div>
+        <div className='page__section'>
           <iframe
             title={iframeRef}
             ref={iframeRef}
@@ -48,7 +48,7 @@ const Module = ({ dispatch, modules, match }) => {
           >
 
           </iframe>
-        </section>
+        </div>
       </div>
     </div>
   );

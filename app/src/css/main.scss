@@ -157,6 +157,13 @@
 .page__forms .page__content--shortened {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.page__content--shortened .page__component {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .brand-loading {

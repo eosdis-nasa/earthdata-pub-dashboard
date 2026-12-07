@@ -168,7 +168,7 @@ export const requestMiddleware = ({ dispatch, getState }) => next => action => {
       .then((response) => {
         const statusCode = +response.statusCode;
         const errorCode = errorCodeFromResponse(response);
-        if (statusCode >= 500 || errorCode >= 500) {
+        if ((statusCode >= 500 || errorCode >= 500) && !inside508Check()) {
           sendToErrorPage(referenceFromResponse(response) || createErrorReferenceId());
           return;
         }

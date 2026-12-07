@@ -106,16 +106,16 @@ class Workflows extends React.Component {
   const stepsList = this.props.steps?.list?.data || null;
     return (
             <div className='page__component'>
-                <section className='page__section page__section__controls'>
+                <div className='page__section page__section__controls'>
                     <Breadcrumbs config={breadcrumbConfig} />
-                </section>
+                </div>
                 <section className='page__section'>
                   <div className='heading__wrapper--border'>
                     <h2 className='heading--medium heading--shared-content with-description'>{record.data ? 'Workflow Overview' : 'Add Workflow'}</h2>
                   </div>
                 </section>
-                <section className='page__section'>
-                    { record.inflight
+                <div className='page__section'>
+                    { record.inflight}
                       ? <Loading />
                       : record.error
                         ? <ErrorReport report={record.error} />
@@ -133,8 +133,8 @@ class Workflows extends React.Component {
                                 </div>
                           : null
                     }
-                </section>
-                <section className='page__section'>
+                </div>
+                <div className='page__section'>
                   <button
                     className={'button button--cancel button__animation--md button__arrow button__arrow--md button__animation button--secondary'}
                     id="cancelButton"
@@ -145,7 +145,7 @@ class Workflows extends React.Component {
                   onClick={this.handleSubmit} aria-label="submit your workflows">
                       Submit
                   </button>
-                </section>
+                </div>
             </div>
     );
   }

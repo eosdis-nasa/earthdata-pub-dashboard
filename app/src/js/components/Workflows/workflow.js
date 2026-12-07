@@ -140,9 +140,9 @@ class Workflows extends React.Component {
     }
     return (
       <div className='page__component'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <section className='page__section'>
           {record.data && canUpdateWorkflow
             ? <button
@@ -162,8 +162,8 @@ class Workflows extends React.Component {
         </section>
         <div className='page__component'>
       </div>
-        <section className='page__section'>
-          {record.inflight
+        <div className='page__section'>
+          {record.inflight}
             ? <Loading />
             : record.error
               ? <ErrorReport report={record.error} />
@@ -193,9 +193,9 @@ class Workflows extends React.Component {
                 </div>
               </div>
               : null}
-        </section>
+        </div>
         {record.data
-          ? <section className='page__section' id='graph'>
+          ? <div className='page__section' id='graph'>
             <ReactFlow
               nodes={this.state.nodes}
               edges={this.state.edges}
@@ -206,7 +206,7 @@ class Workflows extends React.Component {
               style={reactFlowStyle}
             >
             </ReactFlow>
-          </section>
+          </div>
           : null}
           <Modal show={this.state.showConfirmPopup} onHide={() => this.setState({ showConfirmPopup: false })} className='custom-modal'>
             <Modal.Header closeButton>

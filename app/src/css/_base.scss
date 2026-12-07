@@ -570,6 +570,8 @@ a:active {
   flex-direction: row;
   display: flex;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 .closebtn {
     width: -webkit-fill-available;
@@ -678,8 +680,10 @@ a:active {
 
 .page__content--shortened {
   flex: 10;
+  min-width: 0;
   padding: 2em 4em 2em 4em;
   width: 80%;
+  max-width: 100%;
 }
 
 .page__content--shortened--centered {

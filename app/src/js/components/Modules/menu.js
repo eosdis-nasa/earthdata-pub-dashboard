@@ -20,9 +20,9 @@ const ModulesMenu = ({ dispatch, modules }) => {
   return (
     <div className='page__content--shortened'>
       <div className='page__component'>
-        <section className='page__section page__section__controls'>
+        <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
-        </section>
+        </div>
         <section className='page__section'>
           <div className='heading__wrapper--border'>
             <h2 className='heading--medium heading--shared-content with-description'>Modules <span className='num--title'>{modules.list.data.length}</span></h2>

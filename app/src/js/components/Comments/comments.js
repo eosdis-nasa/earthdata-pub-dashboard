@@ -238,7 +238,7 @@ class Comment extends React.Component {
         }
       }
     }
-    if (!request || request.inflight || !this.props.conversations.conversation.data.notes) {
+    if (!request || request.inflight || !this.props.conversations?.conversation?.data?.notes) {
       return <Loading />;
     } else {
       if (conversationId === '') {
