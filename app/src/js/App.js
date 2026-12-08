@@ -90,8 +90,11 @@ const MainRoutes = ({ activeRoute }) => {
     { path: '/logout', component: Logout }
   ];
 
-  const current = `${history.location.pathname}${history.location.search || ''}`;
-  const target = activeRoute && activeRoute.startsWith('/') && !activeRoute.startsWith('//') ? activeRoute : current;
+  const path = history.location.pathname;
+  const search = history.location.search || '';
+  const current = `${path}${search}`;
+  let target = activeRoute && activeRoute.startsWith('/') && !activeRoute.startsWith('//') ? activeRoute : current;
+  if (search && target === path) target = current;
   const moving = target !== current;
 
   useEffect(() => {
@@ -192,7 +195,8 @@ class App extends Component {
               path='/' 
                   render={(props) => {
                     if (this.isLoggedIn()) {
-                  const redirect = pathAfterLogin(localStorage.getItem('redirectAfterLogin')) || history.location.pathname || '/';
+                  const here = `${history.location.pathname}${history.location.search || ''}`;
+                  const redirect = pathAfterLogin(localStorage.getItem('redirectAfterLogin')) || here || '/';
                       return <MainRoutes activeRoute={redirect} />;
                     } else {
                   // Store the intended URL in localStorage before redirecting to auth
