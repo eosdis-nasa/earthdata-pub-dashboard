@@ -164,8 +164,8 @@ class InactiveRequestsOverview extends React.Component {
                   isSearchable={true}
                   placeholder='Select Contact'
                   className='selectButton'
-                  isMulti={true}
                   aria-label='Select Contact'
+                  isMulti={true}
                 />
               </List>
             }

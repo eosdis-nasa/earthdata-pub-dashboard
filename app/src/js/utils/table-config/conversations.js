@@ -1,6 +1,7 @@
 'use strict';
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { RequestTypeTag } from '../request-type';
 export const getTableColumns = (requestsList) => { 
   return [
   {
@@ -9,19 +10,19 @@ export const getTableColumns = (requestsList) => {
       const matchedRequest = requestsList?.find(
         (req) => req.id === row.subject.split('Request ID ')[1]
       );
+      const name = matchedRequest?.name
+        ?? (matchedRequest?.initiator?.name
+          ? `Request Initialized by ${matchedRequest.initiator.name}`
+          : row.subject);
       return (
         <div className='flex__column'>
           {matchedRequest && (
-            <div>
-               <Link to={`/conversations/id/${row.id}`}>
-                {
-                  matchedRequest?.name ??
-                  (matchedRequest?.initiator?.name
-                    ? `Request Initialized by ${matchedRequest.initiator.name}`
-                    : row.subject)
-                }
+            <span className='request-name'>
+              <RequestTypeTag workflowName={matchedRequest.workflow_name} workflow={matchedRequest.workflow} />
+              <Link className='link--no-underline' to={`/conversations/id/${row.id}`}>
+                {name}
               </Link>
-            </div>
+            </span>
           )}
         </div>
       );
