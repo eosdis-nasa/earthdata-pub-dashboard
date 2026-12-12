@@ -21,6 +21,7 @@ import { strings } from '../locale';
 import { workflowOptionNames } from '../../selectors';
 import Breadcrumbs from '../Breadcrumbs/Breadcrumbs';
 import Loading from '../LoadingIndicator/loading-indicator';
+import { requestTypeFilterOptions, requestTypeFromRow, requestTypeOptionLabel } from '../../utils/request-type';
 
 class ActionRequestsOverview extends React.Component {
   constructor () {
@@ -28,8 +29,9 @@ class ActionRequestsOverview extends React.Component {
     this.displayName = strings.all_requests;
     this.generateQuery = this.generateQuery.bind(this);
     this.getView = this.getView.bind(this);
-    this.state = { producers: [], originalList: {}, list: {} };
+    this.state = { producers: [], originalList: {}, list: {}, typeFilter: '' };
     this.handleProducerSelect = this.handleProducerSelect.bind(this);
+    this.handleTypeSelect = this.handleTypeSelect.bind(this);
     this.setRequests = this.setRequests.bind(this);
   }
 
@@ -131,8 +133,10 @@ class ActionRequestsOverview extends React.Component {
         }
       }
     }
+    const typeFilter = this.state.typeFilter;
+    const data = typeFilter ? tmp.filter((row) => requestTypeFromRow(row) === typeFilter) : tmp;
     Object.defineProperty(newList, 'data', {
-      value: tmp,
+      value: data,
       writable: true,
       enumerable: true,
       configurable: true
@@ -140,11 +144,19 @@ class ActionRequestsOverview extends React.Component {
     return newList;
   }
 
+  handleTypeSelect (option) {
+    const typeFilter = option ? option.value : '';
+    this.setState({ typeFilter }, () => {
+      const match = this.state.filter && this.state.filter.length ? this.state.filter : undefined;
+      this.setState({ list: this.filter(this.state.originalList, match) });
+    });
+  }
+
   handleProducerSelect (list, e) {
     if (e.length === 0) {
-      this.setState({ list: this.filter(this.state.originalList), filter: [] });
+      this.setState({ list: this.filter(this.state.originalList) });
     } else if (e[0] !== undefined) {
-      this.setState({ list: this.filter(list, Object.values(e)), filter: Object.values(e) });
+      this.setState({ list: this.filter(list, Object.values(e)) });
     }
   }
 
@@ -205,14 +217,25 @@ class ActionRequestsOverview extends React.Component {
                 filterPlaceholder='Search Requests'
               >
               <Select
+                id="typeSelect"
+                options={requestTypeFilterOptions}
+                formatOptionLabel={requestTypeOptionLabel}
+                onChange={this.handleTypeSelect}
+                isSearchable={false}
+                isClearable={true}
+                placeholder='Request Type'
+                className='selectButton'
+                aria-label='Request Type'
+              />
+              <Select
                 id="producerSelect"
                 options={this.state.producers}
                 onChange={(e) => this.handleProducerSelect(this.state.originalList, e)}
                 isSearchable={true}
                 placeholder='Select Contact'
                 className='selectButton'
-                isMulti={true}
                 aria-label='Select Contact'
+                isMulti={true}
               />
             </List>
             }

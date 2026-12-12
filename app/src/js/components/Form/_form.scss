@@ -216,11 +216,13 @@ select option{
 }
 .request-section .list-action-wrapper{
   display: inline-flex;
+  align-items: center;
+  gap: 1rem;
 }
 .request-section input.search {
   font-size:.9em;
   min-height: 27.5px;
-  margin-right: 5px;
+  margin-right: 1rem;
   margin-bottom:5px;
   width: 140px;
   padding-bottom: 3.5px;

@@ -26,7 +26,8 @@ function getExpiration (token) {
 // TODO - Consider removing this function. The main concern here is that it makes searching for privileges more difficult.
 // For example, a search like 'NOTE_ADDUSER' and 'REQUEST_ADDUSER' are now both generalized as ...includes('ADDUSER')
 function reducePrivileges (user) {
-  const privileges = user.user_privileges.reduce((acc, privilege) => {
+  const list = Array.isArray(user && user.user_privileges) ? user.user_privileges : [];
+  const privileges = list.reduce((acc, privilege) => {
     // Split the privilege into entity and action by the first underscore
     // ex. REQUEST_REVIEW -> ['REQUEST', 'REVIEW']
     // ex. REQUEST_REVIEW_MANAGER -> ['REQUEST', 'REVIEW_MANAGER']
@@ -48,8 +49,9 @@ export const initialState = (() => {
   const expiration = token ? getExpiration(token) : 0;
   const currentTime = Math.floor(Date.now() / 1000);
   const expired = expiration < currentTime;
+  const usable = !expired && token && user && user.authenticated && Array.isArray(user.user_privileges);
   return {
-    authenticated: !expired && token && user.authenticated,
+    authenticated: Boolean(usable),
     inflight: false,
     error: null,
     authInvalidNotification: false,
@@ -58,12 +60,12 @@ export const initialState = (() => {
       inflight: false,
       token: token,
       expiration: expiration,
-      userName: !expired ? user.name : '',
-      userId: !expired ? user.id : '',
-      user: !expired ? user : '',
-      roles: !expired ? user.user_roles : [],
-      groups: !expired ? user.user_groups : [],
-      privileges: !expired ? reducePrivileges(user) : {}
+      userName: usable ? user.name : '',
+      userId: usable ? user.id : '',
+      user: usable ? user : '',
+      roles: usable ? user.user_roles : [],
+      groups: usable ? user.user_groups : [],
+      privileges: usable ? reducePrivileges(user) : {}
     }
   };
 })();
@@ -94,7 +96,13 @@ export default createReducer(initialState, {
     set(state, 'authInvalidNotification', false);
   },
   [FETCH_TOKEN]: (state, action) => {
-    const { token, user } = action.data;
+    const { token, user } = action.data || {};
+    if (!token || !user || !Array.isArray(user.user_privileges)) {
+      set(state, 'inflight', false);
+      set(state, 'tokens.inflight', false);
+      set(state, 'error', 'Sign-in did not return a user.');
+      return;
+    }
     saveToken({ token, user: { ...user, ...{ authenticated: true } } });
     set(state, 'authenticated', true);
     set(state, 'inflight', false);
