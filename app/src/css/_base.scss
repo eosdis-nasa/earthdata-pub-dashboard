@@ -532,16 +532,17 @@ a:active {
 .content__header {
   background-color: $ocean-blue;
   color: $white;
-  padding-top: 2em;
-  padding-bottom: 2em;
+  padding-top: 0.65em;
+  padding-bottom: 0.55em;
   box-shadow: $shadow__header;
   h1 {
-    margin-bottom: .3em;
+    margin-bottom: 0;
   }
 }
 
 .content__header--lg {
-  padding-top: 3em;
+  padding-top: 0.85em;
+  padding-bottom: 0.65em;
 }
 
 .heading-form-group--left {
@@ -602,8 +603,10 @@ a:active {
 }
 .sidebar {
   padding: 0;
-  width: 20%; 
-  min-width: 175px; 
+  flex: 0 0 17.5rem;
+  width: 17.5rem;
+  min-width: 17.5rem;
+  max-width: 17.5rem;
   min-height: 100vh;
   background-color: $sub-blue;
   color: #E7E4E4;
@@ -660,7 +663,7 @@ a:active {
   display: flex;
   justify-content: left;
   background-color: $dark-blue;
-  padding: 0 48px;
+  padding: 0 1.25rem;
 }
 
 .sidebar__header {
@@ -679,10 +682,10 @@ a:active {
 }
 
 .page__content--shortened {
-  flex: 10;
+  flex: 1 1 auto;
   min-width: 0;
   padding: 2em 4em 2em 4em;
-  width: 80%;
+  width: auto;
   max-width: 100%;
 }
 
@@ -1255,6 +1258,8 @@ textarea {
 }
 .request-section .list-action-wrapper{
   display: inline-flex;
+  align-items: center;
+  gap: 1rem;
 }
 .user-section input,
 .step-section input,

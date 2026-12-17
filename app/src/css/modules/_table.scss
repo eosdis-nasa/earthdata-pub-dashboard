@@ -66,6 +66,9 @@ div.th {
         overflow: hidden;
         text-overflow: ellipsis;
         background-color: inherit;
+        &:has(.request-name) {
+          position: relative;
+        }
         &:has(.next-action-cell) {
           overflow: visible;
           text-overflow: unset;
@@ -254,6 +257,63 @@ div.th {
     margin: .1em 1.5em 1.5em 0;
     box-shadow: $shadow__hover;
   }
+}
+
+.request-name {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.table .td .request-name a,
+.table .td .request-name a:link,
+.table .td .request-name a:visited,
+.table .td .request-name a:hover,
+.table .td .request-name a:focus,
+.table .td .request-name a:active {
+  border-bottom: none;
+  text-decoration: none;
+  box-shadow: none;
+  min-width: 0;
+}
+
+.request-name .request-type {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  border-radius: 0 0 3px 0;
+  z-index: 1;
+}
+
+.request-type {
+  display: inline-block;
+  width: auto;
+  min-width: 2.35rem;
+  padding: 0.08rem 0.35rem;
+  border-radius: 3px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.request-type--dar {
+  color: #0b3d91;
+  background: #e7eef8;
+}
+
+.request-type--dpr {
+  color: #0d5c3d;
+  background: #e5f4ec;
+}
+
+.request-type--set {
+  color: #6b4e16;
+  background: #f8f1de;
 }
 
 .num-status, .num-stage{

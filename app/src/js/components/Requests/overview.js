@@ -35,6 +35,7 @@ import { Modal, Button } from 'react-bootstrap';
 import { faTimes, faCheck, faInfoCircle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import ModalWrapper from '../Modal/modal';
+import { requestTypeFilterOptions, requestTypeFromRow, requestTypeOptionLabel } from '../../utils/request-type';
 
 const breadcrumbConfig = [
   {
@@ -61,10 +62,12 @@ class RequestsOverview extends React.Component {
       list: {},
       codeValue: '',
       codeError:'',
-      isUpdating: false
+      isUpdating: false,
+      typeFilter: ''
     };
     this.generateQuery = this.generateQuery.bind(this);
     this.handleProducerSelect = this.handleProducerSelect.bind(this);
+    this.handleTypeSelect = this.handleTypeSelect.bind(this);
     this.toggleDropdown = this.toggleDropdown.bind(this);
     this.handleSelection = this.handleSelection.bind(this);
     this.handleOutsideClick = this.handleOutsideClick.bind(this);
@@ -243,8 +246,10 @@ class RequestsOverview extends React.Component {
         }
       }
     }
+    const typeFilter = this.state.typeFilter;
+    const data = typeFilter ? tmp.filter((row) => requestTypeFromRow(row) === typeFilter) : tmp;
     Object.defineProperty(newList, 'data', {
-      value: tmp,
+      value: data,
       writable: true,
       enumerable: true,
       configurable: true
@@ -258,6 +263,14 @@ class RequestsOverview extends React.Component {
     } else if (e[0] !== undefined) {
       this.setState({ list: this.filter(list, Object.values(e)) });
     }
+  }
+
+  handleTypeSelect (option) {
+    const typeFilter = option ? option.value : '';
+    this.setState({ typeFilter }, () => {
+      const match = this.state.filter && this.state.filter.length ? this.state.filter : undefined;
+      this.setState({ list: this.filter(this.state.originalList, match) });
+    });
   }
   
   render () {
@@ -368,6 +381,17 @@ class RequestsOverview extends React.Component {
                 filterIdx='name'
                 filterPlaceholder='Search Requests'
               >
+              <Select
+                id="typeSelect"
+                options={requestTypeFilterOptions}
+                formatOptionLabel={requestTypeOptionLabel}
+                onChange={this.handleTypeSelect}
+                isSearchable={false}
+                isClearable={true}
+                placeholder='Request Type'
+                className='selectButton'
+                aria-label='Request Type'
+              />
               <Select
                 id="producerSelect"
                 options={this.state.producers}

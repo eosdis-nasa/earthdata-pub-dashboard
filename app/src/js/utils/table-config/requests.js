@@ -17,6 +17,7 @@ import _config from '../../config';
 import { trigger } from '../../actions/events';
 import { getPrivilegesByType, requestPrivileges, daacPrivileges } from '../privileges';
 import NextActionCell from './NextActionCell';
+import { RequestTypeTag } from '../request-type';
 
 export const getPrivileges = (step) => {
   const user = JSON.parse(window.localStorage.getItem('auth-user'));
@@ -250,9 +251,21 @@ export const tableColumns = [
   {
     Header: 'Request Name',
     accessor: row => row.name ? row.name || `Request Initialized by ${row.initiator.name}` : `Request Initialized by ${row.initiator.name}`,
-    Cell: row => row.row ? <Link to={{ pathname: `/requests/id/${row.row.original.id}` }}  id={row.row.original.id}>{row.row.original.name ? row.row.original.name || `Request Initialized by ${row.row.original.initiator.name}` : `Request Initialized by ${row.row.original.initiator.name}`}</Link> : `Request Initialized by ${row.row.original.initiator.name}`,
+    Cell: row => {
+      if (!row.row) return null;
+      const original = row.row.original;
+      const name = original.name || `Request Initialized by ${original.initiator.name}`;
+      return (
+        <span className='request-name'>
+          <RequestTypeTag workflowName={original.workflow_name} />
+          <Link className='link--no-underline' to={{ pathname: `/requests/id/${original.id}` }} id={original.id}>{name}</Link>
+        </span>
+      );
+    },
     id: 'name',
-    // width: 155
+    minWidth: 112,
+    width: 144,
+    maxWidth: 224
   },
   {
     Header: 'Request Contact',
