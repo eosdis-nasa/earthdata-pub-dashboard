@@ -735,6 +735,7 @@ class FormOverview extends React.Component {
                 onChange={this.handleSelectChange}
                 placeholder="Select Reviewers..."
                 aria-label="Select reviewers"
+                styles={{ placeholder: (base) => ({ ...base, color: '#595959' }) }}
                 components={{ Option: CustomOption }}
               />
               <div className='questions-component' style={{ textAlign: 'right', marginTop: '5px', backgroundColor: 'unset' }}>

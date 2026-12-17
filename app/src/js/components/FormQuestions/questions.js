@@ -23,6 +23,12 @@ import { OverlayTrigger, Tooltip } from 'react-bootstrap';
 import { faSpinner } from '@fortawesome/free-solid-svg-icons';
 import { controlIdCategoryMap } from '../../utils/upload-categories'
 
+// Help text comes from the database as HTML. Links with target="_blank" get a title saying they open a new tab
+// (WCAG F22); the link text, URL and behaviour are unchanged.
+const markNewTabLinks = (html) => (typeof html === 'string'
+  ? html.replace(/<a\b(?![^>]*\btitle=)([^>]*\btarget=["']?_blank["']?[^>]*)>/gi, '<a$1 title="Opens in a new tab">')
+  : html);
+
 
 const FileStatusHeader = () => (
   <span
@@ -1837,7 +1843,7 @@ const handleEnterKey = (event) => {
                             display:
                               question.help !== 'undefined' && question.help !== 'true' ? 'block' : 'none',
                           }}
-                          dangerouslySetInnerHTML={{ __html: question.help }}
+                          dangerouslySetInnerHTML={{ __html: markNewTabLinks(question.help) }}
                         />
                         <div className="checkbox-group"
                           tabIndex="-1"
