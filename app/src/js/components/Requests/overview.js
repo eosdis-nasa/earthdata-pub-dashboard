@@ -338,7 +338,7 @@ class RequestsOverview extends React.Component {
                         Accession Request
                       </div>
                       <a
-                        href="/getting-started#data-accession-request"
+                        href="/getting_started#data-accession-request"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="dropdown-icon"
@@ -356,7 +356,7 @@ class RequestsOverview extends React.Component {
                         Publication Request
                       </div>
                       <a
-                        href="/getting-started#data-publication-request"
+                        href="/getting_started#data-publication-request"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="dropdown-icon"

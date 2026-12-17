@@ -102,7 +102,7 @@ const DataPublicationGuidelinesData = [
         <p>
           All data published at DAACs must be formally approved by NASA and assigned to one or more DAACs.
           For more information on this process, see the{" "}
-          <a title="Data Accession Process" href="/data-publication-guidelines#accession">
+          <a title="Data Accession Process" href="/data_publication_guidelines#accession">
             Data Accession Process
           </a>{" "}
           section.
@@ -194,7 +194,7 @@ const DataPublicationGuidelinesData = [
         <p>All data archived and distributed at DAACs must be formally approved by NASA and assigned to one or more DAACs. This process is called “Accession”.</p>
         <p>The NASA Data Accession process is initiated by submitting a Data Accession request in Earthdata Pub. Your request will be routed to NASA’s Earth Science Data and Information Systems project. An assessment of the following will be conducted:</p>
         <ul>
-          <li>The alignment of the data with NASA’s <a href="/data-publication-guidelines#acceptance">Data Acceptance Guidelines</a></li>
+          <li>The alignment of the data with NASA’s <a href="/data_publication_guidelines#acceptance">Data Acceptance Guidelines</a></li>
           <li>The program(s) and funding source(s) under which the data were, or will be, created.</li>
         </ul>
         <p>

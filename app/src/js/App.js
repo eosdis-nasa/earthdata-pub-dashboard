@@ -159,14 +159,14 @@ class App extends Component {
     const parts = url.split("/").filter((part, index) => index !== 0 && part !== ""); 
     
     let pathValue = parts.length > 1 
-    ? parts[1] && (["getting-started", "data-publication-guidelines", "help"].some(prefix => parts[1].startsWith(prefix)) ? parts[1] : false) 
+    ? parts[1] && (["getting_started", "data_publication_guidelines", "getting-started", "data-publication-guidelines", "help"].some(prefix => parts[1].startsWith(prefix)) ? parts[1] : false) 
     : 'help';
 
     if (
       parts[0].includes("localhost") && 
       (!parts[1] || 
       (parts[1] !== 'help' && 
-      !["getting-started", "data-publication-guidelines", "dashboard"].some(prefix => parts[1]?.startsWith(prefix))))
+      !["getting_started", "data_publication_guidelines", "getting-started", "data-publication-guidelines", "dashboard"].some(prefix => parts[1]?.startsWith(prefix))))
     ) {
       pathValue = false;
     }
@@ -185,12 +185,13 @@ class App extends Component {
                 <Redirect exact from='/login' to='/auth' />
                 {/* Help pages link to /dashboard; when the app is served at the root (local dev) that path is the dashboard home. */}
                 <Redirect exact from='/dashboard' to='/' />
-                {/* Old underscore help URLs stay valid for existing bookmarks and external links. */}
+                {/* Help URLs use underscores: the API Gateway only routes /getting_started and /data_publication_guidelines.
+                    Hyphenated links handed out earlier are sent to the underscore form (keeps the #section). */}
                 <Route
                   exact
-                  path={['/getting_started', '/data_publication_guidelines']}
+                  path={['/getting-started', '/data-publication-guidelines']}
                   render={({ location }) => (
-                    <Redirect to={{ ...location, pathname: location.pathname.replace(/_/g, '-') }} />
+                    <Redirect to={{ ...location, pathname: location.pathname.replace(/-/g, '_') }} />
                   )}
                 />
                 <Route path='/auth' component={Auth} />

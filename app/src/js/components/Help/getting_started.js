@@ -5,6 +5,15 @@ import chevronRight from "../../../assets/images/layout/chevron-right-icon.svg";
 import chevronLeft from "../../../assets/images/layout/chevron-left.svg";
 import GettingStartedData from "./getting_started_data";
 import ScrollToTop from '../FormQuestions/ScrollToTop';
+import { resolveSectionId } from "./section-hash";
+
+// Short hashes used in notification emails from the API (assigned-daac-codes template).
+const HASH_ALIASES = {
+  account: "create-an-earthdata-pub-account",
+  publication: "data-publication-request",
+  accession: "data-accession-request",
+  evaluation: "data-evaluation-request"
+};
 
 const GettingStarted = () => {
   const [isHidden, setIsHidden] = useState(false);
@@ -35,8 +44,8 @@ const GettingStarted = () => {
   // Scroll to section if there's a hash in the URL
   useEffect(() => {
     if (location.hash) {
-      const id = location.hash.replace("#", "");
-      if (sectionRefs[id]) {
+      const id = resolveSectionId(location.hash, GettingStartedData, HASH_ALIASES);
+      if (id && sectionRefs[id]) {
         const interval = setInterval(() => {
           if (sectionRefs[id]?.current) {
             scrollToSection(id);

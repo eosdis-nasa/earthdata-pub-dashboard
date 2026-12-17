@@ -5,6 +5,7 @@ import chevronRight from "../../../assets/images/layout/chevron-right-icon.svg";
 import chevronLeft from "../../../assets/images/layout/chevron-left.svg";
 import DataPublicationGuidelinesData from "./data_publication_guideline_data";
 import ScrollToTop from '../FormQuestions/ScrollToTop';
+import { resolveSectionId } from "./section-hash";
 
 const DataPublicationGuidelines = () => {
   const [isHidden, setIsHidden] = useState(false);
@@ -35,8 +36,8 @@ const DataPublicationGuidelines = () => {
   // Scroll to section if there's a hash in the URL (including navigation from other pages)
   useEffect(() => {
     if (location.hash) {
-      const id = location.hash.replace("#", ""); // Get section id from hash
-      if (sectionRefs[id]) {
+      const id = resolveSectionId(location.hash, DataPublicationGuidelinesData); // accepts new slugs and old title hashes
+      if (id && sectionRefs[id]) {
         // Wait for the section to be rendered, then scroll
         const interval = setInterval(() => {
           if (sectionRefs[id]?.current) {

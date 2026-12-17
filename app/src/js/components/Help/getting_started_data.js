@@ -19,7 +19,7 @@ const GettingStartedData = [
           publish your data with a{" "}
           <a
             title="List of NASA DAACs"
-            href="/data-publication-guidelines#daacs"
+            href="/data_publication_guidelines#daacs"
           >
             NASA Distributed Active Archive Center (DAAC)
           </a>.
@@ -28,12 +28,12 @@ const GettingStartedData = [
           For more information on the data publication process, see the{" "}
           <a
             title="data publication process"
-            href="/data-publication-guidelines#publication"
+            href="/data_publication_guidelines#publication"
           >
             Data Publication Process
           </a>{" "}
           section of the{" "}
-          <a href="/data-publication-guidelines">
+          <a href="/data_publication_guidelines">
             Data Publication Guidelines
           </a>
           .
@@ -62,7 +62,7 @@ const GettingStartedData = [
             contact us
             </a>. If you know
           at which{" "}
-          <a href="/data-publication-guidelines#daacs">DAAC</a> you would like to
+          <a href="/data_publication_guidelines#daacs">DAAC</a> you would like to
           publish your data, please include that in your request.
         </p>
         <p>
@@ -99,11 +99,11 @@ const GettingStartedData = [
           If your data have not been assigned to a DAAC, you will need to have
           your data approved through the Data Accession process. For more
           information on this process, see the{" "}
-          <a href="/data-publication-guidelines#accession">
+          <a href="/data_publication_guidelines#accession">
             Data Accession Process
           </a>{" "}
           section of the{" "}
-          <a href="/data-publication-guidelines">
+          <a href="/data_publication_guidelines">
             Data Publication Guidelines
           </a>
           . If your data have already been assigned to a DAAC, and you have
@@ -154,11 +154,11 @@ const GettingStartedData = [
             <h3>Submit your request</h3>
             <p>After you have filled in the Data Accession Request form, click on “Submit” to submit the request. 
                This will initiate the Data Accession process. For more information on this process, see the {''}
-               <a href="/data-publication-guidelines#accession">
+               <a href="/data_publication_guidelines#accession">
                   Data Accession Process
                </a>{" "}
                section of the{" "}
-               <a href="/data-publication-guidelines">
+               <a href="/data_publication_guidelines">
                   Data Publication Guidelines
                </a>.</p>
           </div>
@@ -171,7 +171,7 @@ const GettingStartedData = [
             <p>Your data will be evaluated by NASA Earth Science Data and Information Systems (ESDIS) personnel who will determine whether your data are approved to be published at a DAAC. 
                The decision will be documented in the Earthdata Pub Dashboard, and you will receive an email explaining the decision.</p>
             <p>If your Data Accession request has been approved, you will be assigned to one or more {''} 
-               <a href="/data-publication-guidelines#daacs">
+               <a href="/data_publication_guidelines#daacs">
                   ESDIS DAACs
                </a>{" "}, and you can move to the data publication process.
             </p>
@@ -179,11 +179,11 @@ const GettingStartedData = [
             <p>In some cases, ESDIS may require an additional DAAC-led evaluation of your request, to determine if the ESDIS archive is the appropriate place for your data. 
                If so, you will be asked to complete a Data Evaluation Request, 
                which you will need to complete and submit to the designated DAAC. For more information on the data evaluation process, please see the {''}
-               <a href="/data-publication-guidelines#evaluation">
+               <a href="/data_publication_guidelines#evaluation">
                    Data Evaluation Process
                </a>{" "}
                section of the{" "}
-               <a href="/data-publication-guidelines">
+               <a href="/data_publication_guidelines">
                   Data Publication Guidelines
                </a>.</p>
           </div>
@@ -235,11 +235,11 @@ const GettingStartedData = [
           DAAC staff will contact you with instructions on which data to submit to which DAAC. 
           For more information on the data publication process, 
           please see the {''}
-         <a href="/data-publication-guidelines#publication">
+         <a href="/data_publication_guidelines#publication">
                Data Publication Process
          </a>{" "}
          section of the{" "}
-         <a href="/data-publication-guidelines">
+         <a href="/data_publication_guidelines">
             Data Publication Guidelines
          </a>.
         </p>
@@ -294,11 +294,11 @@ const GettingStartedData = [
             <p>
                For more information on the typical activities performed during data publication, as well as your role and the role of the DAAC, 
                see the {''}
-               <a href="/data-publication-guidelines#publication">
+               <a href="/data_publication_guidelines#publication">
                      Data Publication Process
                </a>{" "}
                section of the{" "}
-               <a href="/data-publication-guidelines">
+               <a href="/data_publication_guidelines">
                   Data Publication Guidelines
                </a>.
             </p>

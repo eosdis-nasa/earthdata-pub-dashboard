@@ -10,7 +10,7 @@ const Hero = () => {
           Earthdata Pub is the one-stop shop for researchers who want to publish
           their Earth Science data at a NASA Distributed Active Archive Center (DAAC)
         </h1>
-        <button className="btn btn-success" onClick={() => (window.location.href = "/getting-started")}>
+        <button className="btn btn-success" onClick={() => (window.location.href = "/getting_started")}>
           Get Started
         </button>
       </div>

@@ -87,7 +87,7 @@ class Header extends React.Component {
                                     <li className='overviewLink'>{overviewUrl ? <a href={overviewUrl}>Overview</a> : ''}</li>
                                     {authenticated &&
                                         <li><Link to={`/users/id/${userId}`}>Hi, {user}</Link></li>}
-                                    <li className='howToUseLink'>{helpPageDefault ? <a href={'/getting-started'}>Help</a> : ''}</li>
+                                    <li className='howToUseLink'>{helpPageDefault ? <a href={'/getting_started'}>Help</a> : ''}</li>
                                     <li className='logOut'>{authenticated ? this.logoutControl() : <Link to={'/login'}>Log in</Link>}</li></ul>
                             </li>
                         </ul><div id="menuToggle">
@@ -104,7 +104,7 @@ class Header extends React.Component {
                                     <li className='overviewLink'>{overviewUrl ? <a href={overviewUrl}>Overview</a> : ''}</li>
                                     {authenticated &&
                                         <li><Link to={`/users/id/${userId}`}>Hi, {user}</Link></li>}
-                                    <li className='howToUseLink'>{helpPageDefault ? <a href={'/getting-started'}>Help</a> : ''}</li>
+                                    <li className='howToUseLink'>{helpPageDefault ? <a href={'/getting_started'}>Help</a> : ''}</li>
                                     <li className='logOut'>{authenticated ? this.logoutControl() : <Link to={'/login'}>Log in</Link>}</li>
                                 </ul>
                             </div></>

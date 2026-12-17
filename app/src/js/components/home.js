@@ -436,7 +436,7 @@ async updateList() {
                             Accession Request
                           </div>
                           <a
-                            href="/getting-started#data-accession-request"
+                            href="/getting_started#data-accession-request"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="dropdown-icon"
@@ -454,7 +454,7 @@ async updateList() {
                             Publication Request
                           </div>
                           <a
-                            href="/getting-started#data-publication-request"
+                            href="/getting_started#data-publication-request"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="dropdown-icon"

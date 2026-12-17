@@ -26,7 +26,7 @@ const Header = () => {
   let pathValue = false;
   if (
     parts[0].includes("localhost") &&
-    (!parts[1] || ["getting-started", "data-publication-guidelines", "help", "/"].some(prefix => parts[1]?.startsWith(prefix)))
+    (!parts[1] || ["getting_started", "data_publication_guidelines", "help", "/"].some(prefix => parts[1]?.startsWith(prefix)))
   ) {
     pathValue = true;
   }
@@ -50,10 +50,10 @@ const Header = () => {
           <a href={pathValue ? "/help": "/"} className={location.pathname === "/" || location.pathname === "/help" ? "active" : ""}>
             Home
           </a>
-          <a href="/getting-started" className={location.pathname === "/getting-started" ? "active" : ""}>
+          <a href="/getting_started" className={location.pathname === "/getting_started" ? "active" : ""}>
             Getting Started
           </a>
-          <a href="/data-publication-guidelines" className={location.pathname === "/data-publication-guidelines" ? "active" : ""}>
+          <a href="/data_publication_guidelines" className={location.pathname === "/data_publication_guidelines" ? "active" : ""}>
             Data Publication Guidelines
           </a>
           <a href={pathValue ? "/": "/dashboard"} className={location.pathname === "/dashboard" ? "active" : ""}>

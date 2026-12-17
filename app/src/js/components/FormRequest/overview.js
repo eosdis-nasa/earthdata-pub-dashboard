@@ -305,7 +305,7 @@ const FormsOverview = ({ forms, requests }) => {
             <FormGroup name="form-group" id="form-group">
               <FormLabel style={sectionHeadingStyles}>{strings.daac_assignment}</FormLabel>
               <div className="mt-3 disabled-daacs" style={infoSectionStyles}>
-                Select one or more DAACs to assign to this data submission request. DAAC websites can be found in the <a href="/data-publication-guidelines#daacs" alt="go to NASA Daac Section" title="go NASA Daac Section">NASA DAACs</a> section of Earthdata Pub.
+                Select one or more DAACs to assign to this data submission request. DAAC websites can be found in the <a href="/data_publication_guidelines#daacs" alt="go to NASA Daac Section" title="go NASA Daac Section">NASA DAACs</a> section of Earthdata Pub.
               </div>
               <Table striped hover className="mt-3" style={responsiveStyles.table}>
                 <thead>
