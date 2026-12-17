@@ -31,8 +31,11 @@ class Auth extends React.Component {
     if (this.store.getState().api.authenticated) {
       redirectWithToken();
     } else if (!inflight && code) {
-      const { data } = await dispatch(fetchToken(code, state));
-      const { token, user } = data;
+      const result = await dispatch(fetchToken(code, state));
+      const data = result && result.data;
+      const token = data && data.token;
+      const user = data && data.user;
+      if (!token || !user || !Array.isArray(user.user_privileges)) return;
       saveToken({ token, user: { ...user, ...{ authenticated: true } } });
       redirectWithToken();
     }

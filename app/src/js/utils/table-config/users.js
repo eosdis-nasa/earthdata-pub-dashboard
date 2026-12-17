@@ -3,12 +3,20 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { shortDateNoTimeYearFirst } from '../format';
 
+// Default table sort compares raw characters, so "Zoe" comes before "amy".
+const compareName = (rowA, rowB, columnId) => {
+  const a = String(rowA.values[columnId] ?? '').trim();
+  const b = String(rowB.values[columnId] ?? '').trim();
+  return a.localeCompare(b, undefined, { sensitivity: 'base', numeric: true });
+};
+
 export const tableColumns = [
   {
     Header: 'Name',
     accessor: (row) => row.name,
-    Cell: row => <Link to={{ pathname: `/users/id/${row.row.original.id}` }}>{row.row.original.name}</Link>,
-    id: 'name'
+    Cell: row => <Link to={{ pathname: `/users/id/${row.row.original.id}` }} aria-label="View your user details">{row.row.original.name}</Link>,
+    id: 'name',
+    sortType: compareName
   },
   {
     Header: 'Email',

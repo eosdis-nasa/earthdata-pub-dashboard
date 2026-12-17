@@ -20,6 +20,7 @@ import {
   shortDateShortTimeYearFirst,
   deleteTextWithType
 } from '../../utils/format';
+import { RequestTypeTag } from '../../utils/request-type';
 import Table from '../SortableTable/SortableTable';
 import {
   stepLookup
@@ -382,6 +383,10 @@ class RequestOverview extends React.Component {
       {
         label: 'Request Name',
         accessor: row => row.data_product_name || (row?.initiator?.name && canViewUsers ? `Request Initialized by ${row.initiator.name}` : null)
+      },
+      {
+        label: 'Request Type',
+        accessor: (value, data) => <RequestTypeTag workflowName={data?.workflow_name} workflow={data?.workflow} />
       },
       {
         label: 'Workflow',
