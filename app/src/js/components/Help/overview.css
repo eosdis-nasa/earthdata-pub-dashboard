@@ -63,7 +63,7 @@
   }
   
   .table td a {
-    color: #1A557B;
+    color: #154A6D; /* 7.93:1 on the #e9ecef striped rows (WCAG AAA 1.4.6) */
     text-decoration: none;
   }
   

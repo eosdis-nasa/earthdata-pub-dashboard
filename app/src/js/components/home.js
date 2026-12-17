@@ -359,7 +359,7 @@ async updateList() {
               <h1 className='heading--xlarge'>{strings.dashboard}</h1>
             </div>
           </div>
-          <BrandLoading />
+          <BrandLoading nameTag='p' />
         </div>
       );
     }
@@ -423,7 +423,7 @@ async updateList() {
                             Accession Request
                           </div>
                           <a
-                            href="/getting-started#Data Accession Request"
+                            href="/getting-started#data-accession-request"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="dropdown-icon"
@@ -441,7 +441,7 @@ async updateList() {
                             Publication Request
                           </div>
                           <a
-                            href="/getting-started#Data Publication Request"
+                            href="/getting-started#data-publication-request"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="dropdown-icon"
@@ -551,7 +551,7 @@ async updateList() {
             <h1 className='heading--xlarge'>{strings.dashboard}</h1>
           </div>
         </div>
-        <BrandLoading />
+        <BrandLoading nameTag='p' />
       </div>
     );
   }

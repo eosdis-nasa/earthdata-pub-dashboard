@@ -44,8 +44,7 @@ const DataPublicationGuidelines = () => {
             clearInterval(interval); // Clear the interval once the section is found
           }
         }, 100); // Retry every 100ms until the section is rendered
-      } else {
-        console.log("Section not found for hash:", id); // Debugging log
+        setTimeout(() => clearInterval(interval), 5000);
       }
     }
   }, [location]);
@@ -76,7 +75,7 @@ const DataPublicationGuidelines = () => {
                     scrollToSection(section.id);
                   }}
                 >
-                  {section.id.charAt(0).toUpperCase() + section.id.slice(1)}
+                  {section.label || section.id}
                 </a>
               </li>
             ))}

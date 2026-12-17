@@ -9,7 +9,7 @@ const DataPublicationGuidelinesData = [
     content: (
       <>
          <div className="get-started">   
-            <h1 id="guidelines">Data Publication Guidelines</h1>
+            <h1>Data Publication Guidelines</h1>
          </div>
         <hr />
         <p>
@@ -82,10 +82,11 @@ const DataPublicationGuidelinesData = [
     ),
   },
   {
-    id: "Data Acceptance Guidelines",
+    id: "acceptance",
+    label: "Data Acceptance Guidelines",
     content: (
       <span className="bullet">
-        <h2 className="display-4" id="acceptance">
+        <h2 className="display-4">
           Data Acceptance Guidelines
         </h2>
         <hr />
@@ -110,10 +111,11 @@ const DataPublicationGuidelinesData = [
     ),
   },
   {
-    id: "The NASA DAACs",
+    id: "daacs",
+    label: "The NASA DAACs",
     content: (
       <span className="bullet">
-        <h2 className="display-4" id="daacs">The NASA DAACs</h2>
+        <h2 className="display-4">The NASA DAACs</h2>
         <hr />
         <p>
           The table below lists the DAACs and their primary scientific disciplines.
@@ -161,10 +163,11 @@ const DataPublicationGuidelinesData = [
     ),
   },
   {
-    id: "Preparing for Data Publication",
+    id: "preparation",
+    label: "Preparing for Data Publication",
     content: (
       <span className="bullet">
-        <h2 className="display-4" id="preparation">Preparing for Data Publication</h2>
+        <h2 className="display-4">Preparing for Data Publication</h2>
         <hr />
         <p>Before submitting a request through Earthdata Pub to publish your data, please:</p>
         <ul>
@@ -182,15 +185,16 @@ const DataPublicationGuidelinesData = [
     ),
   },
   {
-    id: "Data Accession Process",
+    id: "accession",
+    label: "Data Accession Process",
     content: (
       <span className="bullet">
-        <h2 className="display-4" id="accession">Data Accession Process</h2>
+        <h2 className="display-4">Data Accession Process</h2>
         <hr />
         <p>All data archived and distributed at DAACs must be formally approved by NASA and assigned to one or more DAACs. This process is called “Accession”.</p>
         <p>The NASA Data Accession process is initiated by submitting a Data Accession request in Earthdata Pub. Your request will be routed to NASA’s Earth Science Data and Information Systems project. An assessment of the following will be conducted:</p>
         <ul>
-          <li>The alignment of the data with NASA’s <a href="data-publication-guidelines#acceptance" className="ext" target="_blank" rel="noreferrer">Data Acceptance Guidelines<span className="visually-hidden"> (opens in a new window)</span></a></li>
+          <li>The alignment of the data with NASA’s <a href="/data-publication-guidelines#acceptance">Data Acceptance Guidelines</a></li>
           <li>The program(s) and funding source(s) under which the data were, or will be, created.</li>
         </ul>
         <p>
@@ -200,10 +204,11 @@ const DataPublicationGuidelinesData = [
     ),
   },
   {
-    id: "Data Evaluation Process",
+    id: "evaluation",
+    label: "Data Evaluation Process",
     content: (
       <span className="bullet">
-        <h2 className="display-4" id="evaluation">Data Evaluation Process</h2>
+        <h2 className="display-4">Data Evaluation Process</h2>
         <hr />
         <p>In some cases, additional evaluation of your Data Accession Request may be necessary. In such cases, you will be asked to submit a Data Evaluation Request, and a DAAC will be asked to conduct a review of your data. This evaluation will assess:</p>
         <ul>
@@ -216,10 +221,11 @@ const DataPublicationGuidelinesData = [
     ),
   },
   {
-    id: "Data Publication Process",
+    id: "publication",
+    label: "Data Publication Process",
     content: (
       <span className="bullet">
-        <h2 className="display-4" id="publication">Data Publication Process</h2>
+        <h2 className="display-4">Data Publication Process</h2>
         <hr />
         <p>
           The goal of the data publication process is to make your data Findable, Accessible, Interoperable, and Reusable (
@@ -240,13 +246,13 @@ The table below summarizes the typical activities performed during and after the
   <thead>
     <tr>
       <th id="role" rowSpan="2" scope="col">ROLE</th>
-      <th id="publication" colSpan="3" scope="colgroup">PUBLICATION</th>
+      <th id="publication-phase" colSpan="3" scope="colgroup">PUBLICATION</th>
       <th id="post" scope="col">POST-PUBLICATION</th>
     </tr>
     <tr>
-      <th id="review" headers="publication" scope="col">Review</th>
-      <th id="document" headers="publication" scope="col">Document &amp; Archive</th>
-      <th id="release" headers="publication" scope="col">Release</th>
+      <th id="review" headers="publication-phase" scope="col">Review</th>
+      <th id="document" headers="publication-phase" scope="col">Document &amp; Archive</th>
+      <th id="release" headers="publication-phase" scope="col">Release</th>
       <th id="support" headers="post" scope="col">Support &amp; Maintain</th>
     </tr>
   </thead>

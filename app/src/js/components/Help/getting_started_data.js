@@ -19,7 +19,7 @@ const GettingStartedData = [
           publish your data with a{" "}
           <a
             title="List of NASA DAACs"
-            href="data-publication-guidelines#daacs"
+            href="/data-publication-guidelines#daacs"
           >
             NASA Distributed Active Archive Center (DAAC)
           </a>.
@@ -28,12 +28,12 @@ const GettingStartedData = [
           For more information on the data publication process, see the{" "}
           <a
             title="data publication process"
-            href="data-publication-guidelines#publication"
+            href="/data-publication-guidelines#publication"
           >
             Data Publication Process
           </a>{" "}
           section of the{" "}
-          <a href="data-publication-guidelines">
+          <a href="/data-publication-guidelines">
             Data Publication Guidelines
           </a>
           .
@@ -42,7 +42,8 @@ const GettingStartedData = [
     ),
   },
   {
-    id: "Create an Earthdata Pub Account",
+    id: "create-an-earthdata-pub-account",
+    label: "Create an Earthdata Pub Account",
     content: (
       <>
         <h2 className="display-4">Create an Earthdata Pub Account</h2>
@@ -61,7 +62,7 @@ const GettingStartedData = [
             contact us
             </a>. If you know
           at which{" "}
-          <a href="data-publication-guidelines#daacs">DAAC</a> you would like to
+          <a href="/data-publication-guidelines#daacs">DAAC</a> you would like to
           publish your data, please include that in your request.
         </p>
         <p>
@@ -88,7 +89,8 @@ const GettingStartedData = [
     ),
   },
   {
-    id: "Data Accession Request",
+    id: "data-accession-request",
+    label: "Data Accession Request",
     content: (
       <>
         <h2 className="display-4">Data Accession Request</h2>
@@ -101,7 +103,7 @@ const GettingStartedData = [
             Data Accession Process
           </a>{" "}
           section of the{" "}
-          <a href="data-publication-guidelines">
+          <a href="/data-publication-guidelines">
             Data Publication Guidelines
           </a>
           . If your data have already been assigned to a DAAC, and you have
@@ -156,7 +158,7 @@ const GettingStartedData = [
                   Data Accession Process
                </a>{" "}
                section of the{" "}
-               <a href="data-publication-guidelines">
+               <a href="/data-publication-guidelines">
                   Data Publication Guidelines
                </a>.</p>
           </div>
@@ -181,7 +183,7 @@ const GettingStartedData = [
                    Data Evaluation Process
                </a>{" "}
                section of the{" "}
-               <a href="data-publication-guidelines">
+               <a href="/data-publication-guidelines">
                   Data Publication Guidelines
                </a>.</p>
           </div>
@@ -190,7 +192,8 @@ const GettingStartedData = [
     ),
   },
   {
-    id: "Data Evaluation Request",
+    id: "data-evaluation-request",
+    label: "Data Evaluation Request",
     content: (
       <>
         <h2 className="display-4">Data Evaluation Request</h2>
@@ -219,7 +222,8 @@ const GettingStartedData = [
     ),
   },
   {
-    id: "Data Publication Request",
+    id: "data-publication-request",
+    label: "Data Publication Request",
     content: (
       <>
         <h2 className="display-4">Data Publication Request</h2>
@@ -235,7 +239,7 @@ const GettingStartedData = [
                Data Publication Process
          </a>{" "}
          section of the{" "}
-         <a href="data-publication-guidelines">
+         <a href="/data-publication-guidelines">
             Data Publication Guidelines
          </a>.
         </p>
@@ -294,7 +298,7 @@ const GettingStartedData = [
                      Data Publication Process
                </a>{" "}
                section of the{" "}
-               <a href="data-publication-guidelines">
+               <a href="/data-publication-guidelines">
                   Data Publication Guidelines
                </a>.
             </p>
@@ -323,7 +327,8 @@ const GettingStartedData = [
     ),
   },
   {
-    id: "Track Your Request Status",
+    id: "track-your-request-status",
+    label: "Track Your Request Status",
     content: (
       <>
         <h2 className="display-4">Track Your Request Status</h2>
@@ -340,7 +345,8 @@ const GettingStartedData = [
     ),
   },
   {
-    id: "Communicate with the DAAC",
+    id: "communicate-with-the-daac",
+    label: "Communicate with the DAAC",
     content: (
       <>
         <h2 className="display-4">Communicate with the DAAC</h2>

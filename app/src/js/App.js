@@ -183,6 +183,8 @@ class App extends Component {
                 <AuthInvalidModal />
                 <Switch>
                 <Redirect exact from='/login' to='/auth' />
+                {/* Help pages link to /dashboard; when the app is served at the root (local dev) that path is the dashboard home. */}
+                <Redirect exact from='/dashboard' to='/' />
                 {/* Old underscore help URLs stay valid for existing bookmarks and external links. */}
                 <Route
                   exact

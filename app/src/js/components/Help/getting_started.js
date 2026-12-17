@@ -74,7 +74,7 @@ const GettingStarted = () => {
                     scrollToSection(section.id);
                   }}
                 >
-                  {section.id.charAt(0).toUpperCase() + section.id.slice(1)}
+                  {section.label || section.id}
                 </a>
               </li>
             ))}
