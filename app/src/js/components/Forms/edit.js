@@ -198,7 +198,7 @@ class EditForm extends React.Component {
               </div>
             </section>
             {hasPrivilege && (
-              <section className='page__section'>
+              <div className='page__section'>
                 <Link
                   className={'button button--cancel button__animation--md button__arrow button__arrow--md button__animation button--secondary'}
                   to={'/forms'}
@@ -214,7 +214,7 @@ class EditForm extends React.Component {
                 >
                   Submit
                 </button>
-              </section>
+              </div>
             )}      
           </div>
         </div>

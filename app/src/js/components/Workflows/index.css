@@ -96,11 +96,11 @@
   }
 
   .init-node {
-    background-color: #4caf50;
+    background-color: #1b5e20; /* 7.87:1 with white text; was 2.78:1 */
   }
   
   .close-node {
-    background-color: #f44336;
+    background-color: #a3160d; /* 7.84:1 with white text; was 3.68:1 */
   }
   
   .other-node {
@@ -247,7 +247,7 @@
   }
 
   .init-node {
-    background-color: #4caf50;
+    background-color: #1b5e20; /* 7.87:1 with white text; was 2.78:1 */
     color: white;
     border-radius: 5px;
     padding: 10px;
@@ -255,7 +255,7 @@
   }
   
   .close-node {
-    background-color: #f44336;
+    background-color: #a3160d; /* 7.84:1 with white text; was 3.68:1 */
     color: white;
     border-radius: 5px;
     padding: 10px;

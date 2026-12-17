@@ -145,8 +145,10 @@ const Metadata = ({ data, accessors }) => {
                           fontSize: '0.75rem',
                           whiteSpace: 'nowrap',
                           opacity: copiedIndex === idx ? 1 : 0,
+                          // Hidden from screen readers and crawlers while not shown (opacity alone keeps it readable).
+                          visibility: copiedIndex === idx ? 'visible' : 'hidden',
                           pointerEvents: 'none',
-                          transition: 'opacity 0.2s ease-in-out',
+                          transition: 'opacity 0.2s ease-in-out, visibility 0.2s',
                           zIndex: 1000
                         }}
                       >

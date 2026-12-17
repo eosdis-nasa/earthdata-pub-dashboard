@@ -745,7 +745,7 @@ class FormOverview extends React.Component {
         </div> : ''}
         <div style={{ clear: 'both' }}></div>
 
-        <section className='page__section'>
+        <div className='page__section'>
           {this.state.reviewerError ? <ErrorReport report={this.state.reviewerError} truncate={true} /> : null}
           {errors.length ? <ErrorReport report={errors} truncate={true} /> : null}
           <div>
@@ -753,8 +753,8 @@ class FormOverview extends React.Component {
               {newSections}
             </ul>
           </div>
-        </section>
-        <section className='page_section'>
+        </div>
+        <div className='page_section'>
           {this.state.clone
             ? <div className='flex__row reject-approve'>
                 <div className='flex__item--spacing'>
@@ -779,7 +779,7 @@ class FormOverview extends React.Component {
               ? <><ReviewStep /></>
               : null
             }
-        </section>
+        </div>
         <Modal show={this.state.showModal} onHide={this.handleCloseModal} className="custom-modal">
           <Modal.Header closeButton>
             <Modal.Title>Reviewers Notified</Modal.Title>

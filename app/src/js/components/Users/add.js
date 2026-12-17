@@ -180,7 +180,7 @@ const AddUser = ({ dispatch, match, groups, roles, privileges, newUserStatus }) 
               </section>
               {
                 canCreate
-                  ? <section className='page__section'>
+                  ? <div className='page__section'>
                   <Link className={'button button--cancel button__animation--md button__arrow button__arrow--md button__animation button--secondary'}
                   to={'/users'} id='cancelButton' aria-label="cancel user editing">
                       Cancel
@@ -189,7 +189,7 @@ const AddUser = ({ dispatch, match, groups, roles, privileges, newUserStatus }) 
                   onClick={handleSubmit} aria-label="submit your user">
                       Submit
                   </button>
-                </section>
+                </div>
                   : null
               }
           </div>

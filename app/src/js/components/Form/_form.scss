@@ -3,7 +3,7 @@
 }
 
 input, textarea, select, .form__element__select {
-  border: 1px solid lighten($lightest-grey, 4%);
+  border: 1px solid #767676; // 3:1+ against white and #f8f8f8 (WCAG 1.4.11); was lighten($lightest-grey, 4%) at ~1.2:1
   box-shadow: $shadow__default;
   background-color: $white;
   border-radius: .5em;

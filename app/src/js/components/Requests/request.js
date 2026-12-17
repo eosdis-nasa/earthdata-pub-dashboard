@@ -241,12 +241,12 @@ class RequestOverview extends React.Component {
               isMulti={false} />
           </div>
           <br></br>
-          <section className='page__section save-section hidden'>
+          <div className='page__section save-section hidden'>
             <button className={'button button--submit button__animation--md button__arrow button__arrow--md button__animation button__arrow--white'}
               onClick={this.handleSubmit} aria-label="change workflow step">
               Save
             </button>
-          </section>
+          </div>
         </div>
       </>
     );
@@ -506,9 +506,9 @@ class RequestOverview extends React.Component {
                 }
               </div>
             </section>
-            <section className='page__section'>
+            <div className='page__section'>
               {workflowSave}
-            </section>
+            </div>
             {showTable
               ? <section className='page__section'>
                 <div className='heading__wrapper--border'>

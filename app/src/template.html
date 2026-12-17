@@ -11,6 +11,10 @@
       content="Submit, track and manage NASA Earth science data publication requests with Earthdata Pub, and find guidance on working with the NASA DAACs."
     />
     <link rel="author" type="text/plain" href="humans.txt" />
+    <!-- Earthdata top bar styles: tophat2.js builds its markup first and adds these links afterwards,
+         so without them here the bar shows as unstyled text on every page load (e.g. during login redirects). -->
+    <link rel="stylesheet" href="https://cdn.earthdata.nasa.gov/tophat2/tophat2.css" />
+    <link rel="stylesheet" href="https://cdn.earthdata.nasa.gov/eui/1.0.6/eui-icon-library.css" />
         <!-- FontAwesome JS Kit v4.7.0 -->
         <script src="https://kit.fontawesome.com/0df318ad70.js" crossorigin="anonymous"></script>
         <!--/FontAwesome JS Kit v4.7.0 -->

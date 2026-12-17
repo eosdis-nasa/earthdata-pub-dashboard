@@ -198,16 +198,18 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
     <div className="flow-container">
       { 
         <div className="metadata-form">
-          <label className='heading--small' htmlFor="Short Name">Short Name</label>
+          <label className='heading--small' htmlFor="workflow_short_name">Short Name</label>
             <input
+              id="workflow_short_name"
               type="text"
               value={metadata.short_name}
               onChange={(e) =>
                 setMetadata({ ...metadata, short_name: e.target.value })
               }
             />
-          <label className='heading--small'>Version </label>
+          <label className='heading--small' htmlFor="workflow_version">Version</label>
             <input
+              id="workflow_version"
               type="number"
               value={metadata.version}
               onChange={(e) =>
@@ -215,8 +217,9 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
               }
             />
          
-          <label className='heading--small'>Long Name</label>
+          <label className='heading--small' htmlFor="workflow_long_name">Long Name</label>
             <input
+              id="workflow_long_name"
               type="text"
               value={metadata.long_name}
               onChange={(e) =>
@@ -224,8 +227,9 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
               }
             />
           
-          <label className='heading--small'>Description</label>
+          <label className='heading--small' htmlFor="workflow_description">Description</label>
             <textarea
+              id="workflow_description"
               rows="6"
               cols="50"
               value={metadata.description}
