@@ -43,7 +43,6 @@ import OverviewApp from './components/Help/app';
 import Tophat2 from './components/Tophat/top_hat';
 import ErrorBoundary from './components/Errors/ErrorBoundary';
 import { Logout } from './components/Logout';
-import DevA11yPage from './components/DevA11yReport/page';
 import StatusBanner from './components/StatusBanner/status_banner';
 import AuthInvalidModal from './components/AuthInvalidModal';
 import { titleForPath } from './utils/page-title';
@@ -82,7 +81,6 @@ const MainRoutes = ({ activeRoute }) => {
     { path: '/conversations/', component: Conversations },
     { path: '/rules', component: Rules },
     { path: '/modules', component: Modules },
-    { path: '/508-report', component: DevA11yPage },
     { path: '/upload', component: Upload },
     { path: '/test-api', component: TestApi },
     { path: '/steps', component: Steps },
@@ -91,7 +89,11 @@ const MainRoutes = ({ activeRoute }) => {
   ];
 
   const current = `${history.location.pathname}${history.location.search || ''}`;
-  const target = activeRoute && activeRoute.startsWith('/') && !activeRoute.startsWith('//') ? activeRoute : current;
+  let target = activeRoute && activeRoute.startsWith('/') && !activeRoute.startsWith('//') ? activeRoute : current;
+  // A path-only target must not drop ?requestId and &step when the path already matches.
+  if (target.indexOf('?') === -1 && target === history.location.pathname) {
+    target = current;
+  }
   const moving = target !== current;
 
   useEffect(() => {
@@ -157,14 +159,14 @@ class App extends Component {
     const parts = url.split("/").filter((part, index) => index !== 0 && part !== ""); 
     
     let pathValue = parts.length > 1 
-    ? parts[1] && (["getting_started", "data_publication_guidelines", "help"].some(prefix => parts[1].startsWith(prefix)) ? parts[1] : false) 
+    ? parts[1] && (["getting-started", "data-publication-guidelines", "help"].some(prefix => parts[1].startsWith(prefix)) ? parts[1] : false) 
     : 'help';
 
     if (
       parts[0].includes("localhost") && 
       (!parts[1] || 
       (parts[1] !== 'help' && 
-      !["getting_started", "data_publication_guidelines", "dashboard"].some(prefix => parts[1]?.startsWith(prefix))))
+      !["getting-started", "data-publication-guidelines", "dashboard"].some(prefix => parts[1]?.startsWith(prefix))))
     ) {
       pathValue = false;
     }
@@ -181,6 +183,14 @@ class App extends Component {
                 <AuthInvalidModal />
                 <Switch>
                 <Redirect exact from='/login' to='/auth' />
+                {/* Old underscore help URLs stay valid for existing bookmarks and external links. */}
+                <Route
+                  exact
+                  path={['/getting_started', '/data_publication_guidelines']}
+                  render={({ location }) => (
+                    <Redirect to={{ ...location, pathname: location.pathname.replace(/_/g, '-') }} />
+                  )}
+                />
                 <Route path='/auth' component={Auth} />
                 <Route path='/error' component={Error} />
 

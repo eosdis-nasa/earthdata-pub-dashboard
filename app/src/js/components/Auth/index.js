@@ -67,7 +67,7 @@ class Auth extends React.Component {
               aria-labelledby="modal__oauth-modal"
             >
               <Modal.Header className="oauth-modal__header" closeButton={false}>
-                <img src={mainLogo} alt="" />
+                <img src={mainLogo} alt="" width="110" height="92" />
                 {this.state.body == '' &&
                   <Modal.Title as="h1" id="modal__oauth-modal" className="oauth-modal__title">Welcome to Earthdata Pub</Modal.Title>}
                 {this.state.body == '' &&

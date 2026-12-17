@@ -52,11 +52,6 @@ text {
   fill: #444444;
 }
 
-rect {
-  ry: 5;
-  rx: 5;
-}
-
 .node rect {
   stroke: #555;
   fill: #fff;
@@ -73,8 +68,6 @@ rect {
 }
 
 .terminus rect {
-  ry: 25px;
-  rx: 25px;
   fill: #ffda75;
 }
 

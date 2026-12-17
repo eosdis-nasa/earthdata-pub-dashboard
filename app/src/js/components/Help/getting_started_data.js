@@ -19,7 +19,7 @@ const GettingStartedData = [
           publish your data with a{" "}
           <a
             title="List of NASA DAACs"
-            href="data_publication_guidelines#daacs"
+            href="data-publication-guidelines#daacs"
           >
             NASA Distributed Active Archive Center (DAAC)
           </a>.
@@ -28,12 +28,12 @@ const GettingStartedData = [
           For more information on the data publication process, see the{" "}
           <a
             title="data publication process"
-            href="data_publication_guidelines#publication"
+            href="data-publication-guidelines#publication"
           >
             Data Publication Process
           </a>{" "}
           section of the{" "}
-          <a href="data_publication_guidelines">
+          <a href="data-publication-guidelines">
             Data Publication Guidelines
           </a>
           .
@@ -61,7 +61,7 @@ const GettingStartedData = [
             contact us
             </a>. If you know
           at which{" "}
-          <a href="data_publication_guidelines#daacs">DAAC</a> you would like to
+          <a href="data-publication-guidelines#daacs">DAAC</a> you would like to
           publish your data, please include that in your request.
         </p>
         <p>
@@ -73,7 +73,7 @@ const GettingStartedData = [
         <span className="mfa-tooltip">
          <FontAwesomeIcon
             icon={faInfoCircle }
-            style={{ color: "#206EA7", marginLeft: "5px", width: "15px", height: "15px" }}
+            style={{ color: "#1A5886", marginLeft: "5px", width: "15px", height: "15px" }}
          />
          <span className="mfa-tooltiptext">
             Earthdata Pub uses MFA, a security system that requires users to provide two or more verification factors to gain access to an account or system. 
@@ -97,11 +97,11 @@ const GettingStartedData = [
           If your data have not been assigned to a DAAC, you will need to have
           your data approved through the Data Accession process. For more
           information on this process, see the{" "}
-          <a href="/data_publication_guidelines#accession">
+          <a href="/data-publication-guidelines#accession">
             Data Accession Process
           </a>{" "}
           section of the{" "}
-          <a href="data_publication_guidelines">
+          <a href="data-publication-guidelines">
             Data Publication Guidelines
           </a>
           . If your data have already been assigned to a DAAC, and you have
@@ -140,7 +140,7 @@ const GettingStartedData = [
               The information you provide will be used to review and approve your Data Accession Request.
             </p>
             <div className="tip-box d-flex align-items-center p-2 mt-2 icon-div" style={{ backgroundColor: "#f8f9fa", borderRadius: "5px", width: "550px" }}>
-               <span className="icon_box_bulb"><img src={Bulb} alt="Tip" width="20" /></span>{" "}
+               <span className="icon_box_bulb"><img src={Bulb} alt="Tip" width="21" height="30" /></span>{" "}
                <span className="icon-text">Tip: You can save your progress and return to the form later.</span>
             </div>
           </div>
@@ -152,11 +152,11 @@ const GettingStartedData = [
             <h3>Submit your request</h3>
             <p>After you have filled in the Data Accession Request form, click on “Submit” to submit the request. 
                This will initiate the Data Accession process. For more information on this process, see the {''}
-               <a href="/data_publication_guidelines#accession">
+               <a href="/data-publication-guidelines#accession">
                   Data Accession Process
                </a>{" "}
                section of the{" "}
-               <a href="data_publication_guidelines">
+               <a href="data-publication-guidelines">
                   Data Publication Guidelines
                </a>.</p>
           </div>
@@ -169,7 +169,7 @@ const GettingStartedData = [
             <p>Your data will be evaluated by NASA Earth Science Data and Information Systems (ESDIS) personnel who will determine whether your data are approved to be published at a DAAC. 
                The decision will be documented in the Earthdata Pub Dashboard, and you will receive an email explaining the decision.</p>
             <p>If your Data Accession request has been approved, you will be assigned to one or more {''} 
-               <a href="/data_publication_guidelines#daacs">
+               <a href="/data-publication-guidelines#daacs">
                   ESDIS DAACs
                </a>{" "}, and you can move to the data publication process.
             </p>
@@ -177,11 +177,11 @@ const GettingStartedData = [
             <p>In some cases, ESDIS may require an additional DAAC-led evaluation of your request, to determine if the ESDIS archive is the appropriate place for your data. 
                If so, you will be asked to complete a Data Evaluation Request, 
                which you will need to complete and submit to the designated DAAC. For more information on the data evaluation process, please see the {''}
-               <a href="/data_publication_guidelines#evaluation">
+               <a href="/data-publication-guidelines#evaluation">
                    Data Evaluation Process
                </a>{" "}
                section of the{" "}
-               <a href="data_publication_guidelines">
+               <a href="data-publication-guidelines">
                   Data Publication Guidelines
                </a>.</p>
           </div>
@@ -231,11 +231,11 @@ const GettingStartedData = [
           DAAC staff will contact you with instructions on which data to submit to which DAAC. 
           For more information on the data publication process, 
           please see the {''}
-         <a href="/data_publication_guidelines#publication">
+         <a href="/data-publication-guidelines#publication">
                Data Publication Process
          </a>{" "}
          section of the{" "}
-         <a href="data_publication_guidelines">
+         <a href="data-publication-guidelines">
             Data Publication Guidelines
          </a>.
         </p>
@@ -252,7 +252,7 @@ const GettingStartedData = [
               The form will be routed to the appropriate DAAC.
             </p>
             <div className="tip-box d-flex align-items-center p-2 mt-2 icon-div" style={{ backgroundColor: "#f8f9fa", borderRadius: "5px", width: "550px" }}>
-               <span className="icon_box_bulb"><img src={Bulb} alt="Tip" width="20" /></span>{" "}
+               <span className="icon_box_bulb"><img src={Bulb} alt="Tip" width="21" height="30" /></span>{" "}
                <span className="icon-text">Tip: You can save your progress and return to the form later.</span>
             </div>
           </div>
@@ -290,16 +290,16 @@ const GettingStartedData = [
             <p>
                For more information on the typical activities performed during data publication, as well as your role and the role of the DAAC, 
                see the {''}
-               <a href="/data_publication_guidelines#publication">
+               <a href="/data-publication-guidelines#publication">
                      Data Publication Process
                </a>{" "}
                section of the{" "}
-               <a href="data_publication_guidelines">
+               <a href="data-publication-guidelines">
                   Data Publication Guidelines
                </a>.
             </p>
             <div className="tip-box d-flex align-items-center p-2 mt-2 icon-div" style={{ backgroundColor: "#f8f9fa", borderRadius: "5px", width: "650px" }}>
-              <span className="icon_box"><img src={Note} alt="Note" width="20" /> </span>{" "}
+              <span className="icon_box"><img src={Note} alt="Note" width="25" height="25" /> </span>{" "}
               <span className="icon-text">Note: Some data publication steps and services may vary between DAACs.</span>
             </div>
           </div>
@@ -316,7 +316,7 @@ const GettingStartedData = [
         </div>
 
          <div className="tip-box d-flex align-items-center p-2 mt-2 icon-div" style={{ backgroundColor: "#f8f9fa", borderRadius: "5px", width: "97%" }}>
-            <span className="icon_box_bulb"><img src={Bulb} alt="Tip" width="20" /></span>{" "}
+            <span className="icon_box_bulb"><img src={Bulb} alt="Tip" width="21" height="30" /></span>{" "}
             <span className="icon-text"> Tip: If you are submitting Data Publication Requests for multiple, similar data products, you can clone an existing request and use it as a template for additional requests. On the Requests page, click on the request you want to clone. Click on the <span className='dropdown__options__btn button--green button button--small settings-color'></span> {' '} icon in the upper right corner and select “Clone Request”. Edit the cloned request.</span>
          </div>
       </>

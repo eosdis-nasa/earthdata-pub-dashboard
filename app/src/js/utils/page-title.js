@@ -1,8 +1,8 @@
 'use strict';
 
 const PAGE_TITLES = [
-  [/\/data_publication_guidelines/, 'Data Publication Guidelines'],
-  [/\/getting_started/, 'Getting Started'],
+  [/\/data[-_]publication[-_]guidelines/, 'Data Publication Guidelines'],
+  [/\/getting[-_]started/, 'Getting Started'],
   [/\/help/, 'Help'],
   [/\/requests\/id\//, 'Request'],
   [/\/requests/, 'Requests'],

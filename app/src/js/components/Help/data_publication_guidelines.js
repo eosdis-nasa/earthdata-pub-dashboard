@@ -62,7 +62,7 @@ const DataPublicationGuidelines = () => {
               id="openButton"
               aria-label="Collapse sidebar"
             >
-              <img width="40px" src={chevronLeft} alt="" />
+              <img width="40" height="40" src={chevronLeft} alt="" />
             </button>
           )}
           <ul className="nav flex-column">
@@ -92,7 +92,7 @@ const DataPublicationGuidelines = () => {
           id="closeButton"
           aria-label="Expand sidebar"
         >
-          <img width="20px" src={chevronRight} alt="" />
+          <img width="20" height="34" src={chevronRight} alt="" />
         </button>
       )}
 

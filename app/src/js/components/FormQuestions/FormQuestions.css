@@ -46,7 +46,7 @@
 }
 
 .questions-component .eui-btn--blue {
-  background-color: #206EA7;
+  background-color: #1A5886;
   margin-right: 10px;
   padding: 0.5em 1em;
   text-align: center;
@@ -63,7 +63,7 @@
 }
 
 .questions-component .eui-btn--green {
-  background-color: #158749;
+  background-color: #106637;
   border: none;
   margin-right: 10px;
   display: inline-block;
@@ -670,7 +670,7 @@
 }
 
 .questions-component .uploaded-files-table th {
-  background-color: #206EA7;
+  background-color: #1A5886;
   color: white;
 }
 
@@ -833,7 +833,7 @@
 }
 
 .questions-component .upload-button {
-  background-color: #206EA7;
+  background-color: #1A5886;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -893,7 +893,7 @@
 }
 
 .custom-table-header {
-  background-color: #206EA7;
+  background-color: #1A5886;
   color: white;
   text-align: center;
 }
@@ -1106,7 +1106,7 @@
 }
 
 .custom-table-header th {
-  background: #206EA7;
+  background: #1A5886;
   color: #fff;
   font-weight: 600;
   text-align: left;
@@ -1134,7 +1134,7 @@
 }
 
 .custom-table thead th.sticky-col {
-  background: #206EA7;
+  background: #1A5886;
   color: #fff;
   z-index: 5;
   max-width: 80px;

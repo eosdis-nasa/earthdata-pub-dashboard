@@ -404,7 +404,7 @@ async updateList() {
     
                         {/* Info Tooltip */}
                         <div className="info-tooltip">
-                          <FontAwesomeIcon icon={faInfoCircle} style={{ color: "#206EA7", cursor: "pointer" }} />
+                          <FontAwesomeIcon icon={faInfoCircle} style={{ color: "#1A5886", cursor: "pointer" }} />
                           <span className="info-tooltip-text">
                             If you are submitting Data Publication Requests for multiple, similar data products, 
                             you can clone an existing request and use it as a template for additional requests. 
@@ -423,7 +423,7 @@ async updateList() {
                             Accession Request
                           </div>
                           <a
-                            href="/getting_started#Data Accession Request"
+                            href="/getting-started#Data Accession Request"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="dropdown-icon"
@@ -441,7 +441,7 @@ async updateList() {
                             Publication Request
                           </div>
                           <a
-                            href="/getting_started#Data Publication Request"
+                            href="/getting-started#Data Publication Request"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="dropdown-icon"
@@ -520,7 +520,7 @@ async updateList() {
               </button>
               <button
                 className="button button--no-icon"
-                style={{ backgroundColor: "#158749" }}
+                style={{ backgroundColor: "#106637" }}
                 onClick={this.submitCode}
                 disabled= { this.state.codeValue.trim() === '' ? true : false }>
                 Submit

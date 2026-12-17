@@ -92,7 +92,7 @@
   .review-node, 
   .action-node {
     color: white;
-    background-color: #206EA7;
+    background-color: #1A5886;
   }
 
   .init-node {
@@ -123,7 +123,9 @@
   }
   
   .insert-button {
-    border: none;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    color: #1A5886;
     border-radius: 50%;
     width: 40px;
     height: 40px;
@@ -136,7 +138,7 @@
   }
   
   .insert-button:hover {
-    background-color: #206EA7;
+    background-color: #1A5886;
     color: white;
   }
   
@@ -148,7 +150,7 @@
   }
 
   .new-request-btn {
-    background-color: #158749;
+    background-color: #106637;
     color: #ffffff;
     padding: 14px 28px 14px 44px;
     font-size: 18px;
@@ -189,7 +191,7 @@
 }
 
 .dropdown-icon:hover {
-  color: #158749;
+  color: #106637;
   text-decoration: none; 
 }
 
@@ -224,7 +226,7 @@
     padding: 10px;
     font-size: 14px;
     color: #fff;
-    background-color: #206EA7;
+    background-color: #1A5886;
     border: none;
     border-radius: 5px;
     cursor: pointer;
@@ -236,7 +238,7 @@
   }
   
   .save-flow-button {
-    background-color: #158749;
+    background-color: #106637;
   }
   
   .add-node-button:hover:not(:disabled),
@@ -272,7 +274,7 @@
   
   
   .save-flow-button {
-    background-color: #158749;
+    background-color: #106637;
     color: white;
   }
   

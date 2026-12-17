@@ -26,7 +26,7 @@ const Header = () => {
   let pathValue = false;
   if (
     parts[0].includes("localhost") &&
-    (!parts[1] || ["getting_started", "data_publication_guidelines", "help", "/"].some(prefix => parts[1]?.startsWith(prefix)))
+    (!parts[1] || ["getting-started", "data-publication-guidelines", "help", "/"].some(prefix => parts[1]?.startsWith(prefix)))
   ) {
     pathValue = true;
   }
@@ -35,8 +35,8 @@ const Header = () => {
     <>
       <nav className="header">
         <div className="logo-container">
-          <img src={Logo3} alt="NASA Logo" className="nasa-logo logo3" />
-          <img src={Logo2} alt="NASA Logo 2" className="nasa-logo logo2" />
+          <img src={Logo3} alt="NASA Logo" className="nasa-logo logo3" width="286" height="234" />
+          <img src={Logo2} alt="NASA Logo 2" className="nasa-logo logo2" width="286" height="234" />
           <span className="site-title">Earthdata Pub</span>
         </div>
 
@@ -50,10 +50,10 @@ const Header = () => {
           <a href={pathValue ? "/help": "/"} className={location.pathname === "/" || location.pathname === "/help" ? "active" : ""}>
             Home
           </a>
-          <a href="/getting_started" className={location.pathname === "/getting_started" ? "active" : ""}>
+          <a href="/getting-started" className={location.pathname === "/getting-started" ? "active" : ""}>
             Getting Started
           </a>
-          <a href="/data_publication_guidelines" className={location.pathname === "/data_publication_guidelines" ? "active" : ""}>
+          <a href="/data-publication-guidelines" className={location.pathname === "/data-publication-guidelines" ? "active" : ""}>
             Data Publication Guidelines
           </a>
           <a href={pathValue ? "/": "/dashboard"} className={location.pathname === "/dashboard" ? "active" : ""}>

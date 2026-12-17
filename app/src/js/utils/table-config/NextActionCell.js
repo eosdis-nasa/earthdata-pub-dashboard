@@ -63,7 +63,7 @@ const NextActionCell = ({ value, row, workflowId }) => {
             cursor: 'pointer',
             fontSize: '1rem',
             lineHeight: 1,
-            color: '#206EA7'
+            color: '#1A5886'
           }}
           aria-label="More info about this action"
           title="Workflow information"

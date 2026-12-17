@@ -7,7 +7,7 @@
     display: inline-block;
     margin: 0 .4em;
   }
-  a, a:visited,
+  a,
   button,
   button.page-link,
   button.page-item {
@@ -17,6 +17,9 @@
     -moz-transition: all 0.3s;
     padding: 0 .3em;
     border-bottom: none;
+  }
+  a:visited {
+    color: $lighter-grey;
   }
   a:hover {
     color: $ocean-blue;
@@ -78,7 +81,7 @@
     cursor: default;
     opacity: 0.65;
   }
-  .pagination__link--active a, .pagination__link--active a:visited,
+  .pagination__link--active a,
   .pagination__link--active button {
     color: $ocean-blue;
     font-weight: $base-font-semibold;
@@ -100,4 +103,119 @@
   .pagination__link--position.previous {
     left: 40px;
   }
+}
+// Table pager: page count, previous/next, and rows-per-page on one line.
+.pagination.pagination--bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.35rem 0 0.75rem;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .pagination__status {
+    flex: 1 1 0;
+    justify-content: flex-start;
+    white-space: nowrap;
+  }
+
+  .pagination__nav {
+    flex: 0 0 auto;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .pagination__size {
+    flex: 1 1 0;
+    justify-content: flex-end;
+  }
+
+  .page-dropdown {
+    height: 2rem;
+    margin: 0;
+  }
+
+  button.page-link {
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
+
+// Rows-per-page radio group in the table header
+.pagination .page-size {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .45rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.pagination .page-size__legend {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  line-height: 1;
+  color: $lighter-grey;
+  white-space: nowrap;
+}
+
+.pagination .page-size__option {
+  position: relative;
+  margin: 0;
+}
+
+// Hidden visually, still reachable with the keyboard and screen readers.
+.pagination .page-size__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pagination .page-size__label {
+  display: inline-block;
+  min-width: 2.25rem;
+  padding: .2rem .5rem;
+  border: 1px solid $lighter-grey;
+  border-radius: 4px;
+  color: $lighter-grey;
+  background-color: $white;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease 0s;
+}
+
+.pagination .page-size__option:hover .page-size__label {
+  border-color: $ocean-blue;
+  color: $ocean-blue;
+}
+
+.pagination .page-size__input:checked + .page-size__label {
+  background-color: $ocean-blue;
+  border-color: $ocean-blue;
+  color: $white;
+  font-weight: $base-font-semibold;
+}
+
+.pagination .page-size__input:focus-visible + .page-size__label {
+  outline: 2px solid $ocean-blue;
+  outline-offset: 2px;
 }

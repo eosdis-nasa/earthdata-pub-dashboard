@@ -101,7 +101,7 @@ const DataPublicationGuidelinesData = [
         <p>
           All data published at DAACs must be formally approved by NASA and assigned to one or more DAACs.
           For more information on this process, see the{" "}
-          <a title="Data Accession Process" href="/data_publication_guidelines#accession">
+          <a title="Data Accession Process" href="/data-publication-guidelines#accession">
             Data Accession Process
           </a>{" "}
           section.
@@ -140,7 +140,7 @@ const DataPublicationGuidelinesData = [
             <tr><td><a href="https://www.earthdata.nasa.gov/centers/po-daac" className="ext" target="_blank" rel="noreferrer">Physical Oceanography DAAC (PO.DAAC)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Gravity, Ocean Circulation, Ocean Heat Budget, Ocean Surface Topography, Ocean Temperature, Ocean Waves, Ocean Winds, Ocean Salinity, Surface Water</td></tr>
             <tr><td><a href="https://www.earthdata.nasa.gov/news/data-from-sedac-available-again-earthdata-search" className="ext" target="_blank" rel="noreferrer">Socioeconomic Data and Application Data Center (SEDAC)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Synthesized Earth science and socioeconomic data</td></tr>
           </tbody>
-            <caption style={{ captionSide: "bottom", textAlign: "left", fontWeight: "500", paddingTop: "8px" }}>
+            <caption style={{ captionSide: "bottom", textAlign: "left", fontWeight: "500", fontSize: "1rem", paddingTop: "8px" }}>
                Table 1. NASA DAACs and Science Disciplines
             </caption>
         </table>
@@ -190,7 +190,7 @@ const DataPublicationGuidelinesData = [
         <p>All data archived and distributed at DAACs must be formally approved by NASA and assigned to one or more DAACs. This process is called “Accession”.</p>
         <p>The NASA Data Accession process is initiated by submitting a Data Accession request in Earthdata Pub. Your request will be routed to NASA’s Earth Science Data and Information Systems project. An assessment of the following will be conducted:</p>
         <ul>
-          <li>The alignment of the data with NASA’s <a href="data_publication_guidelines#acceptance" className="ext" target="_blank" rel="noreferrer">Data Acceptance Guidelines<span className="visually-hidden"> (opens in a new window)</span></a></li>
+          <li>The alignment of the data with NASA’s <a href="data-publication-guidelines#acceptance" className="ext" target="_blank" rel="noreferrer">Data Acceptance Guidelines<span className="visually-hidden"> (opens in a new window)</span></a></li>
           <li>The program(s) and funding source(s) under which the data were, or will be, created.</li>
         </ul>
         <p>
@@ -231,7 +231,7 @@ const DataPublicationGuidelinesData = [
 The table below summarizes the typical activities performed during and after the publication of your data product, as well as your role and the role of the DAAC in these activities.
         </p>
         <div className="tip-box d-flex align-items-center p-2 mt-2 icon-div" style={{ backgroundColor: "#f8f9fa", borderRadius: "5px", width: "97%" }}>
-          <span className="icon_box"><img src={Note} alt="Tip" width="20" /></span>{" "}
+          <span className="icon_box"><img src={Note} alt="Tip" width="25" height="25" /></span>{" "}
           <span className="icon-text">
             Note: The activities you may be asked to perform could differ from what is shown here depending on the mission or project requirements, the data Level of Service, and DAAC-specific processes.
           </span>
@@ -347,7 +347,7 @@ The table below summarizes the typical activities performed during and after the
       </td>
     </tr>
   </tbody>
-  <caption style={{ captionSide: "bottom", textAlign: "left", fontWeight: "500", paddingTop: "8px" }}>
+  <caption style={{ captionSide: "bottom", textAlign: "left", fontWeight: "500", fontSize: "1rem", paddingTop: "8px" }}>
     Table 2. Summary of Data Publication Activities
   </caption>
 </table>

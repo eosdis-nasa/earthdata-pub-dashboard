@@ -2,7 +2,29 @@ import { useEffect } from "react";
 import React from "react";
 import { ensureFeedbackScrollIntoView } from "../../utils/feedback";
 
+function sizeImage (img) {
+  if (img.hasAttribute("width") && img.hasAttribute("height")) return;
+  const apply = () => {
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    img.setAttribute("width", String(img.naturalWidth));
+    img.setAttribute("height", String(img.naturalHeight));
+  };
+  if (img.complete) {
+    apply();
+  } else if (!img.dataset.edpubSizePending) {
+    img.dataset.edpubSizePending = "true";
+    img.addEventListener("load", apply, { once: true });
+  }
+}
+
+// The FBM script injects #feedback-icon without width/height, which makes the layout shift as it loads.
+function sizeFeedbackIcon () {
+  const icon = document.getElementById("feedback-icon");
+  if (icon && icon.tagName === "IMG") sizeImage(icon);
+}
+
 function nameTophatLinks () {
+  sizeFeedbackIcon();
   const root = document.getElementById("earthdata-tophat2");
   if (!root) return;
   const names = [

@@ -87,13 +87,16 @@ body {
   margin-left: -21px;
 }
 
-a, a:visited {
+a {
   cursor: pointer;
-  transition: opacity 0.24s ease 0s;
   text-decoration: none;
   transition: all 0.3s ease 0s;
   color: $ocean-blue;
   border-bottom: 1px solid rgba(34, 118, 172, .2);
+}
+
+a:visited {
+  color: $ocean-blue;
 }
 
 .csv__download {
@@ -109,13 +112,13 @@ a:active {
   outline: none;
 }
 
-.link--no-underline, .link--no-underline:hover, .link--no-underline:visited {
+.link--no-underline, .link--no-underline:hover {
   border-bottom: 0;
 }
 
-.link--secondary, .link--secondary:visited {
+.link--secondary {
   color: $ocean-blue;
-  font-size: .88em;
+  font-size: 1rem;
   font-weight: $base-font-regular;
   border-bottom: 1px solid $ocean-blue;
   transition: all 0.3s ease 0s;
@@ -205,6 +208,7 @@ a:active {
     img {
       padding-top: 16.2px;
       height: 60px;
+      width: auto;
     }
     div {
       margin-top: 35px;
@@ -465,10 +469,6 @@ a:active {
 .right-ul{
   margin-top:0rem!important;
 }
-.nav-508 {
-  order: 0;
-  white-space: nowrap;
-}
 .logOut{
   margin-right: 0em!important;
 }
@@ -585,7 +585,7 @@ a:active {
     img {
         height:25px!important;
         width:30px!important;
-        opacity: 70%;
+        opacity: 0.7;
     }
 }
 .openbtn, .closebtn {
@@ -606,17 +606,20 @@ a:active {
   min-width: 175px; 
   min-height: 100vh;
   background-color: $sub-blue;
-  color: #E7E4E4;
+  color: $white;
   margin: 0;
   a {
-    color: #E7E4E4;
+    color: $white;
     border-bottom: none;
+    text-decoration: none;
     .active {
       color: $white;
       border-bottom: 1px solid #E7E4E4;
     }
     &:hover {
       color: $white;
+      border-bottom: none;
+      text-decoration: underline;
     }
   }
   .sidebar__nav--back {
@@ -626,10 +629,16 @@ a:active {
     display: inline-block;
   }
   .sidebar__nav--selected {
-    color: #E7E4E4;
+    color: $white;
     font-weight: $base-font-semibold;
     letter-spacing: .2px;
     border-bottom: 2px solid #E7E4E4;
+    text-decoration: none;
+    &:hover {
+      color: $white;
+      border-bottom: 2px solid #E7E4E4;
+      text-decoration: none;
+    }
   }
   li {
     margin-bottom: 0.75em;
@@ -1062,7 +1071,7 @@ textarea {
 }
 
 .page-link, .page-item {
-  color: #696969 !important;
+  color: #545454 !important;
 }
 
 .width--three-quarters {

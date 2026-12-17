@@ -33,22 +33,20 @@ class WorkflowsOverview extends React.Component {
     // Fetch submission count for a workflow (called on Edit click)
   async fetchWorkflowSubmissionCount(workflow) {
     const { dispatch } = this.props;
+    let count = 0;
     try {
       const workflowCount = await dispatch(submissionsByWorkflowId(workflow?.id));
-      const count = workflowCount?.data?.submission_count;
-
-      this.setState({
-        selectedWorkflowCount: count,
-        showConfirmPopup: true,
-        selectedWorkflow: workflow
-      });
+      if (workflowCount?.data?.submission_count != null) {
+        count = workflowCount.data.submission_count;
+      }
     } catch (error) {
       console.error('Error fetching workflow count:', error);
-      this.setState({
-        workflowRequestCount: 0,
-        showConfirmPopup: false
-      });
     }
+    this.setState({
+      selectedWorkflowCount: count,
+      showConfirmPopup: true,
+      selectedWorkflow: workflow
+    });
   }
 
   async componentDidMount () {

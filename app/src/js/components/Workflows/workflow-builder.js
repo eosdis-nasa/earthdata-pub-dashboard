@@ -56,7 +56,7 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
       const buildNodes = () => {
         const generatedNodes = [];
         let currentStep = "init";
-        const initialFlowDataSteps = initialFlowData.steps;
+        const initialFlowDataSteps = initialFlowData.steps || {};
         while (currentStep && currentStep !== "close") {
           const currentNode = initialFlowDataSteps[currentStep];
           if (!currentNode) break;
@@ -70,13 +70,11 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
         }
 
         if (currentStep === "close") {
-          const closeNode = initialFlowDataSteps["close"];
-          if (closeNode) {
-            generatedNodes.push({
-              ...closeNode,
-              name: formatName("close"),
-            });
-          }
+          const closeNode = initialFlowDataSteps.close;
+          generatedNodes.push({
+            ...(closeNode || { step_id: "close", type: "close" }),
+            name: formatName("close"),
+          });
         }
 
         return generatedNodes;
@@ -92,10 +90,11 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
   }, [initialFlowData]);
 
   useEffect(() => {
+    const stepOptions = Array.isArray(initialNodeOptions) ? initialNodeOptions : [];
     const usedStepNames = nodes.map((node) =>
       node.name.toLowerCase().replace(/ /g, "_")
     );
-    const availableOptions = initialNodeOptions.filter(
+    const availableOptions = stepOptions.filter(
       (option) => !usedStepNames.includes(option.step_name)
     );
     setNodeOptions(availableOptions);
@@ -105,7 +104,8 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
     if (!selectedNodes.length || selectedNodeIndex === null) return;
   
     const newNodes = selectedNodes.map((selected) => {
-      const fullNodeDetails = initialNodeOptions.find(
+      const stepOptions = Array.isArray(initialNodeOptions) ? initialNodeOptions : [];
+      const fullNodeDetails = stepOptions.find(
         (option) => option.step_id === selected.step_id
       );
       return {
@@ -114,10 +114,11 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
       };
     });
   
-    const getConflictingSteps = (workflows, currentWorkflowId, stepList) => {
+    const getConflictingSteps = (workflowList, currentWorkflowId, stepList) => {
+      const list = Array.isArray(workflowList) ? workflowList : [];
       return stepList
         .filter(({ step_name }) =>
-          workflows.some(({ id, steps }) =>
+          list.some(({ id, steps }) =>
             id !== currentWorkflowId && steps?.hasOwnProperty(step_name)
           )
         )
@@ -157,7 +158,7 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
 
       const nodeData =
       initialFlowData?.steps?.[node.name.toLowerCase().replace(/ /g, "_")] ||
-        initialNodeOptions.find(
+        (Array.isArray(initialNodeOptions) ? initialNodeOptions : []).find(
           (option) =>
             option.step_name === node.name.toLowerCase().replace(/ /g, "_")
         ) ||

@@ -34,7 +34,7 @@ const WorkflowArrowBreadCrumb = ({ steps = [], currentStep = 2 }) => {
           : 'rgb(169, 241, 208)';
 
         const bgColor = isActive
-          ? '#158749'
+          ? '#106637'
           : isPast
           ? '#f0f0f0'
           : '#e3f1e9';

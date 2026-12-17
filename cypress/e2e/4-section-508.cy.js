@@ -50,8 +50,8 @@ function pagesUnderTest () {
     home: '/',
     auth: '/auth',
     help: '/help',
-    'getting started': '/getting_started',
-    'data publication guidelines': '/data_publication_guidelines'
+    'getting started': '/getting-started',
+    'data publication guidelines': '/data-publication-guidelines'
   }, Cypress.env('dashboard_pages'));
 }
 

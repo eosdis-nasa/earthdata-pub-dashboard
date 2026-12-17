@@ -2733,7 +2733,7 @@ const handleEnterKey = (event) => {
                                                         style={{
                                                           width: `${percent}%`,
                                                           height: '100%',
-                                                          backgroundColor: percent > 0 ? '#206EA7' : '#fff',
+                                                          backgroundColor: percent > 0 ? '#1A5886' : '#fff',
                                                           transition: 'width 250ms ease-out',
                                                           display: 'flex',
                                                           alignItems: 'center',
