@@ -86,7 +86,7 @@ export const assignWorkflow = (request, formalName) => {
     return formalName;
   } else {
     return <Link className={'button button--medium button--green form-group__element--left button--no-icon assign-workflow'}
-               to={`${request}`} name={'assignButton'} aria-label={formalName || 'assign workflow'}>{formalName}</Link>;
+               to={`${request}`} aria-label={formalName || 'assign workflow'}>{formalName}</Link>;
   }
 };
 
@@ -105,7 +105,7 @@ export const assignDaacs = (request, formalName) => {
     return formalName;
   } else {
     return <Link className={'button button--medium button--green form-group__element--left button--no-icon assign-workflow'}
-               to={`${request}`} name={'assignButton'} aria-label={formalName || 'DAAC assignment'}>{formalName}</Link>;
+               to={`${request}`} aria-label={formalName || 'DAAC assignment'}>{formalName}</Link>;
   }
 };
 

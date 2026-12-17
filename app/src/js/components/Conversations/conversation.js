@@ -310,13 +310,11 @@ const checkForUpdates = async (retryCount = 0) => {
             <label>Filter: </label>
             <button id='all_button'
                 className={'form-group__element--right' + (status === 'inflight' ? ' button--disabled' : '')}
-                aria-label='Get all conversation detail'
                 onClick={(e) => { e.preventDefault();  setSelectedFilter(true); getConversations(dispatch, conversationId, true); }}
               >All
             </button>
             <button id='users_only_button'
                 className={'active form-group__element--right' + (status === 'inflight' ? ' button--disabled' : '')}
-                aria-label='Get user conversation detail'
                 onClick={(e) => { e.preventDefault();  setSelectedFilter(false); getConversations(dispatch, conversationId, false); }}
               >User Comments Only
             </button>

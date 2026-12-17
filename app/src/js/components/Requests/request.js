@@ -378,7 +378,7 @@ class RequestOverview extends React.Component {
       },
       {
         label: 'Initiator',
-        accessor: row => row?.initiator?.name && canViewUsers ? <Link to={`/users/id/${row.initiator.id}`} aria-label="View request creator">{row.initiator.name}</Link> : null
+        accessor: row => row?.initiator?.name && canViewUsers ? <Link to={`/users/id/${row.initiator.id}`}>{row.initiator.name}</Link> : null
       },
       {
         label: 'Request Name',

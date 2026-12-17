@@ -78,12 +78,12 @@
 }
 
 .questions-component .eui-btn--green {
-  background-color: #12713d !important;
+  background-color: #0e5c30 !important; /* 8.1:1 with white (WCAG AAA 1.4.6) */
 }
 
 .questions-component .text-muted {
   display: block;
-  color: #6c757d !important;
+  color: #495057 !important; /* 8.18:1 on white (WCAG AAA 1.4.6) */
   margin-bottom: unset;
   word-wrap: break-word !important;
   margin-top: 0;
@@ -91,7 +91,7 @@
 }
 
 .questions-component .eui-btn--red {
-  background-color: #db1400;
+  background-color: #a3160d; /* 7.84:1 with white (WCAG AAA 1.4.6) */
   border: none;
   display: inline-block;
   padding: 0.5em 1em;
@@ -160,7 +160,7 @@
 
 /* Required */
 .questions-component .required {
-  color: red;
+  color: #a3160d; /* 7.84:1 on white; plain red is 4:1 (WCAG 1.4.3) */
   margin-left: 5px;
 }
 
@@ -536,7 +536,7 @@
   padding-right: 8px !important;
   padding-top: 8px !important;
   padding-bottom: 5px !important;
-  border-color: #b2b2b2 !important;
+  border-color: #767676 !important; /* 3:1+ against white and #e9ecef (WCAG 1.4.11) */
 }
 
 .questions-component textarea {
@@ -547,7 +547,7 @@
   padding-right: 8px !important;
   padding-top: 8px !important;
   padding-bottom: 5px !important;
-  border-color: #b2b2b2 !important;
+  border-color: #767676 !important; /* 3:1+ against white and #e9ecef (WCAG 1.4.11) */
   margin-bottom: 0px !important;
   resize: vertical;
 }
@@ -687,6 +687,7 @@
 }
 
 .questions-component .eui-label {
+  font-size: 16px; /* 12pt minimum for body text (Usability.gov 11:8) */
   margin-top: 10px;
   pointer-events: none;
 }
@@ -696,7 +697,7 @@
 }
 
 .questions-component .form-group-error .required {
-  color: #e3342f;
+  color: #a3160d;
   font-size: 1.25rem;
 }
 
@@ -723,7 +724,7 @@
 }
 
 .questions-component .validation-message {
-  color: #e3342f;
+  color: #a3160d;
   font-size: 0.875em;
   margin-top: 0.25rem;
 }
@@ -757,7 +758,7 @@
 }
 
 .questions-component .section_required {
-  color: #d9534f;
+  color: #a3160d;
   font-size: 1.25rem;
 }
 

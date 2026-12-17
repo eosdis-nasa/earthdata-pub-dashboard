@@ -857,6 +857,7 @@ a:active {
 }
 textarea {
   margin-bottom: 1em;
+  font-size: 16px; /* 12pt minimum for body text (Usability.gov 11:8) */
 }
 /**************************************************
   Progress Bar

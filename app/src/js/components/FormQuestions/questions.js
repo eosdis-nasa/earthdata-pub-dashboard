@@ -1643,9 +1643,8 @@ const handleEnterKey = (event) => {
         <div className="sticky-navbar">
           <div className="button_bar">
             <div
-              align="left"
               className="left_button_bar"
-              style={{ display: readonly ? 'none' : 'block' }}
+              style={{ display: readonly ? 'none' : 'block', textAlign: 'left' }}
             >
               <Button
                 className={`button ${
@@ -1671,9 +1670,8 @@ const handleEnterKey = (event) => {
               </Button>
             </div>
             <div
-              align="right"
               className="right_button_bar"
-              style={{ display: readonly ? 'none' : 'block' }}
+              style={{ display: readonly ? 'none' : 'block', textAlign: 'right' }}
             >
               <Button
                 className="eui-btn--blue"
@@ -1682,7 +1680,6 @@ const handleEnterKey = (event) => {
                   logAction('Save and continue editing');
                   saveFile('continueEditing', false);
                 }}
-                aria-label="save button"
               >
                 {saveLabel}
               </Button>
@@ -1690,7 +1687,6 @@ const handleEnterKey = (event) => {
                 className="eui-btn--blue"
                 disabled={Object.keys(values).length === 0}
                 onClick={draftFile}
-                aria-label="draft button"
               >
                 {draftLabel}
               </Button>
@@ -1704,7 +1700,6 @@ const handleEnterKey = (event) => {
                       saveFile('draft', false);
                       cloneRequest();
                     }}
-                    aria-label="clone button"
                   >
                     {clone}
                   </Button>
@@ -1717,7 +1712,6 @@ const handleEnterKey = (event) => {
                       saveFile('draft', false);
                       cloneRequestByField();
                     }}
-                    aria-label="save button"
                   >
                     {cloneByField}
                   </Button>
@@ -1726,7 +1720,6 @@ const handleEnterKey = (event) => {
               <Button
                 className="eui-btn--green"
                 disabled={Object.keys(values).length === 0}
-                aria-label="submit button"
                 type="submit"
               >
                 {submitLabel}
@@ -1735,7 +1728,6 @@ const handleEnterKey = (event) => {
                 className="eui-btn--red"
                 disabled={!showCancelButton}
                 onClick={cancelForm}
-                aria-label="cancel button"
               >
                 {cancelLabel}
               </Button>
@@ -1819,7 +1811,6 @@ const handleEnterKey = (event) => {
                           type="hidden"
                           id={`question_${a_key}_${b_key}`}
                           style={{ display: question.required ? 'block' : 'none' }}
-                          aria-label="Question Required Message"
                         />
                         <h3
                           className="sub-section-heading"
@@ -1945,12 +1936,10 @@ const handleEnterKey = (event) => {
                                   }
                                   onKeyDown={handleEnterKey}
                                 />
-                                <label
-                                  htmlFor={input.control_id}
-                                  style={{ marginLeft: '5px' }}
-                                >
+                                {/* The wrapping label already names the checkbox; a nested label is invalid HTML. */}
+                                <span style={{ marginLeft: '5px', display: 'inline-block' }}>
                                   {input.label}
-                                </label>
+                                </span>
                                 <span className="checkmark"></span>
                                 <span
                                   className="required"
@@ -2502,12 +2491,9 @@ const handleEnterKey = (event) => {
                                                   }
                                                   onKeyDown={handleEnterKey}
                                                 />
-                                                <label
-                                                  htmlFor={`${input.control_id}_${o_key}`}
-                                                  style={{ marginLeft: '5px' }}
-                                                >
+                                                <span style={{ marginLeft: '5px', display: 'inline-block' }}>
                                                   {option}
-                                                </label>
+                                                </span>
                                                 <span className="radio-item-checkmark"></span>
                                               </label>
                                             ))}
