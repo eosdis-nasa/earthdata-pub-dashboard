@@ -87,7 +87,7 @@ const Tophat2 = () => {
     };
   }, []);
 
-  return <div id="earthdata-tophat2"></div>;
+  return <div id="earthdata-tophat2" role="region" aria-label="NASA Earthdata"></div>;
 };
 
 export default Tophat2;

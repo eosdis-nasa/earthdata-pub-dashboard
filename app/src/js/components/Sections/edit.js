@@ -4,7 +4,7 @@ import { Alert } from 'react-bootstrap';
 import { connect } from 'react-redux';
 import { withRouter, Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
-import AceEditor from 'react-ace';
+import AceEditor from '../AceEditor';
 import {
   getSection,
   updateSection,
@@ -264,7 +264,7 @@ class Sections extends Component {
                 <label className="heading--small">Show If</label>
                 {this.renderAceEditor('show_if', this.showIfRef)}
               </section>
-              <section className="page__section">
+              <div className="page__section">
                 <Link
                     className={'button button--cancel button__animation--md button__arrow button__arrow--md button__animation button--secondary'}
                     to={'/sections'}
@@ -282,7 +282,7 @@ class Sections extends Component {
                     Submit
                   </button>
                 )}
-              </section>
+              </div>
             </div>
           )}
         </div>

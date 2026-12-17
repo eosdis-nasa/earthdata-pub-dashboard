@@ -10,6 +10,13 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import React, { forwardRef, useState, useRef } from 'react';
 
+// Size a textarea to its text: at least its rows, growing as text is added.
+const fitToContent = (el) => {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = `${el.scrollHeight}px`;
+};
+
 // Wrap FontAwesomeIcon inside forwardRef
 const ForwardedFontAwesomeIcon = forwardRef((props, ref) => (
   <span ref={ref}>
@@ -488,7 +495,10 @@ const DynamicTable = ({
                   onChange={(e) =>
                     setFormData({ ...formData, data_prod_comments: e.target.value })
                   }
-                  style={{ fieldSizing: 'content'}}
+                  // Grow with the text (replaces CSS field-sizing, which validators reject).
+                  ref={fitToContent}
+                  onInput={(e) => fitToContent(e.target)}
+                  style={{ overflow: 'hidden' }}
                 />
               </Form.Group>
             </div>

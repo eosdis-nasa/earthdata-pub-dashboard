@@ -344,13 +344,23 @@ return (
       {/* ===== Shared Filters ===== */}
       <div className="shared-filters" style={{ marginBottom: "20px" }}>
         {/* Status Filter */}
-        <label htmlFor="metrics_status_filter">Filter by Status:</label>
-        <select id="metrics_status_filter" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
-          <option value="all">All</option>
-          <option value="active">Active</option>
-          <option value="withdrawn">Withdrawn</option>
-          <option value="closed">Closed</option>
-        </select>
+        {/* Radio buttons rather than a dropdown: only 4 choices, all visible at once (Usability.gov 13:9). Same values and state. */}
+        <fieldset className="metrics-status-filter" style={{ border: 0, margin: 0, padding: 0, display: 'inline-flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          <legend style={{ float: 'left', width: 'auto', margin: 0, padding: 0, fontSize: '0.9rem', fontWeight: 'bold', color: '#333' }}>Filter by Status:</legend>
+          {[['all', 'All'], ['active', 'Active'], ['withdrawn', 'Withdrawn'], ['closed', 'Closed']].map(([value, label]) => (
+            <label key={value} htmlFor={`metrics_status_${value}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', margin: 0, fontWeight: 'normal' }}>
+              <input
+                type="radio"
+                id={`metrics_status_${value}`}
+                name="metrics_status_filter"
+                value={value}
+                checked={statusFilter === value}
+                onChange={(e) => setStatusFilter(e.target.value)}
+              />
+              {label}
+            </label>
+          ))}
+        </fieldset>
 
         {/* DAAC Date Filter */}
         <label htmlFor="metrics_start_date" style={{ marginLeft: "20px" }}>Start Date:</label>

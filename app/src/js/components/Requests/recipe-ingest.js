@@ -11,7 +11,7 @@ import {
 } from '../../actions';
 import { get } from 'object-path';
 import { lastUpdated, seconds } from '../../utils/format';
-import AceEditor from 'react-ace';
+import AceEditor from '../AceEditor';
 import config from '../../config';
 import Loading from '../app/loading-indicator';
 import AsyncCommands from '../form/dropdown-async-command';

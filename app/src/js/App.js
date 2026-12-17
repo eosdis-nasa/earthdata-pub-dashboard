@@ -173,7 +173,7 @@ class App extends Component {
     
     return (
       <div className="routes">
-        <a className="skip-link" href="#main-content">Skip to main content</a>
+        <nav aria-label="Skip links"><a className="skip-link" href="#main-content">Skip to main content</a></nav>
         <Provider store={this.store}>
           <ConnectedRouter history={history}>
             <Suspense fallback={<BrandLoading />}>

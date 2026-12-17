@@ -553,7 +553,7 @@ class FormOverview extends React.Component {
             </ul>
           </div>
         </section>
-        <section className='page_section'>
+        <div className='page_section'>
           {this.state.clone
             ? <div className='flex__row reject-approve'>
                 <div className='flex__item--spacing'>
@@ -578,7 +578,7 @@ class FormOverview extends React.Component {
               ? <><ReviewStep /></>
               : null
             }
-        </section>
+        </div>
       </div>
     );
   }

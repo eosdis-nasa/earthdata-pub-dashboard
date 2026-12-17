@@ -1,6 +1,6 @@
 'use strict';
 import React from 'react';
-import AceEditor from 'react-ace';
+import AceEditor from '../AceEditor';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
@@ -63,7 +63,7 @@ class Metric extends React.Component {
         <section className='page__section page__section__header-wrapper'>
           <h2 className='heading--large heading--shared-content with-description'>{metricName}</h2>
         </section>
-        <section className='page__section'>
+        <div className='page__section'>
           <div className='tab--wrapper'>
             <button className={'button--tab ' + (this.state.view === 'json' ? 'button--active' : '')}
               onClick={() => this.state.view !== 'json' && this.setState({ view: 'json' })}>JSON View</button>
@@ -71,7 +71,7 @@ class Metric extends React.Component {
           <div>
             {this.state.view === 'list' ? this.renderList(data) : this.renderJson(data)}
           </div>
-        </section>
+        </div>
       </div>
     );
   }

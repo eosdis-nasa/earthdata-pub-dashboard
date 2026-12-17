@@ -1,7 +1,7 @@
 'use strict';
 import React, { useEffect, useState } from 'react';
 import { Alert } from 'react-bootstrap';
-import AceEditor from 'react-ace';
+import AceEditor from '../AceEditor';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter, Link, useHistory } from 'react-router-dom';

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, Link, useHistory } from 'react-router-dom';
 import { Button, Form, Container, Row, Col, FormGroup, FormControl, Alert, Spinner, Table, Modal } from 'react-bootstrap';
 import DatePicker from 'react-datepicker';
@@ -151,6 +151,15 @@ const FormQuestions = ({
   const { id } = useParams();
   const dispatch = useDispatch();
   const textareaRef = useRef(null);
+  // Fit a textarea to its saved text when it first appears (replaces CSS field-sizing, which validators reject).
+  // Stable callback, so it runs on mount only; typing is still handled by resize() in onChange/onInput.
+  const fitTextareaOnMount = useCallback((el) => {
+    textareaRef.current = el;
+    if (el) {
+      el.style.height = 'auto';
+      el.style.height = `${el.scrollHeight}px`;
+    }
+  }, []);
   const history = useHistory();
   const logAction = (action) => {
     setLogs((prevLogs) => ({
@@ -2213,7 +2222,7 @@ const handleEnterKey = (event) => {
                                         {input.type === 'textarea' && (
                                           <FormControl
                                             as="textarea"
-                                            ref={textareaRef}
+                                            ref={fitTextareaOnMount}
                                             className={`${
                                               isError(input)
                                                 ? 'form-textarea-error'
@@ -2279,7 +2288,7 @@ const handleEnterKey = (event) => {
                                                 ? 'required'
                                                 : ''
                                             }
-                                            style={{ overflow: 'hidden', fieldSizing: 'content' }}
+                                            style={{ overflow: 'hidden' }}
                                             onChange={(e) => {
                                               handleFieldChange(
                                                 input.control_id,

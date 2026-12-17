@@ -73,7 +73,7 @@ class Header extends React.Component {
       return (!!privileges[path[2]] || privileges.ADMIN) || path[2].match(/CONVERSATION/g) || path[2].match(/METRICS/g);
     });
     return (
-      <div className='header'>
+      <header className='header'>
         <div className='row'>
           <div className='logo'><Link to={{ pathname: '/', search: this.props.location.search }}><img alt="" src={mainLogo} width="110" height="92" /><div>EDPub</div></Link></div>
           <nav>
@@ -111,7 +111,7 @@ class Header extends React.Component {
               : null }
           </nav>
         </div>
-      </div>
+      </header>
     );
   }
 }

@@ -25,7 +25,7 @@ class Main extends Component {
         <IdfsSessionCheck />
         {target !== 'earthdata-pub'
           ? (
-          <div className='app__target--container' role="banner">
+          <div className='app__target--container' role="region" aria-label="Environment">
             <p className='app__target'>{displayCase(target)} ({displayCase(environment)})</p>
           </div>
             )

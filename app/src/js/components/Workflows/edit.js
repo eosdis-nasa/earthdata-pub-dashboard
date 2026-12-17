@@ -1,6 +1,6 @@
 'use strict';
 import React from 'react';
-import AceEditor from 'react-ace';
+import AceEditor from '../AceEditor';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter, Link } from 'react-router-dom';

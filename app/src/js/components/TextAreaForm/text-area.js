@@ -7,7 +7,7 @@ import 'brace';
 import 'brace/mode/json';
 import 'brace/theme/github';
 
-import AceEditor from 'react-ace';
+import AceEditor from '../AceEditor';
 import config from '../../config';
 import { setWindowEditorRef } from '../../utils/browser';
 import ErrorReport from '../Errors/report';
