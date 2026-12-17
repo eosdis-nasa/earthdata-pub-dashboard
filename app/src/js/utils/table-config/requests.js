@@ -165,17 +165,20 @@ export const existingLink = (row, formId, formalName, step, stepType) => {
   }
 };
 
+// Words that must keep their capitals when step names like "esdis_final_review" are shown as labels.
+const ACRONYMS = { esdis: 'ESDIS', daac: 'DAAC', daacs: 'DAACs', nasa: 'NASA', dar: 'DAR', dpr: 'DPR', uwg: 'UWG' };
+
 export const getFormalName = (str) => {
-  if (typeof str === 'undefined') return '';
-  const count = (str.match(/_/g) || []).length;
-  if (count > 0) {
-    str = str.replace(/_/g, ' ');
-  }
-  const words = str.split(' ');
-  for (let i = 0; i < words.length; i++) {
-    words[i] = words[i][0].toUpperCase() + words[i].substr(1);
-  }
-  return words.join(' ');
+  if (typeof str !== 'string' || str === '') return '';
+  return str
+    .replace(/_/g, ' ')
+    .split(' ')
+    .map((word) => {
+      if (!word) return word;
+      const acronym = ACRONYMS[word.toLowerCase()];
+      return acronym || word[0].toUpperCase() + word.substr(1);
+    })
+    .join(' ');
 };
 
 export const stepLookup = (row) => {
@@ -264,8 +267,9 @@ export const tableColumns = [
     },
     id: 'name',
     minWidth: 112,
-    width: 144,
-    maxWidth: 224
+    // Flex share (other columns default to 125): wide enough that "Request Initialized by <name>" stays on one line.
+    width: 200,
+    maxWidth: 400
   },
   {
     Header: 'Request Contact',
@@ -299,19 +303,19 @@ export const tableColumns = [
     Header: 'Created',
     accessor: row => shortDateNoTimeYearFirst(row.created_at),
     id: 'created_at',
-    // width: 110
+    width: 100 // short content (a date or "View"), so it gives its space to Request Name
   },
   {
     Header: 'Latest Edit',
     accessor: row => shortDateNoTimeYearFirst(row.last_change),
     id: 'last_change',
-    // width: 110
+    width: 100 // short content (a date or "View"), so it gives its space to Request Name
   },
   {
     Header: 'Conversation',
     accessor: (row) => row.conversation_id ? <Link to={{ pathname: `/conversations/id/${row.conversation_id}` }}>View</Link> : null,
     id: 'conversation_id',
-    // width: 120
+    width: 100 // short content (a date or "View"), so it gives its space to Request Name
   },
   {
     Header: 'Next Action',

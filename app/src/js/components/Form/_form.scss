@@ -10,6 +10,9 @@ input, textarea, select, .form__element__select {
   padding: .3em 2em .4em .7em;
   font-size: .86em;
 }
+textarea {
+  font-size: 16px; // 12pt minimum for body text (Usability.gov 11:8); overrides the .86em above
+}
 input[type=submit] {
   font-size: 1em;
 }

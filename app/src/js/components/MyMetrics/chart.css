@@ -38,7 +38,8 @@
   font-size: 1.8rem;
   font-weight: bold;
   color: #ffffff;
-  background: linear-gradient(90deg, #84a9c4, #007acc);
+  /* Darker blues: white text 7.38:1+, gold number 5.26:1+ (large bold text). Was #84a9c4→#007acc at 1.77–2.48:1. */
+  background: linear-gradient(90deg, #134a71, #1a5a85);
   padding: 15px;
   border-radius: 10px;
   box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.15);

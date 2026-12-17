@@ -344,8 +344,8 @@ return (
       {/* ===== Shared Filters ===== */}
       <div className="shared-filters" style={{ marginBottom: "20px" }}>
         {/* Status Filter */}
-        <label>Filter by Status:</label>
-        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+        <label htmlFor="metrics_status_filter">Filter by Status:</label>
+        <select id="metrics_status_filter" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
           <option value="all">All</option>
           <option value="active">Active</option>
           <option value="withdrawn">Withdrawn</option>
@@ -353,14 +353,16 @@ return (
         </select>
 
         {/* DAAC Date Filter */}
-        <label style={{ marginLeft: "20px" }}>Start Date:</label>
+        <label htmlFor="metrics_start_date" style={{ marginLeft: "20px" }}>Start Date:</label>
         <input
+          id="metrics_start_date"
           type="date"
           value={daacFilter.start}
           onChange={(e) => setDaacFilter(prev => ({ ...prev, start: e.target.value }))}
         />
-        <label>End Date:</label>
+        <label htmlFor="metrics_end_date">End Date:</label>
         <input
+          id="metrics_end_date"
           type="date"
           value={daacFilter.end}
           onChange={(e) => setDaacFilter(prev => ({ ...prev, end: e.target.value }))}
@@ -372,7 +374,7 @@ return (
         <h2 style={{ fontSize: "1.4rem", fontWeight: "bold", color: "black", textAlign: "center" }}>
           TOTAL REQUESTS SUBMITTED PER DAAC
         </h2>
-        <p style={{ textAlign: "center", fontSize: "0.9rem", color: "#555" }}>
+        <p style={{ textAlign: "center", fontSize: "1rem", color: "#555" }}>
           Breakdown of the total count per DAAC.
         </p>
 
@@ -511,7 +513,7 @@ return (
         <h2 style={{ fontSize: "1.4rem", fontWeight: "bold", color: "black", textAlign: "center" }}>
           TOTAL REQUESTS COUNT PER STEP NAME
         </h2>
-        <p style={{ textAlign: "center", fontSize: "0.9rem", color: "#555" }}>
+        <p style={{ textAlign: "center", fontSize: "1rem", color: "#555" }}>
         Breakdown of the total count per Step Name.
         </p>
   
@@ -647,7 +649,7 @@ return (
         <h2 style={{ fontSize: "1.4rem", fontWeight: "bold", color: "black", textAlign: "center" }}>
           TOTAL STEP NAME COUNT PER DAAC
         </h2>
-        <p style={{ textAlign: "center", fontSize: "0.9rem", color: "#555" }}>
+        <p style={{ textAlign: "center", fontSize: "1rem", color: "#555" }}>
           Stacked bar chart shows the count of step name per DAAC.
         </p>
 

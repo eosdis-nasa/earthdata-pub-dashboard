@@ -1823,6 +1823,7 @@ const handleEnterKey = (event) => {
                           >
                             {question.text}
                           </span>
+                          {' '}
                           <span
                             className="col text-right section_required"
                             style={{ display: question.required ? 'inline' : 'none', marginLeft: '5px' }}
@@ -1941,6 +1942,7 @@ const handleEnterKey = (event) => {
                                   {input.label}
                                 </span>
                                 <span className="checkmark"></span>
+                                {' '}
                                 <span
                                   className="required"
                                   style={{
@@ -1982,7 +1984,7 @@ const handleEnterKey = (event) => {
                                             input.type !== 'table'
                                               ? 'block'
                                               : 'none',
-                                          fontSize: '15px',
+                                          fontSize: '16px',
                                         }}
                                         >
                                           {input.label}:
@@ -2448,13 +2450,17 @@ const handleEnterKey = (event) => {
                                           />
                                         )}
                                         {input.type === 'radio' && (
-                                          <div
+                                          <fieldset
                                             className={`radio-group ${
                                               isError(input)
                                                 ? 'radio-group-error'
                                                 : ''
                                             }`}
                                           >
+                                            {/* Names the group, so "Yes"/"No" are announced with their question (WCAG 2.4.6). */}
+                                            <legend className="visually-hidden">
+                                              {input.label || question.long_name}
+                                            </legend>
                                             {input.enums.map((option, o_key) => (
                                               <label
                                                 key={o_key}
@@ -2497,6 +2503,7 @@ const handleEnterKey = (event) => {
                                                 <span className="radio-item-checkmark"></span>
                                               </label>
                                             ))}
+                                            {' '}
                                             <span
                                               className="required"
                                               style={{
@@ -2507,7 +2514,7 @@ const handleEnterKey = (event) => {
                                             >
                                               required
                                             </span>
-                                          </div>
+                                          </fieldset>
                                         )}
 
                                         {input.type === 'bbox' && (

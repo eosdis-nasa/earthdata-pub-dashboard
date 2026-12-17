@@ -179,8 +179,8 @@
 }
 
 .questions-component .date_formats {
-  color: #595959;
-  font-size: 0.9em;
+  color: #495057; /* 8.18:1 on white (WCAG AAA 1.4.6) */
+  font-size: 1rem; /* 12pt minimum */
 }
 
 .questions-component .date_formats_required {
@@ -433,30 +433,30 @@
 }
 
 .questions-component ::placeholder {
-  color: #DB1400;
+  color: #a3160d; /* matches the "required" label; 7.84:1 on white */
   opacity: 1; 
 }
 
 .questions-component input::placeholder,
 .questions-component textarea::placeholder {
-  color: #DB1400;
+  color: #a3160d; /* matches the "required" label; 7.84:1 on white */
   opacity: 1; 
 }
 
 .questions-component input::-moz-placeholder,
 .questions-component textarea::-moz-placeholder {
-  color: #DB1400;
+  color: #a3160d; /* matches the "required" label; 7.84:1 on white */
   opacity: 1; 
 }
 
 .questions-component input:-ms-input-placeholder,
 .questions-component textarea:-ms-input-placeholder {
-  color: #DB1400;
+  color: #a3160d; /* matches the "required" label; 7.84:1 on white */
 }
 
 .questions-component input::-ms-input-placeholder,
 .questions-component textarea::-ms-input-placeholder {
-  color: #DB1400;
+  color: #a3160d; /* matches the "required" label; 7.84:1 on white */
 }
 
 .questions-component .question_size {
@@ -551,6 +551,14 @@
   margin-bottom: 0px !important;
   resize: vertical;
 }
+/* radio-group is a fieldset: drop the browser's default fieldset box. */
+.questions-component fieldset.radio-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
 .questions-component .radio-group {
   display: flex;
   flex-wrap: wrap;
@@ -752,10 +760,6 @@
   margin-top: 20px;
 }
 
-.questions-component .date_formats {
-  font-size: 0.9em;
-  color: #666;
-}
 
 .questions-component .section_required {
   color: #a3160d;

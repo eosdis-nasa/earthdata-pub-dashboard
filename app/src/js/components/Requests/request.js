@@ -23,7 +23,8 @@ import {
 import { RequestTypeTag } from '../../utils/request-type';
 import Table from '../SortableTable/SortableTable';
 import {
-  stepLookup
+  stepLookup,
+  getFormalName
 } from '../../utils/table-config/requests';
 import Loading from '../LoadingIndicator/loading-indicator';
 import Metadata from '../Table/Metadata';
@@ -75,12 +76,8 @@ class RequestOverview extends React.Component {
   }
 
   toProperCase(str) {
-    return str?.replace(
-      /\w\S*/g,
-      function (txt) {
-        return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
-      }
-    );
+    // Same labels as the requests table (keeps ESDIS, DAAC, ... in capitals).
+    return typeof str === 'string' ? getFormalName(str.toLowerCase()) : str;
   }
 
   setSteps(steps, current) {

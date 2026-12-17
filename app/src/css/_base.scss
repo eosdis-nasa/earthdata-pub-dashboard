@@ -608,7 +608,9 @@ a:active {
   min-width: 17.5rem;
   max-width: 17.5rem;
   min-height: 100vh;
-  background-color: $sub-blue;
+  // One colour for the whole sidebar (was $sub-blue here with a $dark-blue band behind the menu).
+  // White text on $dark-blue is 7.99:1 (AAA); on $sub-blue it was ~6:1.
+  background-color: $dark-blue;
   color: $white;
   margin: 0;
   a {
@@ -664,14 +666,14 @@ a:active {
   content: "";
   top: 0;
   bottom: 0;
-  background: $sub-blue;
+  background: $dark-blue;
   height: 100%;
 }
 
 .sidebar__row {
   display: flex;
   justify-content: left;
-  background-color: $dark-blue;
+  background-color: transparent; // inherits the sidebar colour, so there is no separate band
   padding: 0 1.25rem;
 }
 
@@ -857,7 +859,6 @@ a:active {
 }
 textarea {
   margin-bottom: 1em;
-  font-size: 16px; /* 12pt minimum for body text (Usability.gov 11:8) */
 }
 /**************************************************
   Progress Bar
