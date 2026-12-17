@@ -747,6 +747,7 @@ const DynamicTable = ({
                     <Button
                       variant="secondary"
                       size="md"
+                      aria-label="Add row"
                       onClick={() =>
                         handleOpenModal(
                           Object.entries(fields).map(([key, label]) => ({ name: key, label }))
@@ -790,6 +791,7 @@ const DynamicTable = ({
                           <Button
                             variant="secondary"
                             size="sm"
+                            aria-label="Edit this row"
                             onClick={() =>
                               handleOpenModal(
                                 Object.entries(fields).map(([key, label]) => ({ name: key, label })),
@@ -810,6 +812,7 @@ const DynamicTable = ({
                           <Button
                             variant="secondary"
                             size="sm"
+                            aria-label="Delete this row"
                             onClick={() => removeRow(controlId, index)}
                             disabled={values[controlId].length === 1}
                             className="me-1"
