@@ -96,7 +96,7 @@ class TimeoutWarning extends React.Component {
         centered={true}
         aria-labelledby="modal__timeout-modal">
         <Modal.Header closeButton>
-          <Modal.Title>Session Expiring</Modal.Title>
+          <Modal.Title id="modal__timeout-modal">Session Expiring</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           {tokens.inflight
@@ -109,11 +109,14 @@ class TimeoutWarning extends React.Component {
             className={'button button__animation--md'}
             onClick={this.extendSession.bind(this)}
             disabled={tokens.inflight}>Extend Session</button>
-          <a href={logoutUrlWithRedirect} aria-label="Logout" className='link--no-underline'>
-            <button
-              className={'button button__animation--md button--secondary button__cancel'}
-              onClick={() => this.logoutNow}
-              disabled={tokens.inflight}>Logout Now</button>
+          {/* One link styled as a button (a button inside a link is invalid and is announced wrongly). */}
+          <a
+            href={tokens.inflight ? undefined : logoutUrlWithRedirect}
+            className={'button button__animation--md button--secondary button__cancel link--no-underline'}
+            aria-disabled={tokens.inflight ? 'true' : undefined}
+            role={tokens.inflight ? 'link' : undefined}
+            style={tokens.inflight ? { pointerEvents: 'none', opacity: 0.65 } : undefined}>
+            Logout Now
           </a>
         </Modal.Footer>
       </Modal>

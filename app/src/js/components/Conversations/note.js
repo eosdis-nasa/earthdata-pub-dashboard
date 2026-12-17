@@ -53,9 +53,9 @@ const Note = ({ dispatch, note, conversationId, privileges, user, selectedFilter
                                 <React.Fragment key={idx}>
                                     {idx > 0 ? ', ' : ' '}
                                     {note.id && !note.id.startsWith('temp') ? (
-                                        <a onClick={() => handleDownload({ noteId: note.id, attachment })}>
+                                        <button type="button" className="link-button" style={{ background: 'none', border: 0, padding: 0, color: 'inherit', textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }} onClick={() => handleDownload({ noteId: note.id, attachment })}>
                                             {attachment}
-                                        </a>
+                                        </button>
                                     ) : (
                                         <OverlayTrigger
                                             placement="top"

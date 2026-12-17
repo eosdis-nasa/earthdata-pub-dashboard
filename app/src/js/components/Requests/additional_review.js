@@ -173,11 +173,11 @@ class AdditionalReviewQuestion extends React.Component {
           <div>
             <label style={radioLabelStyles}>
               <input type="radio" style={radioInputStyles} id="review_required_yes" onChange={() => this.setReviewState(true)} checked={this.state.requiresReview === true}/>
-              <label style={{ marginLeft: '5px', marginBottom: '0px', fontSize: '1em' }} htmlFor="review_required_yes">Yes</label>
+              <span style={{ marginLeft: '5px', marginBottom: '0px', fontSize: '1em' }}>Yes</span>
             </label>
             <label style={radioLabelStyles}>
               <input type="radio" style={radioInputStyles} id="review_required_no" onChange={() => this.setReviewState(false)} checked={this.state.requiresReview === false}/>
-              <label style={{ marginLeft: '5px', marginBottom: '0px', fontSize: '1em' }} htmlFor="review_required_no">No</label>
+              <span style={{ marginLeft: '5px', marginBottom: '0px', fontSize: '1em' }}>No</span>
             </label>
           </div>
         </section>
@@ -194,7 +194,7 @@ class AdditionalReviewQuestion extends React.Component {
             : null}
         </section>
         {canReview && (
-        <section className='page__section'>
+        <div className='page__section'>
           <div className='flex__row reject-approve'>
             <div className='flex__item--spacing'>
               <button onClick={() => this.navigateBack()}
@@ -211,7 +211,7 @@ class AdditionalReviewQuestion extends React.Component {
               </button>
             </div>
           </div>
-        </section>
+        </div>
         )}
       </div>
     );

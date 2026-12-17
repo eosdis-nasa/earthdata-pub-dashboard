@@ -90,23 +90,27 @@ class FormOverview extends React.Component {
       isHidden = this.props.requests.detail.data.hidden;
     }
     const { canInitialize } = requestPrivileges(this.props.privileges);
-    await dispatch(getRequest(requestId));
-    let userReviewList = await dispatch(listRequestReviewers(requestId));
-    let allU;
+    // These calls used to run one after another (5 round trips). Only the user list and the form
+    // depend on the request, so: round 1 = request + reviewers + uploaded files, round 2 = users + form.
+    const [, userReviewList] = await Promise.all([
+      dispatch(getRequest(requestId)),
+      dispatch(listRequestReviewers(requestId)),
+      // A failed file listing must not block the form itself.
+      this.getUploadedFiles(requestId).catch((err) => console.error('Listing uploaded files failed', err))
+    ]);
     if(!this.props.requests.detail.data || this.props.requests.detail.data.error){
       this.setState({ showErrorModal: true, errorMessage: 'Error fetching form data, please check on the Form/Request ID.'});
     }else{
       const stepName = this.props.requests?.detail?.data?.step_name;
-      if (stepName && stepName.includes('uwg')) {
-        allU = await dispatch(getDetailedUsers('19ac227b-e96c-46fa-a378-cf82c461b669'));
-      } else {
-        allU = await dispatch(getDetailedUsers());
-      }
+      const [allU] = await Promise.all([
+        stepName && stepName.includes('uwg')
+          ? dispatch(getDetailedUsers('19ac227b-e96c-46fa-a378-cf82c461b669'))
+          : dispatch(getDetailedUsers()),
+        dispatch(getForm(formId, this.props.requests.detail.data.daac_id))
+      ]);
       const dataFilter = this.props.requests.detail.data.step_name;
       const filteredData = (userReviewList?.data || []).filter(item => item.step_name === dataFilter);
       this.setState({filteredReviewers: filteredData, allUsers: allU});
-      await dispatch(getForm(formId, this.props.requests.detail.data.daac_id));
-      await this.getUploadedFiles(requestId);
   
       if (canInitialize && !isHidden) {
         const { history } = this.props;
@@ -206,7 +210,7 @@ class FormOverview extends React.Component {
           <thead>
             <tr key={this.getRandom()}>
               {keys.map((k) => (
-                <th key={this.getRandom()}><u>{enums.find(e => e.key === k).label}</u></th>
+                <th key={this.getRandom()}>{enums.find(e => e.key === k).label}</th>
               ))}
             </tr>
           </thead>
@@ -243,7 +247,7 @@ class FormOverview extends React.Component {
           <thead>
             <tr key={this.getRandom()}>
               {keys.map((k) => (
-                <th key={this.getRandom()}><u>{enums.find(e => e.key === k).label}</u></th>
+                <th key={this.getRandom()}>{enums.find(e => e.key === k).label}</th>
               ))}
             </tr>
           </thead>
@@ -350,7 +354,7 @@ class FormOverview extends React.Component {
         Uploaded File:
       </div>
       <div key={this.getRandom()}>
-        <a onClick={e => this.keyLookup(e, item.file_name)}>{item.file_name}</a>
+        <button type="button" className="link-button" style={{ background: 'none', border: 0, padding: 0, color: 'inherit', textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }} onClick={e => this.keyLookup(e, item.file_name)}>{item.file_name}</button>
       </div>
     </li>
   ));
@@ -421,7 +425,7 @@ class FormOverview extends React.Component {
           if (Array.isArray(question)) {
             for (const b in question) {
               sectionQuestions.push(<li key={this.getRandom()}><br /></li>);
-              sectionQuestions.push(<li style={{ textDecoration: 'underline' }} key={this.getRandom()}>{question[b].long_name}</li>);
+              sectionQuestions.push(<li style={{ fontWeight: 600 }} key={this.getRandom()}>{question[b].long_name}</li>);
               sectionQuestions.push(<li key={this.getRandom()}>{question[b].text}</li>);
               if (question[b].inputs) {
                 for (const a in question[b].inputs) {
@@ -501,7 +505,7 @@ class FormOverview extends React.Component {
   }
 
   async printForm () {
-    const hideItems = ['div.sidebar', 'div.header', 'div.content__header', 'div.app__target--container', 'div.th-wrapper', 'img', 'button', 'a.button', 'section.page__section--top', 'footer', 'hr:last-child'];
+    const hideItems = ['div.sidebar', 'div.header', 'div.content__header', 'div.app__target--container', 'div.th-wrapper', 'img', 'button:not(.link-button)', 'a.button', 'section.page__section--top', 'footer', 'hr:last-child'];
     if (typeof this.props.requests !== 'undefined' &&
       typeof this.props.requests.detail.data !== 'undefined' &&
       typeof this.props.requests.detail.data.step_data !== 'undefined') {
@@ -730,6 +734,7 @@ class FormOverview extends React.Component {
                 value={this.state.selectedReviewers}
                 onChange={this.handleSelectChange}
                 placeholder="Select Reviewers..."
+                aria-label="Select reviewers"
                 components={{ Option: CustomOption }}
               />
               <div className='questions-component' style={{ textAlign: 'right', marginTop: '5px', backgroundColor: 'unset' }}>
