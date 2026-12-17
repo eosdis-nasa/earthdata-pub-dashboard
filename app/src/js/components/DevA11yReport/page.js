@@ -6,6 +6,14 @@ import { isAdminUser } from '../../utils/privileges';
 import pages from './pages';
 import { getA11yScan, startA11yPage, startA11yScan, subscribeA11yScan } from './scan';
 
+function isError (item) {
+  return !item.pass && item.level !== 'warning';
+}
+
+function isWarning (item) {
+  return !item.pass && item.level === 'warning';
+}
+
 const DevA11yPage = ({ isAdmin }) => {
   const allowed = isAdmin;
   const [scan, setScan] = useState(getA11yScan());
@@ -18,10 +26,11 @@ const DevA11yPage = ({ isAdmin }) => {
   }, [allowed]);
 
   const pending = scan.results.reduce((list, page) => {
-    const fails = page.checks.filter((item) => !item.pass);
+    const fails = page.checks.filter(isError);
     if (fails.length) list.push({ name: page.name, path: page.path, fails });
     return list;
   }, []);
+  const warningCount = scan.results.reduce((sum, page) => sum + page.checks.filter(isWarning).length, 0);
   const passed = scan.results.filter((page) => page.checks.every((item) => item.pass));
   const tabs = pages.map(([name, path]) => {
     const result = scan.results.find((item) => item.path === path);
@@ -61,13 +70,17 @@ const DevA11yPage = ({ isAdmin }) => {
       </div>
       <div className="a11y-report__body">
         <p className="a11y-report__lead">
-          Section 508 A and AA, plus the SortSite checks that can run in the browser: NASA header link names, 7:1 contrast (AAA, not a 508 failure), empty table groups, sections without a heading, image size, type under 12pt, short dropdowns, dashed URLs, stylesheets, and the sitemap.
+          Section 508 A and AA stay marked as errors. SortSite checks that are not A or AA show as warnings: 7:1 contrast, image size, type under 12pt, short dropdowns, search, dashed URLs, stylesheets, and the sitemap.
           External link status and spelling stay in SortSite. Switching app sections does not stop the run, and the run does not sign you out.
         </p>
         <div className="a11y-report__stats">
           <div>
             <strong>{pending.reduce((sum, page) => sum + page.fails.length, 0)}</strong>
-            <span>Pending</span>
+            <span>Errors</span>
+          </div>
+          <div>
+            <strong>{warningCount}</strong>
+            <span>Warnings</span>
           </div>
           <div>
             <strong>{passed.length}</strong>
@@ -88,8 +101,9 @@ const DevA11yPage = ({ isAdmin }) => {
         </p>
         <div className="a11y-report__tabs" role="tablist" aria-label="Screens">
           {tabs.map((tab) => {
-            const fails = tab.checks ? tab.checks.filter((item) => !item.pass) : null;
-            const state = !tab.checks ? 'wait' : (fails.length ? 'fail' : 'pass');
+            const fails = tab.checks ? tab.checks.filter(isError) : null;
+            const warnings = tab.checks ? tab.checks.filter(isWarning) : null;
+            const state = !tab.checks ? 'wait' : (fails.length ? 'fail' : (warnings.length ? 'warn' : 'pass'));
             const open = tab.path === active.path;
             return (
               <button
@@ -100,7 +114,7 @@ const DevA11yPage = ({ isAdmin }) => {
                 className={`a11y-report__tab a11y-report__tab--${state}${open ? ' a11y-report__tab--selected' : ''}`}
                 onClick={() => setSelected(tab.path)}
               >
-                {tab.name}{fails && fails.length ? ` (${fails.length})` : ''}
+                {tab.name}{fails && fails.length ? ` (${fails.length})` : (warnings && warnings.length ? ` (${warnings.length})` : '')}
               </button>
             );
           })}
@@ -130,20 +144,37 @@ const DevA11yPage = ({ isAdmin }) => {
           <p className="a11y-report__path">{active.path}</p>
           {!active.checks
             ? <p className="a11y-report__empty">Not checked yet.</p>
-            : active.checks.filter((item) => !item.pass).length === 0
-              ? <p className="a11y-report__empty">Nothing pending on this screen.</p>
-              : (
-                <article className="a11y-report__screen">
-                  <ul>
-                    {active.checks.filter((item) => !item.pass).map((item) => (
-                      <li key={item.title}>
-                        <p>{item.title}</p>
-                        {item.detail ? <pre>{item.detail}</pre> : null}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              )}
+            : (
+              <>
+                {active.checks.filter(isError).length === 0 && active.checks.filter(isWarning).length === 0
+                  ? <p className="a11y-report__empty">Nothing pending on this screen.</p>
+                  : null}
+                {active.checks.filter(isError).length > 0 && (
+                  <article className="a11y-report__screen">
+                    <ul>
+                      {active.checks.filter(isError).map((item) => (
+                        <li key={item.title}>
+                          <p>Error: {item.title}</p>
+                          {item.detail ? <pre>{item.detail}</pre> : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                )}
+                {active.checks.filter(isWarning).length > 0 && (
+                  <article className="a11y-report__screen a11y-report__screen--warn">
+                    <ul>
+                      {active.checks.filter(isWarning).map((item) => (
+                        <li key={item.title}>
+                          <p>Warning: {item.title}</p>
+                          {item.detail ? <pre>{item.detail}</pre> : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                )}
+              </>
+            )}
           {active.checks && active.checks.some((item) => item.pass) && (
             <ul className="a11y-report__passed">
               {active.checks.filter((item) => item.pass).map((item) => (

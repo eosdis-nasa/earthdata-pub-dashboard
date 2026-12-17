@@ -57,9 +57,9 @@ const HomeData = [
           When you publish your data with a DAAC:
         </p>
         <ul>
-          <li>Your data are citable, giving you credit for their use in research.</li>
+          <li>Your data can be cited, giving you credit for their use in research.</li>
           <li>
-            Your data are discoverable amidst a vast data catalog of complimentary data
+            Your data are discoverable among a vast data catalog of complementary data
             in NASA’s{" "}
             <a
               title="Earthdata Search"

@@ -408,7 +408,9 @@ const checkForUpdates = async (retryCount = 0) => {
                     </span>
                     {canRemoveUser && data.edpuser_id !== user.id && (
                         <button
+                            type="button"
                             className='button button--remove'
+                            aria-label={`Remove ${user.name}`}
                             onClick={() => handleRemoveUser(conversationId, user.id)}
                             style={{ marginLeft: '2px', padding: '0px 10px 20px 25px' }}
                         >

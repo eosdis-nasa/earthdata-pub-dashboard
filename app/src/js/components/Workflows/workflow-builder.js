@@ -245,14 +245,16 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
                 </div>
                 {node.type !== "init" && node.type !== "close" && (
                   <button
+                    type="button"
                     className="delete-button"
+                    aria-label={`Remove ${node.name}`}
                     onClick={() =>
                       setNodes((prev) =>
                         prev.filter((n) => n.step_id !== node.step_id)
                       )
                     }
                   >
-                  <FontAwesomeIcon icon={faTimes} size="1x"/>
+                  <FontAwesomeIcon icon={faTimes} size="1x" aria-hidden="true"/>
                   </button>
                 )}
               </div>
@@ -261,7 +263,9 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
               <div className="edge-container">
                 <div className="edge-line"></div>
                 <button
+                  type="button"
                   className="insert-button"
+                  aria-label={`Insert a step after ${node.name}`}
                   onClick={(e) => {
                     const rect = e.target.getBoundingClientRect();
                     setPopupPosition({
@@ -272,7 +276,7 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
                     setSelectedNodeIndex(index + 1);
                   }}
                 >
-                <FontAwesomeIcon icon={faPlus} />
+                <FontAwesomeIcon icon={faPlus} aria-hidden="true" />
                 </button>
               </div>
             )}

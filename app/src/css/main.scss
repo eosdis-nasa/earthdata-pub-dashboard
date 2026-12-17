@@ -310,6 +310,11 @@
   color: #146c43;
 }
 
+.a11y-report__tab--warn {
+  border-color: #9a6700;
+  color: #9a6700;
+}
+
 .a11y-report__tab--selected {
   background: #2276ac;
   border-color: #2276ac;
@@ -456,6 +461,18 @@
   font-family: inherit;
   font-size: 0.85rem;
   color: #3d4a54;
+}
+
+.a11y-report__screen--warn {
+  border-left-color: #b58105;
+}
+
+.a11y-report__screen--warn li {
+  border-top-color: #f3e6c4;
+}
+
+.a11y-report__screen--warn p {
+  color: #9a6700;
 }
 
 .a11y-report__passed {

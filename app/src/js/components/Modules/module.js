@@ -41,7 +41,7 @@ const Module = ({ dispatch, modules, match }) => {
         </div>
         <div className='page__section'>
           <iframe
-            title={iframeRef}
+            title={current?.long_name || moduleName || 'Module'}
             ref={iframeRef}
             srcDoc={modules.module.src}
             sandbox="allow-scripts allow-same-origin"

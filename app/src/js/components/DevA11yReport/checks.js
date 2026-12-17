@@ -61,8 +61,8 @@ function list (nodes, limit) {
   return extra > 0 ? `${sample.join('\n')}\n+${extra} more` : sample.join('\n');
 }
 
-function check (title, pass, detail) {
-  return { title, pass, detail: detail || '' };
+function check (title, pass, detail, level) {
+  return { title, pass, detail: detail || '', level: level || 'error' };
 }
 
 function parseColor (value) {
@@ -271,7 +271,8 @@ function runA11yReport (doc) {
   checks.push(check(
     'AAA: text contrast is at least 7:1',
     aaa.length === 0,
-    aaa.slice(0, 6).map((item) => `${item.detail}\n${snippet(item.el)}`).join('\n\n')
+    aaa.slice(0, 6).map((item) => `${item.detail}\n${snippet(item.el)}`).join('\n\n'),
+    'warning'
   ));
 
   const nasaLinks = Array.from(doc.querySelectorAll('a, button')).filter((el) => isNasa(el) && !isHiddenFromAt(el) && !accessibleName(el));
@@ -305,7 +306,8 @@ function runA11yReport (doc) {
   checks.push(check(
     'Usability: images have width and height',
     unsizedImages.length === 0,
-    unsizedImages.length ? list(unsizedImages, 4) : ''
+    unsizedImages.length ? list(unsizedImages, 4) : '',
+    'warning'
   ));
 
   const smallText = [];
@@ -323,7 +325,8 @@ function runA11yReport (doc) {
   checks.push(check(
     'Usability: text is at least 12pt',
     smallText.length === 0,
-    smallText.slice(0, 6).map((item) => `${item.detail}\n${snippet(item.el)}`).join('\n\n')
+    smallText.slice(0, 6).map((item) => `${item.detail}\n${snippet(item.el)}`).join('\n\n'),
+    'warning'
   ));
 
   const shortLists = Array.from(doc.querySelectorAll('select')).filter((el) => {
@@ -332,14 +335,16 @@ function runA11yReport (doc) {
   checks.push(check(
     'Usability: dropdowns with 6 or fewer choices',
     shortLists.length === 0,
-    shortLists.length ? list(shortLists, 4) : ''
+    shortLists.length ? list(shortLists, 4) : '',
+    'warning'
   ));
 
   const search = doc.querySelector('input[type="search"], [role="search"]');
   checks.push(check(
     'Usability: the page has a search option',
     !!search,
-    search ? '' : 'No search field on this screen.'
+    search ? '' : 'No search field on this screen.',
+    'warning'
   ));
 
   let pathName = '';
@@ -351,14 +356,16 @@ function runA11yReport (doc) {
   checks.push(check(
     'Search: keywords in the URL use dashes',
     pathName.indexOf('_') === -1,
-    pathName.indexOf('_') === -1 ? '' : pathName
+    pathName.indexOf('_') === -1 ? '' : pathName,
+    'warning'
   ));
 
   const h1 = headings.filter((el) => el.tagName === 'H1').length;
   checks.push(check(
     'Search: the page has an h1',
     h1 > 0,
-    h1 > 0 ? '' : 'Bing wants one h1 before the main content.'
+    h1 > 0 ? '' : 'Bing wants one h1 before the main content.',
+    'warning'
   ));
 
   return checks;
@@ -391,9 +398,9 @@ export function runStyleChecks (doc) {
     }
   });
   return [
-    check('Compatibility: :visited changes color only', visited.length === 0, visited.slice(0, 6).join('\n')),
-    check('Compatibility: opacity uses a number, not a percent', opacity.length === 0, opacity.slice(0, 6).join('\n')),
-    check('Standards: stylesheet properties are valid', unknown.length === 0, unknown.slice(0, 6).join('\n'))
+    check('Compatibility: :visited changes color only', visited.length === 0, visited.slice(0, 6).join('\n'), 'warning'),
+    check('Compatibility: opacity uses a number, not a percent', opacity.length === 0, opacity.slice(0, 6).join('\n'), 'warning'),
+    check('Standards: stylesheet properties are valid', unknown.length === 0, unknown.slice(0, 6).join('\n'), 'warning')
   ];
 }
 
@@ -437,9 +444,9 @@ export async function runSitemapCheck () {
     const response = await fetch('/sitemap.xml', { method: 'GET' });
     const text = response.ok ? await response.text() : '';
     const found = response.ok && /<urlset|<sitemapindex/i.test(text);
-    return check('Search: sitemap.xml is present', found, found ? '' : 'No sitemap at /sitemap.xml.');
+    return check('Search: sitemap.xml is present', found, found ? '' : 'No sitemap at /sitemap.xml.', 'warning');
   } catch (e) {
-    return check('Search: sitemap.xml is present', false, 'No sitemap at /sitemap.xml.');
+    return check('Search: sitemap.xml is present', false, 'No sitemap at /sitemap.xml.', 'warning');
   }
 }
 

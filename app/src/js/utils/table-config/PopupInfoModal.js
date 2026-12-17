@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import ReactDOM from 'react-dom';
 import WorkflowArrowBreadCrumb from './BreadCrumb';
 
@@ -19,10 +19,35 @@ const getStepBreadcrumb = (steps) => {
 };
 
 const PopupInfoModal = ({ title, message, onClose, workflowData, currentStep }) => {
+  const closeRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    const previous = document.activeElement;
+    if (closeRef.current) closeRef.current.focus();
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        if (closeRef.current) closeRef.current.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      if (previous && typeof previous.focus === 'function') previous.focus();
+    };
+  }, []);
+
   return ReactDOM.createPortal(
     <div style={overlayStyle}>
-      <div style={modalStyle}>
-        <h2 style={titleStyle}>
+      <div role="dialog" aria-modal="true" aria-labelledby="workflow-info-title" style={modalStyle}>
+        <h2 id="workflow-info-title" style={titleStyle}>
           <span style={titleText}>{workflowData.data?.long_name} {title}</span>
         </h2>
 
@@ -33,6 +58,8 @@ const PopupInfoModal = ({ title, message, onClose, workflowData, currentStep }) 
 
         <div style={buttonContainer}>
           <button
+            ref={closeRef}
+            type="button"
             onClick={onClose}
             className='button button--no-icon'
             style={closeButtonStyle}

@@ -2,8 +2,28 @@ import { useEffect } from "react";
 import React from "react";
 import { ensureFeedbackScrollIntoView } from "../../utils/feedback";
 
+function nameTophatLinks () {
+  const root = document.getElementById("earthdata-tophat2");
+  if (!root) return;
+  const names = [
+    ["#th-help-link", "Help"],
+    [".th-status-link", "Site status"],
+    ["#th-fbm-link", "Feedback"]
+  ];
+  names.forEach(([selector, name]) => {
+    root.querySelectorAll(selector).forEach((link) => {
+      if (link.tagName !== "A") return;
+      if (!link.getAttribute("aria-label")) link.setAttribute("aria-label", name);
+    });
+  });
+}
+
 const Tophat2 = () => {
   useEffect(() => {
+    nameTophatLinks();
+    const observer = new MutationObserver(nameTophatLinks);
+    observer.observe(document.body, { childList: true, subtree: true });
+    const timer = window.setInterval(nameTophatLinks, 1000);
 
     if (!document.getElementById("feedback-script")) {
         const fbmScript = document.createElement("script");
@@ -38,6 +58,11 @@ const Tophat2 = () => {
 
       document.body.appendChild(script);
     }
+
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
   }, []);
 
   return <div id="earthdata-tophat2"></div>;

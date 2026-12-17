@@ -142,6 +142,7 @@ export const AddAttachmentButton = ({
       <button
           type="button"
           className="button button--attachment"
+          aria-label={uploadFlag ? 'Uploading attachment' : 'Add attachment'}
           onClick={clickFileTypeInput}
           disabled={uploadFlag}
           style={{
@@ -150,7 +151,7 @@ export const AddAttachmentButton = ({
               padding: '8px'
           }}
       >
-          <FontAwesomeIcon icon={uploadFlag ? faSpinner : faPaperclip} spin={uploadFlag} />
+          <FontAwesomeIcon icon={uploadFlag ? faSpinner : faPaperclip} spin={uploadFlag} aria-hidden="true" />
       </button>
 
       {Object.keys(uploadProgress).length > 0 && (
