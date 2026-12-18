@@ -2,6 +2,7 @@
 
 import React from 'react';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import { openFeedbackForm } from '../../utils/feedback';
 
 class Footer extends React.Component {
@@ -32,6 +33,7 @@ class Footer extends React.Component {
               <li><a href="https://www.nasa.gov/FOIA/index.html">FOIA</a></li>
               <li><a href="https://www.nasa.gov/about/highlights/HP_Privacy.html">NASA Privacy Policy</a></li>
               <li><a href="https://www.usa.gov/">USA.gov</a></li>
+              <li><Link to="/sitemap">Sitemap</Link></li>
               <li>
                 <a
                   href="#"

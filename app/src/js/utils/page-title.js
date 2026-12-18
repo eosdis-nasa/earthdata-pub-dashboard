@@ -25,6 +25,7 @@ const PAGE_TITLES = [
   [/\/upload/, 'Upload'],
   [/\/download/, 'Download'],
   [/\/steps/, 'Steps'],
+  [/\/sitemap/, 'Sitemap'],
   [/\/auth/, 'Sign in'],
   [/\/logout/, 'Log out'],
   [/\/error/, 'Something went wrong'],

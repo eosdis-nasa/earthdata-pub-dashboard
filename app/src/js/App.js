@@ -46,6 +46,7 @@ import { Logout } from './components/Logout';
 import StatusBanner from './components/StatusBanner/status_banner';
 import AuthInvalidModal from './components/AuthInvalidModal';
 import { titleForPath } from './utils/page-title';
+import Sitemap from './components/Sitemap/sitemap';
 
 
 library.add(faSignOutAlt, faSearch, faSync, faRedo, faPlus, faInfoCircle, faTimesCircle, faSave, faCalendar, faExpand, faCompress, faClock, faCaretDown, faSort, faChevronDown, faSortDown, faSortUp, faArrowAltCircleLeft, faArrowAltCircleRight, faArrowAltCircleDown, faArrowAltCircleUp, faArrowRight, faCopy, faEdit, faArchive, faLaptopCode, faServer, faHdd, faExternalLinkSquareAlt, faToggleOn, faToggleOff, faExclamationTriangle, faCoins, faCheckCircle, faCircle);
@@ -64,6 +65,7 @@ const MainRoutes = ({ activeRoute }) => {
 
   const routes = [
     { path: '/', component: Home, exact: true },
+    { path: '/sitemap', component: Sitemap, exact: true },
     { path: '/error', component: Error },
     { path: '/404', component: NotFound },
     { path: '/requests', component: Requests },
