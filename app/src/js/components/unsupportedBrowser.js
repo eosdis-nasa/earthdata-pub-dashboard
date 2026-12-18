@@ -10,7 +10,7 @@ class UnsupportedBrowser extends React.Component {
         <Tophat2 />
         <div className='header'>
         <div className='row'>
-          <div className='logo'><img alt="" src={mainLogo} /><div>EDPub</div></div>
+          <div className='logo'><img alt="" src={mainLogo} width="110" height="92" /><div>EDPub</div></div>
         </div>
       </div>
         <main id="main-content" style={{ textAlign: 'center' }} tabIndex={-1}>

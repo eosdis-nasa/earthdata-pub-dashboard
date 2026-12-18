@@ -167,7 +167,6 @@ const User = ({ dispatch, user, privileges, match, groups }) => {
         return (
           <span
             className={`status--badge status--badge__${modifier}`}
-            aria-label={`User status: ${label}`}
           >
             {label}
           </span>

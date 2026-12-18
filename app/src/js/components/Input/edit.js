@@ -1,5 +1,5 @@
 import React from 'react';
-import AceEditor from 'react-ace';
+import AceEditor from '../AceEditor';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter, Link } from 'react-router-dom';
@@ -214,7 +214,7 @@ class Questions extends React.Component {
           <h2 className='heading--medium heading--shared-content with-description'>{inputId ? 'Edit Input' : 'Add Input'}</h2>
         </div>
 
-        <section className="page__section page__section__controls user-section">
+        <div className="page__section page__section__controls user-section">
           <div>  
             <label className='heading--small' htmlFor="questionid" >Question ID</label>
             <input
@@ -290,10 +290,10 @@ class Questions extends React.Component {
             <label className='heading--small'>Show If</label>
             {this.renderAceEditor('show_if', this.showIfRef)}
           </div>
-        </section>
+        </div>
 
         {(canEdit && canCreate)
-          ? <section className='page__section'>
+          ? <div className='page__section'>
           <Link className={'button button--cancel button__animation--md button__arrow button__arrow--md button__animation button--secondary'}
           to={'/inputs'} id='cancelButton' aria-label="cancel question editing">
               Cancel
@@ -302,7 +302,7 @@ class Questions extends React.Component {
           onClick={this.handleSubmit} aria-label="submit your questions">
               Submit
           </button>
-        </section>
+        </div>
           : null}
       </div>
     );

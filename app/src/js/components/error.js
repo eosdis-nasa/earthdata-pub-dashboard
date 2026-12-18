@@ -82,7 +82,7 @@ class Error extends React.Component {
       <div id="main-content" className="crash-screen" role="alert" tabIndex={-1}>
         <div className="crash-screen__card">
           <div className="crash-screen__brand">
-            <img src={mainLogo} alt="" />
+            <img src={mainLogo} alt="" width="110" height="92" />
             <span>EDPub</span>
           </div>
           <h1>Something went wrong</h1>

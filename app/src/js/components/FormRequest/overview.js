@@ -233,13 +233,13 @@ const FormsOverview = ({ forms, requests }) => {
 
   const cancelButtonStyles = {
     ...buttonStyles,
-    backgroundColor: '#6c757d',
+    backgroundColor: '#495057', // 8.18:1 with white (WCAG AAA 1.4.6)
     color: 'white',
   };
 
   const selectButtonStyles = {
     ...buttonStyles,
-    backgroundColor: '#158749',
+    backgroundColor: '#106637',
     color: 'white',
   };
 
@@ -310,7 +310,7 @@ const FormsOverview = ({ forms, requests }) => {
               <Table striped hover className="mt-3" style={responsiveStyles.table}>
                 <thead>
                   <tr>
-                    <th style={thStyles}></th>
+                    <th style={thStyles} scope="col">Select</th>
                     <th style={thStyles}>DAAC</th>
                     <th style={thStyles}>Discipline</th>
                   </tr>
@@ -324,6 +324,7 @@ const FormsOverview = ({ forms, requests }) => {
                           name="daac"
                           id={`${item.id}`}
                           value={item.long_name}
+                          aria-label={`Assign ${item.long_name}`}
                           checked={selected.includes(item.id)}
                           disabled={item.hidden}
                           style={radioInputStyles}
@@ -356,7 +357,7 @@ const FormsOverview = ({ forms, requests }) => {
                 )}
                 {selected && (
                   <div className="button_bar mt-3 d-flex justify-content-between" style={responsiveStyles.buttonBar}>
-                    <button onClick={cancelForm} aria-label="cancel button" id="daac_cancel_button" style={{ ...cancelButtonStyles, ...responsiveStyles.button }}>Cancel</button>
+                    <button onClick={cancelForm} id="daac_cancel_button" style={{ ...cancelButtonStyles, ...responsiveStyles.button }}>Cancel</button>
                     <button 
                       type="submit" 
                       aria-label="select button" 

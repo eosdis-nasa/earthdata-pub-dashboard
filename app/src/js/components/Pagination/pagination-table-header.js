@@ -1,6 +1,28 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
+const PAGE_SIZES = [5, 10, 20, 30, 40, 50];
+// With this many pages or fewer the footer already lists every page as a button.
+const PAGE_SELECT_MIN = 6;
+// Longer page lists are split into option groups of this size.
+const PAGE_GROUP_SIZE = 10;
+
+const pageRange = (start, end) => Array.from({ length: end - start + 1 }, (_, i) => start + i);
+
+const pageGroups = (pageCount) => {
+  const groups = [];
+  for (let start = 1; start <= pageCount; start += PAGE_GROUP_SIZE) {
+    groups.push({ start, end: Math.min(start + PAGE_GROUP_SIZE - 1, pageCount) });
+  }
+  return groups;
+};
+
+let nextGroupId = 0;
+
+const renderPageOption = (pageNumber) => (
+  <option key={pageNumber} value={pageNumber}>{pageNumber}</option>
+);
+
 const PaginationTableHeader = ({
   canPreviousPage,
   canNextPage,
@@ -13,6 +35,13 @@ const PaginationTableHeader = ({
   pageIndex,
   pageSize,
 }) => {
+  // Each table needs its own radio group name (React 17 has no useId).
+  const groupIdRef = React.useRef(null);
+  if (groupIdRef.current === null) {
+    nextGroupId += 1;
+    groupIdRef.current = nextGroupId;
+  }
+  const groupId = groupIdRef.current;
   if (pageOptions.length && (pageIndex + 1) > pageOptions.length) {
     const search = document.getElementsByClassName('search');
     if (search.length > 0) {
@@ -23,14 +52,11 @@ const PaginationTableHeader = ({
     }
   }
   return (
-    <ul className="pagination" style={{ display: 'flex' }}>
-      <li className="total-records" style={{ textAlign: 'left', flex: 1 }}>Page {pageOptions.length ? pageIndex + 1 : 0} of {pageOptions.length}</li>
-      <li>
-        <ul style={{ textAlign: 'center', flex: 1 }}>
-        <li className="page-item">
-          <button type="button" className="page-link" aria-label="Previous page" onClick={() => previousPage()} disabled={!canPreviousPage}>{'<'} Previous</button>
-        </li>
-        <li>
+    <ul className="pagination pagination--bar">
+      <li className="pagination__status">Page {pageOptions.length ? pageIndex + 1 : 0} of {pageOptions.length}</li>
+      <li className="pagination__nav">
+        <button type="button" className="page-link" aria-label="Previous page" onClick={() => previousPage()} disabled={!canPreviousPage}>{'<'} Previous</button>
+        {pageCount > PAGE_SELECT_MIN && (
           <select
             aria-label="Choose page"
             className="page-dropdown"
@@ -39,33 +65,35 @@ const PaginationTableHeader = ({
               const page = e.target.value ? Number(e.target.value) - 1 : 0;
               gotoPage(page);
             }}>
-            {[...Array(pageCount).keys()].map(pageNumber => (
-              <option key={pageNumber + 1} value={pageNumber + 1} aria-current={pageNumber === pageIndex ? 'page' : undefined}>
-                {pageNumber + 1}
-              </option>
-            ))}
+            {pageCount > PAGE_GROUP_SIZE
+              ? pageGroups(pageCount).map(({ start, end }) => (
+                <optgroup key={start} label={`Pages ${start}–${end}`}>
+                  {pageRange(start, end).map(renderPageOption)}
+                </optgroup>
+              ))
+              : pageRange(1, pageCount).map(renderPageOption)}
           </select>
-        </li>
-        <li className="page-item">
-          <button type="button" className="page-link" aria-label="Next page" onClick={() => nextPage()} disabled={!canNextPage}>Next {'>'}</button>
-        </li>
-        </ul>
+        )}
+        <button type="button" className="page-link" aria-label="Next page" onClick={() => nextPage()} disabled={!canNextPage}>Next {'>'}</button>
       </li>
-      <li className="page-navigation" style={{ textAlign: 'right', flex: 1 }}>
-          Show <select
-          aria-label="Rows per page"
-          className="form-control"
-          value={pageSize}
-          onChange={e => {
-            setPageSize(Number(e.target.value));
-          }}
-        >
-          {[5, 10, 20, 30, 40, 50].map(pageSize => (
-            <option key={pageSize} value={pageSize}>
-              {pageSize}
-            </option>
+      <li className="pagination__size">
+        <fieldset className="page-size">
+          <legend className="visually-hidden">Rows per page</legend>
+          <span className="page-size__legend" aria-hidden="true">Rows per page</span>
+          {PAGE_SIZES.map(size => (
+            <label key={size} className="page-size__option">
+              <input
+                type="radio"
+                className="page-size__input"
+                name={`page-size-${groupId}`}
+                value={size}
+                checked={pageSize === size}
+                onChange={() => setPageSize(size)}
+              />
+              <span className="page-size__label">{size}</span>
+            </label>
           ))}
-        </select> per page
+        </fieldset>
       </li>
     </ul>
   );

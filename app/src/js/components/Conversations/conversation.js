@@ -310,13 +310,11 @@ const checkForUpdates = async (retryCount = 0) => {
             <label>Filter: </label>
             <button id='all_button'
                 className={'form-group__element--right' + (status === 'inflight' ? ' button--disabled' : '')}
-                aria-label='Get all conversation detail'
                 onClick={(e) => { e.preventDefault();  setSelectedFilter(true); getConversations(dispatch, conversationId, true); }}
               >All
             </button>
             <button id='users_only_button'
                 className={'active form-group__element--right' + (status === 'inflight' ? ' button--disabled' : '')}
-                aria-label='Get user conversation detail'
                 onClick={(e) => { e.preventDefault();  setSelectedFilter(false); getConversations(dispatch, conversationId, false); }}
               >User Comments Only
             </button>
@@ -408,7 +406,9 @@ const checkForUpdates = async (retryCount = 0) => {
                     </span>
                     {canRemoveUser && data.edpuser_id !== user.id && (
                         <button
+                            type="button"
                             className='button button--remove'
+                            aria-label={`Remove ${user.name}`}
                             onClick={() => handleRemoveUser(conversationId, user.id)}
                             style={{ marginLeft: '2px', padding: '0px 10px 20px 25px' }}
                         >

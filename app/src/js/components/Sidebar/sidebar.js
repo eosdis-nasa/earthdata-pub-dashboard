@@ -101,9 +101,9 @@ class Sidebar extends React.Component {
       // If items exist and if user is on mobile device
       const mobile = localStorage.getItem('mobile');
       return (
-            <><button className={mobile === 'true' || document.querySelectorAll('div.sidebar.hidden').length > 0 ? 'openbtn' : 'openbtn hidden'} onClick={this.openNav} id="openButton" aria-label="Open sidebar"><img width="30px" src={chevronRight} alt="" /></button>
+            <><button className={mobile === 'true' || document.querySelectorAll('div.sidebar.hidden').length > 0 ? 'openbtn' : 'openbtn hidden'} onClick={this.openNav} id="openButton" aria-label="Open sidebar"><img width="30" height="25" src={chevronRight} alt="" /></button>
             <div className={mobile === 'true' ? 'sidebar hidden' : 'sidebar'}>
-                <button onClick={this.closeNav} className='closebtn' id="closeButton" aria-label="Close sidebar"><img width="30px" src={chevronLeft} alt="" /></button>
+                <button onClick={this.closeNav} className='closebtn' id="closeButton" aria-label="Close sidebar"><img width="30" height="25" src={chevronLeft} alt="" /></button>
                 <div className='sidebar__row'>
                   {sections.map(this.renderNavSection)}
                 </div>

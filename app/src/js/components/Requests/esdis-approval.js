@@ -142,7 +142,7 @@
            ? <><Comments /></>
            : null
          }
-         <section className='page__section'>
+         <div className='page__section'>
            {canReview && typeof requestId !== 'undefined' && (
              <div className='flex__row reject-approve'>
                <div className='flex__item--spacing'>
@@ -171,7 +171,7 @@
                </div>
              </div>
            )}
-         </section>
+         </div>
        </div>
      );
    }

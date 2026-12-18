@@ -35,6 +35,10 @@ export default createReducer(initialState, {
   },
   [WORKFLOWS]: (state, action) => {
     const { data } = action;
+    // Save and add return one workflow. Only a list response may replace the list.
+    if (!Array.isArray(data)) {
+      return;
+    }
     set(state, ['list', 'data'], data);
     set(state, ['list', 'meta'], { queriedAt: Date.now() });
     set(state, ['list', 'inflight'], false);

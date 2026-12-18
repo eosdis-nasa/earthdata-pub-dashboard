@@ -39,11 +39,12 @@ export default createReducer(initialState, {
     set(state, 'module.inflight', false);
   },
   [LIST_MODULES]: (state, action) => {
-    const mapped = action.data.reduce((ac, mod) => {
+    const data = Array.isArray(action.data) ? action.data : [];
+    const mapped = data.reduce((ac, mod) => {
       Object.assign(ac, { [mod.short_name]: mod });
       return ac;
     }, {});
-    set(state, 'list.data', action.data);
+    set(state, 'list.data', data);
     set(state, 'list.mapped', mapped);
     set(state, 'list.inflight', false);
   },

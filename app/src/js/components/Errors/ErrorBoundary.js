@@ -87,7 +87,7 @@ class ErrorBoundary extends Component {
         <main id="main-content" className="crash-screen" role="alert" tabIndex={-1}>
           <div className="crash-screen__card">
           <div className="crash-screen__brand">
-            <img src={mainLogo} alt="" />
+            <img src={mainLogo} alt="" width="110" height="92" />
             <span>EDPub</span>
           </div>
           <h1>We're sorry</h1>

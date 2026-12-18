@@ -1,9 +1,9 @@
 /* EUI Colors */
-$light-green: #158749;  
-$ocean-blue: #206EA7;                                
+$light-green: #106637;  
+$ocean-blue: #1A5886;                                
 $midnight-blue: #2c3e50;                              
 $royal-purple: #673285;
-$dolphin-grey: #667879;
+$dolphin-grey: #4a5859; // 7.42:1 with white text (WCAG AAA 1.4.6)
 $sky-blue: #7ab5da;
 
 /* Earthdata Pub Secondary Blues */
@@ -11,22 +11,22 @@ $sub-blue: #1E6B9D;
 $dark-blue: #1A557B;
 
 /* Theme */
-$theme--blue: #206EA7;
+$theme--blue: #1A5886;
 $theme--light: #E2DFDF;
 $theme--dark: #2c3e50;
 
 /* Errors & Warnings */
 $error-red: #DB1400;
-$error-text-red: #DB1400;
+$error-text-red: #a3160d; // 7.8:1 on white (WCAG AAA); #DB1400 was 5.1:1
 $yellow: #EED919;
 $orange: #A36A00;
 
 /* Black, Grey & White */
 $black: #36342D;
 $dark-grey: #4A4A4A;
-$grey: #707070;
+$grey: #545454;
 $light-grey: #C4C4C4;
-$lighter-grey: #707070;
+$lighter-grey: #545454;
 $lightest-grey: #E2DFDF;
 $background-white: #F8F8F8;
 $white: #FFFFFF;

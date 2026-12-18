@@ -1,7 +1,7 @@
 'use strict';
 import React, { useEffect, useState } from 'react';
 import { Alert } from 'react-bootstrap';
-import AceEditor from 'react-ace';
+import AceEditor from '../AceEditor';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter, Link, useHistory } from 'react-router-dom';
@@ -313,8 +313,8 @@ const inputsAreValid = () => {
             <input type="text" id="text" name="text" value={text} onChange={e => setText(e.target.value)}/>
             <label className='heading--small' htmlFor="help">Help</label>
             <input type="text" id="help" name="help" value={help} onChange={e => setHelp(e.target.value)}/>
-            <label className='heading--small' htmlFor="help">Required</label>
-            <input type="checkbox" id="required" name="required" value={help} onChange={e => setRequired(e.target.checked)} />
+            <label className='heading--small' htmlFor="required">Required</label>
+            <input type="checkbox" id="required" name="required" checked={required} onChange={e => setRequired(e.target.checked)} />
             <label className='heading--small'>Daac Ids
                 <Select
                   id="daacSelect"

@@ -19,7 +19,7 @@ const GettingStartedData = [
           publish your data with a{" "}
           <a
             title="List of NASA DAACs"
-            href="data_publication_guidelines#daacs"
+            href="/data_publication_guidelines#daacs"
           >
             NASA Distributed Active Archive Center (DAAC)
           </a>.
@@ -28,12 +28,12 @@ const GettingStartedData = [
           For more information on the data publication process, see the{" "}
           <a
             title="data publication process"
-            href="data_publication_guidelines#publication"
+            href="/data_publication_guidelines#publication"
           >
             Data Publication Process
           </a>{" "}
           section of the{" "}
-          <a href="data_publication_guidelines">
+          <a href="/data_publication_guidelines">
             Data Publication Guidelines
           </a>
           .
@@ -42,7 +42,8 @@ const GettingStartedData = [
     ),
   },
   {
-    id: "Create an Earthdata Pub Account",
+    id: "create-an-earthdata-pub-account",
+    label: "Create an Earthdata Pub Account",
     content: (
       <>
         <h2 className="display-4">Create an Earthdata Pub Account</h2>
@@ -61,7 +62,7 @@ const GettingStartedData = [
             contact us
             </a>. If you know
           at which{" "}
-          <a href="data_publication_guidelines#daacs">DAAC</a> you would like to
+          <a href="/data_publication_guidelines#daacs">DAAC</a> you would like to
           publish your data, please include that in your request.
         </p>
         <p>
@@ -73,7 +74,7 @@ const GettingStartedData = [
         <span className="mfa-tooltip">
          <FontAwesomeIcon
             icon={faInfoCircle }
-            style={{ color: "#206EA7", marginLeft: "5px", width: "15px", height: "15px" }}
+            style={{ color: "#1A5886", marginLeft: "5px", width: "15px", height: "15px" }}
          />
          <span className="mfa-tooltiptext">
             Earthdata Pub uses MFA, a security system that requires users to provide two or more verification factors to gain access to an account or system. 
@@ -88,7 +89,8 @@ const GettingStartedData = [
     ),
   },
   {
-    id: "Data Accession Request",
+    id: "data-accession-request",
+    label: "Data Accession Request",
     content: (
       <>
         <h2 className="display-4">Data Accession Request</h2>
@@ -101,7 +103,7 @@ const GettingStartedData = [
             Data Accession Process
           </a>{" "}
           section of the{" "}
-          <a href="data_publication_guidelines">
+          <a href="/data_publication_guidelines">
             Data Publication Guidelines
           </a>
           . If your data have already been assigned to a DAAC, and you have
@@ -140,7 +142,7 @@ const GettingStartedData = [
               The information you provide will be used to review and approve your Data Accession Request.
             </p>
             <div className="tip-box d-flex align-items-center p-2 mt-2 icon-div" style={{ backgroundColor: "#f8f9fa", borderRadius: "5px", width: "550px" }}>
-               <span className="icon_box_bulb"><img src={Bulb} alt="Tip" width="20" /></span>{" "}
+               <span className="icon_box_bulb"><img src={Bulb} alt="Tip" width="21" height="30" /></span>{" "}
                <span className="icon-text">Tip: You can save your progress and return to the form later.</span>
             </div>
           </div>
@@ -156,7 +158,7 @@ const GettingStartedData = [
                   Data Accession Process
                </a>{" "}
                section of the{" "}
-               <a href="data_publication_guidelines">
+               <a href="/data_publication_guidelines">
                   Data Publication Guidelines
                </a>.</p>
           </div>
@@ -181,7 +183,7 @@ const GettingStartedData = [
                    Data Evaluation Process
                </a>{" "}
                section of the{" "}
-               <a href="data_publication_guidelines">
+               <a href="/data_publication_guidelines">
                   Data Publication Guidelines
                </a>.</p>
           </div>
@@ -190,7 +192,8 @@ const GettingStartedData = [
     ),
   },
   {
-    id: "Data Evaluation Request",
+    id: "data-evaluation-request",
+    label: "Data Evaluation Request",
     content: (
       <>
         <h2 className="display-4">Data Evaluation Request</h2>
@@ -219,7 +222,8 @@ const GettingStartedData = [
     ),
   },
   {
-    id: "Data Publication Request",
+    id: "data-publication-request",
+    label: "Data Publication Request",
     content: (
       <>
         <h2 className="display-4">Data Publication Request</h2>
@@ -235,7 +239,7 @@ const GettingStartedData = [
                Data Publication Process
          </a>{" "}
          section of the{" "}
-         <a href="data_publication_guidelines">
+         <a href="/data_publication_guidelines">
             Data Publication Guidelines
          </a>.
         </p>
@@ -252,7 +256,7 @@ const GettingStartedData = [
               The form will be routed to the appropriate DAAC.
             </p>
             <div className="tip-box d-flex align-items-center p-2 mt-2 icon-div" style={{ backgroundColor: "#f8f9fa", borderRadius: "5px", width: "550px" }}>
-               <span className="icon_box_bulb"><img src={Bulb} alt="Tip" width="20" /></span>{" "}
+               <span className="icon_box_bulb"><img src={Bulb} alt="Tip" width="21" height="30" /></span>{" "}
                <span className="icon-text">Tip: You can save your progress and return to the form later.</span>
             </div>
           </div>
@@ -294,12 +298,12 @@ const GettingStartedData = [
                      Data Publication Process
                </a>{" "}
                section of the{" "}
-               <a href="data_publication_guidelines">
+               <a href="/data_publication_guidelines">
                   Data Publication Guidelines
                </a>.
             </p>
             <div className="tip-box d-flex align-items-center p-2 mt-2 icon-div" style={{ backgroundColor: "#f8f9fa", borderRadius: "5px", width: "650px" }}>
-              <span className="icon_box"><img src={Note} alt="Note" width="20" /> </span>{" "}
+              <span className="icon_box"><img src={Note} alt="Note" width="25" height="25" /> </span>{" "}
               <span className="icon-text">Note: Some data publication steps and services may vary between DAACs.</span>
             </div>
           </div>
@@ -316,14 +320,15 @@ const GettingStartedData = [
         </div>
 
          <div className="tip-box d-flex align-items-center p-2 mt-2 icon-div" style={{ backgroundColor: "#f8f9fa", borderRadius: "5px", width: "97%" }}>
-            <span className="icon_box_bulb"><img src={Bulb} alt="Tip" width="20" /></span>{" "}
+            <span className="icon_box_bulb"><img src={Bulb} alt="Tip" width="21" height="30" /></span>{" "}
             <span className="icon-text"> Tip: If you are submitting Data Publication Requests for multiple, similar data products, you can clone an existing request and use it as a template for additional requests. On the Requests page, click on the request you want to clone. Click on the <span className='dropdown__options__btn button--green button button--small settings-color'></span> {' '} icon in the upper right corner and select “Clone Request”. Edit the cloned request.</span>
          </div>
       </>
     ),
   },
   {
-    id: "Track Your Request Status",
+    id: "track-your-request-status",
+    label: "Track Your Request Status",
     content: (
       <>
         <h2 className="display-4">Track Your Request Status</h2>
@@ -340,7 +345,8 @@ const GettingStartedData = [
     ),
   },
   {
-    id: "Communicate with the DAAC",
+    id: "communicate-with-the-daac",
+    label: "Communicate with the DAAC",
     content: (
       <>
         <h2 className="display-4">Communicate with the DAAC</h2>

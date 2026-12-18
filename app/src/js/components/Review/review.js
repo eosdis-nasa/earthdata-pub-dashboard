@@ -95,7 +95,7 @@ class ReviewStep extends React.Component {
     }
     return (
       <div className='page__component'>
-        <section className='page_section'>
+        <div className='page_section'>
           {reviewable && reviewReady && typeof requestId !== 'undefined' && (
             <div className='flex__row reject-approve'>
               <div className='flex__item--spacing'>
@@ -112,7 +112,7 @@ class ReviewStep extends React.Component {
               </div>
             </div>
           )}
-        </section>
+        </div>
       </div>
     );
   }

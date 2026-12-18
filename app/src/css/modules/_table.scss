@@ -47,7 +47,7 @@ div.th {
       color: $white;
       font-weight: $base-font-semibold;
       padding: 1em 2em;
-      font-size: .86em;
+      font-size: 1rem;
     }
   }
 
@@ -60,7 +60,7 @@ div.th {
         background-color: darken($background-white, 2%);
       }
       .td {
-        font-size: .86em;
+        font-size: 1rem;
         padding: 1em 2em;
         vertical-align: middle;
         overflow: hidden;
@@ -195,7 +195,7 @@ div.th {
   .num--large {
     font-size: 1.85em;
   }
-  .overview-num, .overview-num:visited {
+  .overview-num {
     width: 122px;
     height: 85px;
     margin: .8em 1.2em .5em 0;
@@ -233,7 +233,7 @@ div.th {
 .overview-num__wrapper ul li:nth-child(4) .num-stage{
   background-color: $ocean-blue;
 }
-.overview-num, .overview-num:visited {
+.overview-num {
   background-color: #fff;
   padding: 1.5em 1em .5em;
   display: inline-block;
@@ -257,6 +257,10 @@ div.th {
     margin: .1em 1.5em 1.5em 0;
     box-shadow: $shadow__hover;
   }
+}
+
+.overview-num:visited {
+  color: darken($lighter-grey, 10%);
 }
 
 .request-name {
@@ -424,13 +428,16 @@ div.th {
     display: inline-block;
     margin: 0 .4em;
   }
-  a, a:visited, button {
+  a, button {
     color: $lighter-grey;
     transition: all 0.3s ease 0s;
     -webkit-transition: all 0.3s;
     -moz-transition: all 0.3s;
     padding: 0 .3em;
     border-bottom: none;
+  }
+  a:visited {
+    color: $lighter-grey;
   }
   a:hover {
     color: $ocean-blue;
@@ -478,7 +485,7 @@ div.th {
     color: darken($lightest-grey, 45%);
     text-decoration: none;
   }
-  .pagination__link--active a, .pagination__link--active a:visited,
+  .pagination__link--active a,
   .pagination__link--active button {
     color: $ocean-blue;
     font-weight: $base-font-semibold;
@@ -507,13 +514,16 @@ div.th {
 }
 
 .table__main-asset {
-  a, a:visited {
+  a {
     color: $black;
     border-bottom: 1px solid $lightest-grey;
     &:hover {
       border-bottom: 1px solid $ocean-blue;
       color: $ocean-blue;
     }
+  }
+  a:visited {
+    color: $black;
   }
 }
 
@@ -627,9 +637,9 @@ div.th {
 // Table - Granule Status //
 
 .table__main-asset {
-  .granule__status--running, .granule__status--running:visited, 
-  .granule__status--completed, .granule__status--completed:visited,
-  .granule__status--failed, .granule__status--failed:visited {
+  .granule__status--running,
+  .granule__status--completed,
+  .granule__status--failed {
     color: $ocean-blue;
   }
 }

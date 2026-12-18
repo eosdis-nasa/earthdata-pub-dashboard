@@ -85,7 +85,7 @@ class Steps extends React.Component {
                       {record.data ? (record.data.step_id ? 'Edit Step' : 'Add Step') : '...'}
                   </h2>
                 </div>
-                <section className='page__section page__section__controls step-section'>
+                <div className='page__section page__section__controls step-section'>
                   {stepId ?
                     <div className = "step_attr">
                       <label className='heading--small' htmlFor="step_id">Step Id</label>
@@ -122,9 +122,9 @@ class Steps extends React.Component {
                       onChange={e => this.setState({typeID: e.target.value})} />
                     </div> : null
                   }
-                </section>
+                </div>
                 {canUpdateWorkflow
-                  ? <section className='page__section'>
+                  ? <div className='page__section'>
                   <Link className={'button button--cancel button__animation--md button__arrow button__arrow--md button__animation button--secondary'}
                   to={'/steps'} id='cancelButton' aria-label="cancel step editing">
                       Cancel
@@ -133,7 +133,7 @@ class Steps extends React.Component {
                   onClick={handleSubmit} aria-label="submit your steps">
                       Submit
                   </button>
-                </section>
+                </div>
                   : null}
             </div>
     );

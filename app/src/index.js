@@ -6,6 +6,7 @@ import './public/favicon.svg';
 
 import App from '../src/js/App';
 import UnsupportedBrowser from './js/components/unsupportedBrowser';
+import ErrorBoundary from './js/components/Errors/ErrorBoundary';
 
 const isSafari = () => {
   if (typeof navigator === 'undefined') return false;
@@ -29,4 +30,9 @@ const isSafari = () => {
 // This is a variable because it will allow for additonal browser checks in the future if necessary
 const validBrowser = !isSafari();
 
-ReactDOM.render(validBrowser ? <App /> : <UnsupportedBrowser />, document.getElementById('site-canvas'));
+// Outer boundary: an error outside App's own boundary (top bar, status banner, store setup)
+// would otherwise unmount the whole tree and leave an empty page.
+ReactDOM.render(
+  <ErrorBoundary>{validBrowser ? <App /> : <UnsupportedBrowser />}</ErrorBoundary>,
+  document.getElementById('site-canvas')
+);

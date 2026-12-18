@@ -83,7 +83,7 @@ class InputOverview extends React.Component {
         <div className='page__section page__section__controls'>
           <Breadcrumbs config={breadcrumbConfig} />
         </div>
-        <section className='page__section page__section__header-wrapper'>
+        <div className='page__section page__section__header-wrapper'>
           { record.inflight && <Loading /> }
           { record.error
             ? <ErrorReport report={record.error} />
@@ -97,7 +97,7 @@ class InputOverview extends React.Component {
                 inputs={record.data.inputs ? record.data.inputs : []} />
               : null
           }
-        </section>
+        </div>
       </div>
     );
   }

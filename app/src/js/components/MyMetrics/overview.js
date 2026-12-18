@@ -344,23 +344,35 @@ return (
       {/* ===== Shared Filters ===== */}
       <div className="shared-filters" style={{ marginBottom: "20px" }}>
         {/* Status Filter */}
-        <label>Filter by Status:</label>
-        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
-          <option value="all">All</option>
-          <option value="active">Active</option>
-          <option value="withdrawn">Withdrawn</option>
-          <option value="closed">Closed</option>
-        </select>
+        {/* Radio buttons rather than a dropdown: only 4 choices, all visible at once (Usability.gov 13:9). Same values and state. */}
+        <fieldset className="metrics-status-filter" style={{ border: 0, margin: 0, padding: 0, display: 'inline-flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          <legend style={{ float: 'left', width: 'auto', margin: 0, padding: 0, fontSize: '0.9rem', fontWeight: 'bold', color: '#333' }}>Filter by Status:</legend>
+          {[['all', 'All'], ['active', 'Active'], ['withdrawn', 'Withdrawn'], ['closed', 'Closed']].map(([value, label]) => (
+            <label key={value} htmlFor={`metrics_status_${value}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', margin: 0, fontWeight: 'normal' }}>
+              <input
+                type="radio"
+                id={`metrics_status_${value}`}
+                name="metrics_status_filter"
+                value={value}
+                checked={statusFilter === value}
+                onChange={(e) => setStatusFilter(e.target.value)}
+              />
+              {label}
+            </label>
+          ))}
+        </fieldset>
 
         {/* DAAC Date Filter */}
-        <label style={{ marginLeft: "20px" }}>Start Date:</label>
+        <label htmlFor="metrics_start_date" style={{ marginLeft: "20px" }}>Start Date:</label>
         <input
+          id="metrics_start_date"
           type="date"
           value={daacFilter.start}
           onChange={(e) => setDaacFilter(prev => ({ ...prev, start: e.target.value }))}
         />
-        <label>End Date:</label>
+        <label htmlFor="metrics_end_date">End Date:</label>
         <input
+          id="metrics_end_date"
           type="date"
           value={daacFilter.end}
           onChange={(e) => setDaacFilter(prev => ({ ...prev, end: e.target.value }))}
@@ -372,7 +384,7 @@ return (
         <h2 style={{ fontSize: "1.4rem", fontWeight: "bold", color: "black", textAlign: "center" }}>
           TOTAL REQUESTS SUBMITTED PER DAAC
         </h2>
-        <p style={{ textAlign: "center", fontSize: "0.9rem", color: "#555" }}>
+        <p style={{ textAlign: "center", fontSize: "1rem", color: "#555" }}>
           Breakdown of the total count per DAAC.
         </p>
 
@@ -511,7 +523,7 @@ return (
         <h2 style={{ fontSize: "1.4rem", fontWeight: "bold", color: "black", textAlign: "center" }}>
           TOTAL REQUESTS COUNT PER STEP NAME
         </h2>
-        <p style={{ textAlign: "center", fontSize: "0.9rem", color: "#555" }}>
+        <p style={{ textAlign: "center", fontSize: "1rem", color: "#555" }}>
         Breakdown of the total count per Step Name.
         </p>
   
@@ -647,7 +659,7 @@ return (
         <h2 style={{ fontSize: "1.4rem", fontWeight: "bold", color: "black", textAlign: "center" }}>
           TOTAL STEP NAME COUNT PER DAAC
         </h2>
-        <p style={{ textAlign: "center", fontSize: "0.9rem", color: "#555" }}>
+        <p style={{ textAlign: "center", fontSize: "1rem", color: "#555" }}>
           Stacked bar chart shows the count of step name per DAAC.
         </p>
 

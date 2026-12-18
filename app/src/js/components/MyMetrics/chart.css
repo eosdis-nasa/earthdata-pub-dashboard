@@ -38,7 +38,8 @@
   font-size: 1.8rem;
   font-weight: bold;
   color: #ffffff;
-  background: linear-gradient(90deg, #84a9c4, #007acc);
+  /* Dark blues so white text and the pale-gold count both pass WCAG AAA (7:1+). */
+  background: linear-gradient(90deg, #134a71, #154e78);
   padding: 15px;
   border-radius: 10px;
   box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.15);
@@ -51,7 +52,7 @@
 .count-number {
   font-size: 2rem;
   font-weight: bold;
-  color: #ffd700;
+  color: #fff0a0; /* 7.6:1+ on the gradient; #ffd700 was 5.3–6.7:1 */
   margin-left: 10px;
 }
 

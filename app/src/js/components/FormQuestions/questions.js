@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, Link, useHistory } from 'react-router-dom';
 import { Button, Form, Container, Row, Col, FormGroup, FormControl, Alert, Spinner, Table, Modal } from 'react-bootstrap';
 import DatePicker from 'react-datepicker';
@@ -22,6 +22,12 @@ import { faQuestionCircle } from '@fortawesome/free-solid-svg-icons';
 import { OverlayTrigger, Tooltip } from 'react-bootstrap';
 import { faSpinner } from '@fortawesome/free-solid-svg-icons';
 import { controlIdCategoryMap } from '../../utils/upload-categories'
+
+// Help text comes from the database as HTML. Links with target="_blank" get a title saying they open a new tab
+// (WCAG F22); the link text, URL and behaviour are unchanged.
+const markNewTabLinks = (html) => (typeof html === 'string'
+  ? html.replace(/<a\b(?![^>]*\btitle=)([^>]*\btarget=["']?_blank["']?[^>]*)>/gi, '<a$1 title="Opens in a new tab">')
+  : html);
 
 
 const FileStatusHeader = () => (
@@ -145,6 +151,15 @@ const FormQuestions = ({
   const { id } = useParams();
   const dispatch = useDispatch();
   const textareaRef = useRef(null);
+  // Fit a textarea to its saved text when it first appears (replaces CSS field-sizing, which validators reject).
+  // Stable callback, so it runs on mount only; typing is still handled by resize() in onChange/onInput.
+  const fitTextareaOnMount = useCallback((el) => {
+    textareaRef.current = el;
+    if (el) {
+      el.style.height = 'auto';
+      el.style.height = `${el.scrollHeight}px`;
+    }
+  }, []);
   const history = useHistory();
   const logAction = (action) => {
     setLogs((prevLogs) => ({
@@ -1643,9 +1658,8 @@ const handleEnterKey = (event) => {
         <div className="sticky-navbar">
           <div className="button_bar">
             <div
-              align="left"
               className="left_button_bar"
-              style={{ display: readonly ? 'none' : 'block' }}
+              style={{ display: readonly ? 'none' : 'block', textAlign: 'left' }}
             >
               <Button
                 className={`button ${
@@ -1671,9 +1685,8 @@ const handleEnterKey = (event) => {
               </Button>
             </div>
             <div
-              align="right"
               className="right_button_bar"
-              style={{ display: readonly ? 'none' : 'block' }}
+              style={{ display: readonly ? 'none' : 'block', textAlign: 'right' }}
             >
               <Button
                 className="eui-btn--blue"
@@ -1682,7 +1695,6 @@ const handleEnterKey = (event) => {
                   logAction('Save and continue editing');
                   saveFile('continueEditing', false);
                 }}
-                aria-label="save button"
               >
                 {saveLabel}
               </Button>
@@ -1690,7 +1702,6 @@ const handleEnterKey = (event) => {
                 className="eui-btn--blue"
                 disabled={Object.keys(values).length === 0}
                 onClick={draftFile}
-                aria-label="draft button"
               >
                 {draftLabel}
               </Button>
@@ -1704,7 +1715,6 @@ const handleEnterKey = (event) => {
                       saveFile('draft', false);
                       cloneRequest();
                     }}
-                    aria-label="clone button"
                   >
                     {clone}
                   </Button>
@@ -1717,7 +1727,6 @@ const handleEnterKey = (event) => {
                       saveFile('draft', false);
                       cloneRequestByField();
                     }}
-                    aria-label="save button"
                   >
                     {cloneByField}
                   </Button>
@@ -1726,7 +1735,6 @@ const handleEnterKey = (event) => {
               <Button
                 className="eui-btn--green"
                 disabled={Object.keys(values).length === 0}
-                aria-label="submit button"
                 type="submit"
               >
                 {submitLabel}
@@ -1735,7 +1743,6 @@ const handleEnterKey = (event) => {
                 className="eui-btn--red"
                 disabled={!showCancelButton}
                 onClick={cancelForm}
-                aria-label="cancel button"
               >
                 {cancelLabel}
               </Button>
@@ -1819,7 +1826,6 @@ const handleEnterKey = (event) => {
                           type="hidden"
                           id={`question_${a_key}_${b_key}`}
                           style={{ display: question.required ? 'block' : 'none' }}
-                          aria-label="Question Required Message"
                         />
                         <h3
                           className="sub-section-heading"
@@ -1832,6 +1838,7 @@ const handleEnterKey = (event) => {
                           >
                             {question.text}
                           </span>
+                          {' '}
                           <span
                             className="col text-right section_required"
                             style={{ display: question.required ? 'inline' : 'none', marginLeft: '5px' }}
@@ -1845,7 +1852,7 @@ const handleEnterKey = (event) => {
                             display:
                               question.help !== 'undefined' && question.help !== 'true' ? 'block' : 'none',
                           }}
-                          dangerouslySetInnerHTML={{ __html: question.help }}
+                          dangerouslySetInnerHTML={{ __html: markNewTabLinks(question.help) }}
                         />
                         <div className="checkbox-group"
                           tabIndex="-1"
@@ -1945,13 +1952,12 @@ const handleEnterKey = (event) => {
                                   }
                                   onKeyDown={handleEnterKey}
                                 />
-                                <label
-                                  htmlFor={input.control_id}
-                                  style={{ marginLeft: '5px' }}
-                                >
+                                {/* The wrapping label already names the checkbox; a nested label is invalid HTML. */}
+                                <span style={{ marginLeft: '5px', display: 'inline-block' }}>
                                   {input.label}
-                                </label>
+                                </span>
                                 <span className="checkmark"></span>
+                                {' '}
                                 <span
                                   className="required"
                                   style={{
@@ -1993,7 +1999,7 @@ const handleEnterKey = (event) => {
                                             input.type !== 'table'
                                               ? 'block'
                                               : 'none',
-                                          fontSize: '15px',
+                                          fontSize: '16px',
                                         }}
                                         >
                                           {input.label}:
@@ -2216,7 +2222,7 @@ const handleEnterKey = (event) => {
                                         {input.type === 'textarea' && (
                                           <FormControl
                                             as="textarea"
-                                            ref={textareaRef}
+                                            ref={fitTextareaOnMount}
                                             className={`${
                                               isError(input)
                                                 ? 'form-textarea-error'
@@ -2282,7 +2288,7 @@ const handleEnterKey = (event) => {
                                                 ? 'required'
                                                 : ''
                                             }
-                                            style={{ overflow: 'hidden', fieldSizing: 'content' }}
+                                            style={{ overflow: 'hidden' }}
                                             onChange={(e) => {
                                               handleFieldChange(
                                                 input.control_id,
@@ -2459,13 +2465,17 @@ const handleEnterKey = (event) => {
                                           />
                                         )}
                                         {input.type === 'radio' && (
-                                          <div
+                                          <fieldset
                                             className={`radio-group ${
                                               isError(input)
                                                 ? 'radio-group-error'
                                                 : ''
                                             }`}
                                           >
+                                            {/* Names the group, so "Yes"/"No" are announced with their question (WCAG 2.4.6). */}
+                                            <legend className="visually-hidden">
+                                              {input.label || question.long_name}
+                                            </legend>
                                             {input.enums.map((option, o_key) => (
                                               <label
                                                 key={o_key}
@@ -2502,15 +2512,13 @@ const handleEnterKey = (event) => {
                                                   }
                                                   onKeyDown={handleEnterKey}
                                                 />
-                                                <label
-                                                  htmlFor={`${input.control_id}_${o_key}`}
-                                                  style={{ marginLeft: '5px' }}
-                                                >
+                                                <span style={{ marginLeft: '5px', display: 'inline-block' }}>
                                                   {option}
-                                                </label>
+                                                </span>
                                                 <span className="radio-item-checkmark"></span>
                                               </label>
                                             ))}
+                                            {' '}
                                             <span
                                               className="required"
                                               style={{
@@ -2521,7 +2529,7 @@ const handleEnterKey = (event) => {
                                             >
                                               required
                                             </span>
-                                          </div>
+                                          </fieldset>
                                         )}
 
                                         {input.type === 'bbox' && (
@@ -2733,7 +2741,7 @@ const handleEnterKey = (event) => {
                                                         style={{
                                                           width: `${percent}%`,
                                                           height: '100%',
-                                                          backgroundColor: percent > 0 ? '#206EA7' : '#fff',
+                                                          backgroundColor: percent > 0 ? '#1A5886' : '#fff',
                                                           transition: 'width 250ms ease-out',
                                                           display: 'flex',
                                                           alignItems: 'center',

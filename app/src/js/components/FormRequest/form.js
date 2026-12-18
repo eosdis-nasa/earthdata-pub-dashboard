@@ -303,7 +303,7 @@ class FormOverview extends React.Component {
             displayList.push (
               <li key={this.getRandom()} style={{ marginTop: '3px', marginBottom: '3px' }}>
                 <div key={this.getRandom()} style={{ width: '50%', display: 'inline-block', float: 'left' }}>Uploaded File:</div>
-                <div key={this.getRandom()}><a onClick={(e) => this.keyLookup(e, item.file_name)}>{item.file_name}</a></div>
+                <div key={this.getRandom()}><button type="button" className="link-button" style={{ background: 'none', border: 0, padding: 0, color: 'inherit', textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }} onClick={(e) => this.keyLookup(e, item.file_name)}>{item.file_name}</button></div>
               </li>
             )
         ))
@@ -553,7 +553,7 @@ class FormOverview extends React.Component {
             </ul>
           </div>
         </section>
-        <section className='page_section'>
+        <div className='page_section'>
           {this.state.clone
             ? <div className='flex__row reject-approve'>
                 <div className='flex__item--spacing'>
@@ -578,7 +578,7 @@ class FormOverview extends React.Component {
               ? <><ReviewStep /></>
               : null
             }
-        </section>
+        </div>
       </div>
     );
   }

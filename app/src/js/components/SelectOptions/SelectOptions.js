@@ -51,7 +51,7 @@ const ReviewerOption = ({ innerProps, data, isFocused }) => {
       onMouseLeave={() => setHovered(false)}
       style={{
         padding: '10px',
-        backgroundColor: isFocused ? '#206EA7' : 'white',
+        backgroundColor: isFocused ? '#1A5886' : 'white',
         color: isFocused ? 'white' : 'black',
         position: 'relative',
         cursor: 'pointer',

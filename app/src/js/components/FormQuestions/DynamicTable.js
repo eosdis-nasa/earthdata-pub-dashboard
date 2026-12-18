@@ -10,6 +10,13 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import React, { forwardRef, useState, useRef } from 'react';
 
+// Size a textarea to its text: at least its rows, growing as text is added.
+const fitToContent = (el) => {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = `${el.scrollHeight}px`;
+};
+
 // Wrap FontAwesomeIcon inside forwardRef
 const ForwardedFontAwesomeIcon = forwardRef((props, ref) => (
   <span ref={ref}>
@@ -488,7 +495,10 @@ const DynamicTable = ({
                   onChange={(e) =>
                     setFormData({ ...formData, data_prod_comments: e.target.value })
                   }
-                  style={{ fieldSizing: 'content'}}
+                  // Grow with the text (replaces CSS field-sizing, which validators reject).
+                  ref={fitToContent}
+                  onInput={(e) => fitToContent(e.target)}
+                  style={{ overflow: 'hidden' }}
                 />
               </Form.Group>
             </div>
@@ -562,6 +572,7 @@ const DynamicTable = ({
                       className="tableDynamic"
                       type="text"
                       name="data_product_name"
+                      aria-label={`Name of data product, row ${index + 1}`}
                       value={row.data_product_name || ''}
                       onChange={(e) =>
                         handleTableFieldChange(controlId, index, 'data_product_name', e.target.value)
@@ -574,6 +585,7 @@ const DynamicTable = ({
                       className="tableDynamic"
                       type="text"
                       name="data_prod_timeline"
+                      aria-label={`Data production timeline, row ${index + 1}`}
                       value={row.data_prod_timeline || ''}
                       onChange={(e) =>
                         handleTableFieldChange(controlId, index, 'data_prod_timeline', e.target.value)
@@ -586,6 +598,7 @@ const DynamicTable = ({
                       className="tableDynamic"
                       type="text"
                       name="data_prod_volume"
+                      aria-label={`Data product volume, row ${index + 1}`}
                       value={row.data_prod_volume || ''}
                       onChange={(e) =>
                         handleTableFieldChange(controlId, index, 'data_prod_volume', e.target.value)
@@ -598,6 +611,7 @@ const DynamicTable = ({
                       className="tableDynamic"
                       type="text"
                       name="instrument_collect_data"
+                      aria-label={`Instrument, row ${index + 1}`}
                       value={row.instrument_collect_data || ''}
                       onChange={(e) =>
                         handleTableFieldChange(controlId, index, 'instrument_collect_data', e.target.value)
@@ -733,6 +747,7 @@ const DynamicTable = ({
                     <Button
                       variant="secondary"
                       size="md"
+                      aria-label="Add row"
                       onClick={() =>
                         handleOpenModal(
                           Object.entries(fields).map(([key, label]) => ({ name: key, label }))
@@ -776,6 +791,7 @@ const DynamicTable = ({
                           <Button
                             variant="secondary"
                             size="sm"
+                            aria-label="Edit this row"
                             onClick={() =>
                               handleOpenModal(
                                 Object.entries(fields).map(([key, label]) => ({ name: key, label })),
@@ -796,6 +812,7 @@ const DynamicTable = ({
                           <Button
                             variant="secondary"
                             size="sm"
+                            aria-label="Delete this row"
                             onClick={() => removeRow(controlId, index)}
                             disabled={values[controlId].length === 1}
                             className="me-1"
@@ -867,6 +884,7 @@ const DynamicTable = ({
                   className='tableDynamic'
                   type="text"
                   name="firstName"
+                  aria-label={`First Name, row ${index + 1}`}
                   value={row.producer_first_name || ''}
                   onChange={(e) => handleTableFieldChange(controlId, index, 'producer_first_name', e.target.value)}
                   onKeyDown={handleEnterKey}
@@ -877,6 +895,7 @@ const DynamicTable = ({
                   className='tableDynamic'
                   type="text"
                   name="middleInitial"
+                  aria-label={`Middle Initial, row ${index + 1}`}
                   value={row.producer_middle_initial || ''}
                   onChange={(e) => handleTableFieldChange(controlId, index, 'producer_middle_initial', e.target.value)}
                   onKeyDown={handleEnterKey}
@@ -887,6 +906,7 @@ const DynamicTable = ({
                   className='tableDynamic'
                   type="text"
                   name="lastName"
+                  aria-label={`Last Name or Group, row ${index + 1}`}
                   value={row.producer_last_name_or_organization || ''}
                   onChange={(e) => handleTableFieldChange(controlId, index, 'producer_last_name_or_organization', e.target.value)}
                   onKeyDown={handleEnterKey}

@@ -9,7 +9,7 @@ const DataPublicationGuidelinesData = [
     content: (
       <>
          <div className="get-started">   
-            <h1 id="guidelines">Data Publication Guidelines</h1>
+            <h1>Data Publication Guidelines</h1>
          </div>
         <hr />
         <p>
@@ -82,10 +82,11 @@ const DataPublicationGuidelinesData = [
     ),
   },
   {
-    id: "Data Acceptance Guidelines",
+    id: "acceptance",
+    label: "Data Acceptance Guidelines",
     content: (
       <span className="bullet">
-        <h2 className="display-4" id="acceptance">
+        <h2 className="display-4">
           Data Acceptance Guidelines
         </h2>
         <hr />
@@ -110,10 +111,11 @@ const DataPublicationGuidelinesData = [
     ),
   },
   {
-    id: "The NASA DAACs",
+    id: "daacs",
+    label: "The NASA DAACs",
     content: (
       <span className="bullet">
-        <h2 className="display-4" id="daacs">The NASA DAACs</h2>
+        <h2 className="display-4">The NASA DAACs</h2>
         <hr />
         <p>
           The table below lists the DAACs and their primary scientific disciplines.
@@ -128,19 +130,19 @@ const DataPublicationGuidelinesData = [
           </thead>
           <tbody>
             <tr><td><a href="https://asf.alaska.edu/" className="ext" target="_blank" rel="noreferrer">Alaska Satellite Facility (ASF)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>SAR Products, Change Detection, Sea Ice, Polar Processes</td></tr>
-            <tr><td><a href="https://asdc.larc.nasa.gov/" className="ext" target="_blank" rel="noreferrer">Atmospheric Science Data Center (ASDC)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Radiation Budget, Clouds, Aerosols, Tropospheric Composition</td></tr>
+            <tr><td><a href="https://www.earthdata.nasa.gov/centers/asdc-daac" className="ext" target="_blank" rel="noreferrer">Atmospheric Science Data Center (ASDC)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Radiation Budget, Clouds, Aerosols, Tropospheric Composition</td></tr>
             <tr><td><a href="https://cddis.nasa.gov/" className="ext" target="_blank" rel="noreferrer">Crustal Dynamics Data Information System (CDDIS)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Space Geodesy, Solid Earth</td></tr>
             <tr><td><a href="https://www.earthdata.nasa.gov/centers/ghrc-daac" className="ext" target="_blank" rel="noreferrer">Global Hydrometeorology Resource Center (GHRC)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Lightning, Severe Weather Interactions, Atmospheric Convection, Hurricanes, Storm-induced Hazards</td></tr>
             <tr><td><a href="https://disc.gsfc.nasa.gov/" className="ext" target="_blank" rel="noreferrer">Goddard Earth Sciences Data and Information Services Center (GES DISC)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Global Precipitation, Solar Irradiance, Atmospheric Composition and Dynamics, Water and Energy</td></tr>
             <tr><td><a href="https://lpdaac.usgs.gov/" className="ext" target="_blank" rel="noreferrer">Land Processes DAAC (LPDAAC)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Land data products</td></tr>
             <tr><td><a href="https://ladsweb.modaps.eosdis.nasa.gov/" className="ext" target="_blank" rel="noreferrer">Level 1 and Atmosphere Archive and Distribution System (LAADS)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>MODIS (Moderate Resolution Imaging Spectrometer) Level 1 data (geolocation, L1A, and radiance L1B) and Atmosphere (Level 2 and Level 3)</td></tr>
             <tr><td><a href="https://nsidc.org/data/data-programs/nsidc-daac" className="ext" target="_blank" rel="noreferrer">National Snow and Ice Data Center DAAC (NSIDC DAAC)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Cryospheric Processes, Sea Ice, Snow, Ice Sheets, Frozen Ground, Glaciers, Soil Moisture</td></tr>
-            <tr><td><a href="https://daac.ornl.gov/" className="ext" target="_blank" rel="noreferrer">Oak Ridge National Laboratory (ORNL)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Biogeochemical Dynamics, Ecological Data, Environmental Processes</td></tr>
+            <tr><td><a href="https://www.earthdata.nasa.gov/centers/ornl-daac" className="ext" target="_blank" rel="noreferrer">Oak Ridge National Laboratory (ORNL)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Biogeochemical Dynamics, Ecological Data, Environmental Processes</td></tr>
             <tr><td><a href="https://oceancolor.gsfc.nasa.gov/" className="ext" target="_blank" rel="noreferrer">Ocean Biology DAAC (OB.DAAC)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Ocean Biology</td></tr>
-            <tr><td><a href="https://podaac.jpl.nasa.gov/" className="ext" target="_blank" rel="noreferrer">Physical Oceanography DAAC (PO.DAAC)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Gravity, Ocean Circulation, Ocean Heat Budget, Ocean Surface Topography, Ocean Temperature, Ocean Waves, Ocean Winds, Ocean Salinity, Surface Water</td></tr>
-            <tr><td><a href="https://sedac.ciesin.columbia.edu/" className="ext" target="_blank" rel="noreferrer">Socioeconomic Data and Application Data Center (SEDAC)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Synthesized Earth science and socio-economic data</td></tr>
+            <tr><td><a href="https://www.earthdata.nasa.gov/centers/po-daac" className="ext" target="_blank" rel="noreferrer">Physical Oceanography DAAC (PO.DAAC)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Gravity, Ocean Circulation, Ocean Heat Budget, Ocean Surface Topography, Ocean Temperature, Ocean Waves, Ocean Winds, Ocean Salinity, Surface Water</td></tr>
+            <tr><td><a href="https://www.earthdata.nasa.gov/news/data-from-sedac-available-again-earthdata-search" className="ext" target="_blank" rel="noreferrer">Socioeconomic Data and Application Data Center (SEDAC)<span className="visually-hidden"> (opens in a new window)</span></a></td><td>Synthesized Earth science and socioeconomic data</td></tr>
           </tbody>
-            <caption style={{ captionSide: "bottom", textAlign: "left", fontWeight: "500", paddingTop: "8px" }}>
+            <caption style={{ captionSide: "bottom", textAlign: "left", fontWeight: "500", fontSize: "1rem", paddingTop: "8px" }}>
                Table 1. NASA DAACs and Science Disciplines
             </caption>
         </table>
@@ -161,10 +163,11 @@ const DataPublicationGuidelinesData = [
     ),
   },
   {
-    id: "Preparing for Data Publication",
+    id: "preparation",
+    label: "Preparing for Data Publication",
     content: (
       <span className="bullet">
-        <h2 className="display-4" id="preparation">Preparing for Data Publication</h2>
+        <h2 className="display-4">Preparing for Data Publication</h2>
         <hr />
         <p>Before submitting a request through Earthdata Pub to publish your data, please:</p>
         <ul>
@@ -182,15 +185,16 @@ const DataPublicationGuidelinesData = [
     ),
   },
   {
-    id: "Data Accession Process",
+    id: "accession",
+    label: "Data Accession Process",
     content: (
       <span className="bullet">
-        <h2 className="display-4" id="accession">Data Accession Process</h2>
+        <h2 className="display-4">Data Accession Process</h2>
         <hr />
         <p>All data archived and distributed at DAACs must be formally approved by NASA and assigned to one or more DAACs. This process is called “Accession”.</p>
         <p>The NASA Data Accession process is initiated by submitting a Data Accession request in Earthdata Pub. Your request will be routed to NASA’s Earth Science Data and Information Systems project. An assessment of the following will be conducted:</p>
         <ul>
-          <li>The alignment of the data with NASA’s <a href="data_publication_guidelines#acceptance" className="ext" target="_blank" rel="noreferrer">Data Acceptance Guidelines<span className="visually-hidden"> (opens in a new window)</span></a></li>
+          <li>The alignment of the data with NASA’s <a href="/data_publication_guidelines#acceptance">Data Acceptance Guidelines</a></li>
           <li>The program(s) and funding source(s) under which the data were, or will be, created.</li>
         </ul>
         <p>
@@ -200,10 +204,11 @@ const DataPublicationGuidelinesData = [
     ),
   },
   {
-    id: "Data Evaluation Process",
+    id: "evaluation",
+    label: "Data Evaluation Process",
     content: (
       <span className="bullet">
-        <h2 className="display-4" id="evaluation">Data Evaluation Process</h2>
+        <h2 className="display-4">Data Evaluation Process</h2>
         <hr />
         <p>In some cases, additional evaluation of your Data Accession Request may be necessary. In such cases, you will be asked to submit a Data Evaluation Request, and a DAAC will be asked to conduct a review of your data. This evaluation will assess:</p>
         <ul>
@@ -216,10 +221,11 @@ const DataPublicationGuidelinesData = [
     ),
   },
   {
-    id: "Data Publication Process",
+    id: "publication",
+    label: "Data Publication Process",
     content: (
       <span className="bullet">
-        <h2 className="display-4" id="publication">Data Publication Process</h2>
+        <h2 className="display-4">Data Publication Process</h2>
         <hr />
         <p>
           The goal of the data publication process is to make your data Findable, Accessible, Interoperable, and Reusable (
@@ -231,7 +237,7 @@ const DataPublicationGuidelinesData = [
 The table below summarizes the typical activities performed during and after the publication of your data product, as well as your role and the role of the DAAC in these activities.
         </p>
         <div className="tip-box d-flex align-items-center p-2 mt-2 icon-div" style={{ backgroundColor: "#f8f9fa", borderRadius: "5px", width: "97%" }}>
-          <span className="icon_box"><img src={Note} alt="Tip" width="20" /></span>{" "}
+          <span className="icon_box"><img src={Note} alt="Tip" width="25" height="25" /></span>{" "}
           <span className="icon-text">
             Note: The activities you may be asked to perform could differ from what is shown here depending on the mission or project requirements, the data Level of Service, and DAAC-specific processes.
           </span>
@@ -240,13 +246,13 @@ The table below summarizes the typical activities performed during and after the
   <thead>
     <tr>
       <th id="role" rowSpan="2" scope="col">ROLE</th>
-      <th id="publication" colSpan="3" scope="colgroup">PUBLICATION</th>
+      <th id="publication-phase" colSpan="3" scope="colgroup">PUBLICATION</th>
       <th id="post" scope="col">POST-PUBLICATION</th>
     </tr>
     <tr>
-      <th id="review" headers="publication" scope="col">Review</th>
-      <th id="document" headers="publication" scope="col">Document &amp; Archive</th>
-      <th id="release" headers="publication" scope="col">Release</th>
+      <th id="review" headers="publication-phase" scope="col">Review</th>
+      <th id="document" headers="publication-phase" scope="col">Document &amp; Archive</th>
+      <th id="release" headers="publication-phase" scope="col">Release</th>
       <th id="support" headers="post" scope="col">Support &amp; Maintain</th>
     </tr>
   </thead>
@@ -347,7 +353,7 @@ The table below summarizes the typical activities performed during and after the
       </td>
     </tr>
   </tbody>
-  <caption style={{ captionSide: "bottom", textAlign: "left", fontWeight: "500", paddingTop: "8px" }}>
+  <caption style={{ captionSide: "bottom", textAlign: "left", fontWeight: "500", fontSize: "1rem", paddingTop: "8px" }}>
     Table 2. Summary of Data Publication Activities
   </caption>
 </table>

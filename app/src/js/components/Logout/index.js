@@ -8,19 +8,19 @@ const { basepath } = _config;
 export const Logout = () => {
   const dispatch = useDispatch();
 
+  const authPath = `${basepath}`.endsWith('/') ? `${basepath}auth` : `${basepath}/auth`;
+
   useLayoutEffect(() => {
-    let inside508 = false;
-    try {
-      inside508 = window.parent !== window && window.parent.__edpub508 === true;
-    } catch (e) {
-      inside508 = false;
-    }
-    if (inside508) return undefined;
     dispatch(deleteToken());
-    const authPath = `${basepath}`.endsWith('/') ? `${basepath}auth` : `${basepath}/auth`;
     window.location.assign(authPath);
     return undefined;
-  }, [dispatch]);
+  }, [dispatch, authPath]);
 
-  return null;
+  // Shown while the browser leaves the page, so the page is never empty (heading + a way out).
+  return (
+    <div className='page__component' role='status'>
+      <h1 className='heading--xlarge'>Signing out</h1>
+      <p>You are being signed out of Earthdata Pub. <a href={authPath}>Go to the sign-in page</a>.</p>
+    </div>
+  );
 };

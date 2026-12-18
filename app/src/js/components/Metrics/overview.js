@@ -33,7 +33,8 @@ const MetricOverview = ({ dispatch, match, daacs, workflows, requests, metrics, 
 
   useEffect(() => {
     setDaacOptions(daacOptionNames);
-    setWorkflowOptions(workflows.map(({ id, long_name }) => ({ value: id, label: long_name })));
+    const workflowList = Array.isArray(workflows) ? workflows : [];
+    setWorkflowOptions(workflowList.map(({ id, long_name }) => ({ value: id, label: long_name })));
     setMetricOptions(metricOptionNames);
     setStateOptions(stateOptionNames);
   }, [daacs, workflows, requests, metrics, states]);
@@ -196,7 +197,7 @@ const MetricOverview = ({ dispatch, match, daacs, workflows, requests, metrics, 
 
   const metricsWorkflow = data.map(item => ({
     ...item,
-    workflow_name: (workflows || []).find(workflow => workflow.id === item.workflow_id)?.long_name || "Unknown Workflow"
+    workflow_name: (Array.isArray(workflows) ? workflows : []).find(workflow => workflow.id === item.workflow_id)?.long_name || "Unknown Workflow"
   }));
 
   const metricsWorkflows = { ...metrics.list, data: metricsWorkflow };

@@ -35,8 +35,8 @@ const Header = () => {
     <>
       <nav className="header">
         <div className="logo-container">
-          <img src={Logo3} alt="NASA Logo" className="nasa-logo logo3" />
-          <img src={Logo2} alt="NASA Logo 2" className="nasa-logo logo2" />
+          <img src={Logo3} alt="NASA Logo" className="nasa-logo logo3" width="286" height="234" />
+          <img src={Logo2} alt="NASA Logo 2" className="nasa-logo logo2" width="286" height="234" />
           <span className="site-title">Earthdata Pub</span>
         </div>
 

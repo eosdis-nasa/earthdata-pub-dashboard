@@ -93,7 +93,7 @@
     padding: .65em 1.2em;
   }
 
-  &--white, &--white:visited {
+  &--white {
     color: $midnight-blue;
     background-color: $white;
 
@@ -103,14 +103,22 @@
     }
   }
 
-  &--clear, &--clear:visited {
+  &--white:visited {
+    color: $midnight-blue;
+  }
+
+  &--clear {
     color: $midnight-blue;
     background-color: unset;
     pointer-events: none;
     margin-top:-4px!important;
   }
 
-  &--green, &--green:visited {
+  &--clear:visited {
+    color: $midnight-blue;
+  }
+
+  &--green {
     background-color: $light-green;
 
     &:hover {
@@ -120,7 +128,7 @@
     }
   }
 
-  &--red, &--red:visited {
+  &--red {
     background-color: $error-red;
 
     &:hover {
@@ -129,7 +137,7 @@
     }
   }
 
-  &--primary, &--primary:visited {
+  &--primary {
     &:hover {
       background-color: $light-green;
       color: $white;
@@ -137,7 +145,7 @@
     }
   }
 
-  &--secondary, &--secondary:visited{
+  &--secondary {
     background-color: $dolphin-grey;
     &:hover {
       background-color: darken($dolphin-grey, 5%);

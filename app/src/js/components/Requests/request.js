@@ -23,7 +23,8 @@ import {
 import { RequestTypeTag } from '../../utils/request-type';
 import Table from '../SortableTable/SortableTable';
 import {
-  stepLookup
+  stepLookup,
+  getFormalName
 } from '../../utils/table-config/requests';
 import Loading from '../LoadingIndicator/loading-indicator';
 import Metadata from '../Table/Metadata';
@@ -75,12 +76,8 @@ class RequestOverview extends React.Component {
   }
 
   toProperCase(str) {
-    return str?.replace(
-      /\w\S*/g,
-      function (txt) {
-        return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
-      }
-    );
+    // Same labels as the requests table (keeps ESDIS, DAAC, ... in capitals).
+    return typeof str === 'string' ? getFormalName(str.toLowerCase()) : str;
   }
 
   setSteps(steps, current) {
@@ -241,12 +238,12 @@ class RequestOverview extends React.Component {
               isMulti={false} />
           </div>
           <br></br>
-          <section className='page__section save-section hidden'>
+          <div className='page__section save-section hidden'>
             <button className={'button button--submit button__animation--md button__arrow button__arrow--md button__animation button__arrow--white'}
               onClick={this.handleSubmit} aria-label="change workflow step">
               Save
             </button>
-          </section>
+          </div>
         </div>
       </>
     );
@@ -378,7 +375,7 @@ class RequestOverview extends React.Component {
       },
       {
         label: 'Initiator',
-        accessor: row => row?.initiator?.name && canViewUsers ? <Link to={`/users/id/${row.initiator.id}`} aria-label="View request creator">{row.initiator.name}</Link> : null
+        accessor: row => row?.initiator?.name && canViewUsers ? <Link to={`/users/id/${row.initiator.id}`}>{row.initiator.name}</Link> : null
       },
       {
         label: 'Request Name',
@@ -506,9 +503,9 @@ class RequestOverview extends React.Component {
                 }
               </div>
             </section>
-            <section className='page__section'>
+            <div className='page__section'>
               {workflowSave}
-            </section>
+            </div>
             {showTable
               ? <section className='page__section'>
                 <div className='heading__wrapper--border'>

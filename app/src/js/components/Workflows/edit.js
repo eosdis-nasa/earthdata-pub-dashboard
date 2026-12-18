@@ -1,6 +1,6 @@
 'use strict';
 import React from 'react';
-import AceEditor from 'react-ace';
+import AceEditor from '../AceEditor';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter, Link } from 'react-router-dom';
@@ -64,8 +64,14 @@ class Workflows extends React.Component {
 
   async handleSubmit () {
     const { dispatch, match: { params: { workflowId } } } = this.props;
-    const { flowData } = this.state;
-    const workflow_aceEditorData = JSON.parse(flowData) || JSON.parse(this.refName.current.editor.getValue());
+    const { flowData, view } = this.state;
+    const rawJson = view === 'json' && this.refName.current?.editor
+      ? this.refName.current.editor.getValue()
+      : flowData;
+    if (!rawJson) {
+      return;
+    }
+    const workflow_aceEditorData = JSON.parse(rawJson);
     this.setState({ data: workflow_aceEditorData });
     const payload = { ...workflow_aceEditorData };
 
@@ -103,7 +109,12 @@ class Workflows extends React.Component {
       }
     ];
   
-  const stepsList = this.props.steps?.list?.data || null;
+  const stepsList = Array.isArray(this.props.steps?.list?.data)
+    ? this.props.steps.list.data
+    : [];
+  const workflowList = Array.isArray(this.props.workflows?.list?.data)
+    ? this.props.workflows.list.data
+    : [];
     return (
             <div className='page__component'>
                 <div className='page__section page__section__controls'>
@@ -111,11 +122,11 @@ class Workflows extends React.Component {
                 </div>
                 <section className='page__section'>
                   <div className='heading__wrapper--border'>
-                    <h2 className='heading--medium heading--shared-content with-description'>{record.data ? 'Workflow Overview' : 'Add Workflow'}</h2>
+                    <h2 className='heading--medium heading--shared-content with-description'>{workflowId ? 'Workflow Overview' : 'Add Workflow'}</h2>
                   </div>
                 </section>
                 <div className='page__section'>
-                    { record.inflight}
+                    { record.inflight
                       ? <Loading />
                       : record.error
                         ? <ErrorReport report={record.error} />
@@ -128,7 +139,7 @@ class Workflows extends React.Component {
                                                 onClick={() => this.state.view !== 'flow' && this.setState({ view: 'flow' })}>Workflow Builder</button>
                                     </div>
                                     <div>
-                                    {this.state.view === 'json' ? this.renderJson((this.state.data ? this.state.data : record.data), this.refName):<Demo initialFlowData={record.data && record.data.steps? record.data:null} initialNodeOptions={stepsList} workflows={this.props.workflows.list.data} onSaveFlow={this.handleSaveFlow} workflowId ={workflowId}/>}
+                                    {this.state.view === 'json' ? this.renderJson((this.state.data ? this.state.data : record.data), this.refName):<Demo initialFlowData={record.data && record.data.steps? record.data:null} initialNodeOptions={stepsList} workflows={workflowList} onSaveFlow={this.handleSaveFlow} workflowId ={workflowId}/>}
                                     </div>
                                 </div>
                           : null

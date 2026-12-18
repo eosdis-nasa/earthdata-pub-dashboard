@@ -142,15 +142,16 @@ export const AddAttachmentButton = ({
       <button
           type="button"
           className="button button--attachment"
+          aria-label={uploadFlag ? 'Uploading attachment' : 'Add attachment'}
           onClick={clickFileTypeInput}
           disabled={uploadFlag}
           style={{
-              backgroundColor: '#158749',
+              backgroundColor: '#106637',
               color: 'white',
               padding: '8px'
           }}
       >
-          <FontAwesomeIcon icon={uploadFlag ? faSpinner : faPaperclip} spin={uploadFlag} />
+          <FontAwesomeIcon icon={uploadFlag ? faSpinner : faPaperclip} spin={uploadFlag} aria-hidden="true" />
       </button>
 
       {Object.keys(uploadProgress).length > 0 && (
@@ -199,7 +200,7 @@ export const AddAttachmentButton = ({
                               backgroundColor:
                                   phase === 'failed'
                                       ? '#dc3545'
-                                      : '#206EA7'
+                                      : '#1A5886'
                           }}
                         />
                     </div>
@@ -244,7 +245,7 @@ export const AddAttachmentButton = ({
       )}
 
       {uploadResults.success.length > 0 && (
-          <div style={{ marginTop: '10px', color: '#158749', fontSize: '13px' }}>
+          <div style={{ marginTop: '10px', color: '#106637', fontSize: '13px' }}>
               Uploaded: {uploadResults.success.join(', ')}
           </div>
       )} */}

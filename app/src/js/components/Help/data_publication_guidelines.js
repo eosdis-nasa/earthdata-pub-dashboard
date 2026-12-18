@@ -5,6 +5,7 @@ import chevronRight from "../../../assets/images/layout/chevron-right-icon.svg";
 import chevronLeft from "../../../assets/images/layout/chevron-left.svg";
 import DataPublicationGuidelinesData from "./data_publication_guideline_data";
 import ScrollToTop from '../FormQuestions/ScrollToTop';
+import { resolveSectionId } from "./section-hash";
 
 const DataPublicationGuidelines = () => {
   const [isHidden, setIsHidden] = useState(false);
@@ -35,8 +36,8 @@ const DataPublicationGuidelines = () => {
   // Scroll to section if there's a hash in the URL (including navigation from other pages)
   useEffect(() => {
     if (location.hash) {
-      const id = location.hash.replace("#", ""); // Get section id from hash
-      if (sectionRefs[id]) {
+      const id = resolveSectionId(location.hash, DataPublicationGuidelinesData); // accepts new slugs and old title hashes
+      if (id && sectionRefs[id]) {
         // Wait for the section to be rendered, then scroll
         const interval = setInterval(() => {
           if (sectionRefs[id]?.current) {
@@ -44,8 +45,7 @@ const DataPublicationGuidelines = () => {
             clearInterval(interval); // Clear the interval once the section is found
           }
         }, 100); // Retry every 100ms until the section is rendered
-      } else {
-        console.log("Section not found for hash:", id); // Debugging log
+        setTimeout(() => clearInterval(interval), 5000);
       }
     }
   }, [location]);
@@ -62,7 +62,7 @@ const DataPublicationGuidelines = () => {
               id="openButton"
               aria-label="Collapse sidebar"
             >
-              <img width="40px" src={chevronLeft} alt="" />
+              <img width="40" height="40" src={chevronLeft} alt="" />
             </button>
           )}
           <ul className="nav flex-column">
@@ -76,7 +76,7 @@ const DataPublicationGuidelines = () => {
                     scrollToSection(section.id);
                   }}
                 >
-                  {section.id.charAt(0).toUpperCase() + section.id.slice(1)}
+                  {section.label || section.id}
                 </a>
               </li>
             ))}
@@ -92,7 +92,7 @@ const DataPublicationGuidelines = () => {
           id="closeButton"
           aria-label="Expand sidebar"
         >
-          <img width="20px" src={chevronRight} alt="" />
+          <img width="20" height="34" src={chevronRight} alt="" />
         </button>
       )}
 

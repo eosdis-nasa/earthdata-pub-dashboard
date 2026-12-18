@@ -5,6 +5,15 @@ import chevronRight from "../../../assets/images/layout/chevron-right-icon.svg";
 import chevronLeft from "../../../assets/images/layout/chevron-left.svg";
 import GettingStartedData from "./getting_started_data";
 import ScrollToTop from '../FormQuestions/ScrollToTop';
+import { resolveSectionId } from "./section-hash";
+
+// Short hashes used in notification emails from the API (assigned-daac-codes template).
+const HASH_ALIASES = {
+  account: "create-an-earthdata-pub-account",
+  publication: "data-publication-request",
+  accession: "data-accession-request",
+  evaluation: "data-evaluation-request"
+};
 
 const GettingStarted = () => {
   const [isHidden, setIsHidden] = useState(false);
@@ -35,8 +44,8 @@ const GettingStarted = () => {
   // Scroll to section if there's a hash in the URL
   useEffect(() => {
     if (location.hash) {
-      const id = location.hash.replace("#", "");
-      if (sectionRefs[id]) {
+      const id = resolveSectionId(location.hash, GettingStartedData, HASH_ALIASES);
+      if (id && sectionRefs[id]) {
         const interval = setInterval(() => {
           if (sectionRefs[id]?.current) {
             scrollToSection(id);
@@ -60,7 +69,7 @@ const GettingStarted = () => {
               id="openButton"
               aria-label="Collapse sidebar"
             >
-              <img width="40px" src={chevronLeft} alt="" />
+              <img width="40" height="40" src={chevronLeft} alt="" />
             </button>
           )}
           <ul className="nav flex-column">
@@ -74,7 +83,7 @@ const GettingStarted = () => {
                     scrollToSection(section.id);
                   }}
                 >
-                  {section.id.charAt(0).toUpperCase() + section.id.slice(1)}
+                  {section.label || section.id}
                 </a>
               </li>
             ))}
@@ -90,7 +99,7 @@ const GettingStarted = () => {
           id="closeButton"
           aria-label="Expand sidebar"
         >
-          <img width="20px" src={chevronRight} alt="" />
+          <img width="20" height="34" src={chevronRight} alt="" />
         </button>
       )}
 

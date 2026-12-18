@@ -152,6 +152,13 @@ class AdditionalReviewQuestion extends React.Component {
       marginRight: '15px',
     };
 
+    const radioGroupStyles = {
+      border: 0,
+      margin: 0,
+      padding: 0,
+      minWidth: 0,
+    };
+
     return (
       <div className='page__component'>
         <div className='page__section page__section__controls'>
@@ -170,31 +177,33 @@ class AdditionalReviewQuestion extends React.Component {
           <div className="mt-3" style={infoSectionStyles}>
             <h3>Does this data require additional review by a DAAC?</h3>
           </div>
-          <div>
-            <label style={radioLabelStyles}>
-              <input type="radio" style={radioInputStyles} id="review_required_yes" onChange={() => this.setReviewState(true)} checked={this.state.requiresReview === true}/>
-              <label style={{ marginLeft: '5px', marginBottom: '0px', fontSize: '1em' }} htmlFor="review_required_yes">Yes</label>
-            </label>
-            <label style={radioLabelStyles}>
-              <input type="radio" style={radioInputStyles} id="review_required_no" onChange={() => this.setReviewState(false)} checked={this.state.requiresReview === false}/>
-              <label style={{ marginLeft: '5px', marginBottom: '0px', fontSize: '1em' }} htmlFor="review_required_no">No</label>
-            </label>
-          </div>
+          <fieldset style={radioGroupStyles}>
+            <legend className="visually-hidden">Does this data require additional review by a DAAC?</legend>
+            <div>
+              <label style={radioLabelStyles}>
+                <input type="radio" name="daac_additional_review" style={radioInputStyles} id="review_required_yes" onChange={() => this.setReviewState(true)} checked={this.state.requiresReview === true}/>
+                <span style={{ marginLeft: '5px', marginBottom: '0px', fontSize: '1em' }}>Yes</span>
+              </label>
+              <label style={radioLabelStyles}>
+                <input type="radio" name="daac_additional_review" style={radioInputStyles} id="review_required_no" onChange={() => this.setReviewState(false)} checked={this.state.requiresReview === false}/>
+                <span style={{ marginLeft: '5px', marginBottom: '0px', fontSize: '1em' }}>No</span>
+              </label>
+            </div>
+          </fieldset>
         </section>
         <br />
         <br />
-        <section className='page__section'>
-          {showTable && typeof requestId !== 'undefined'
-            ? <>
+        {showTable && typeof requestId !== 'undefined'
+          ? <section className='page__section'>
               <h2 className='heading--medium with-description heading__wrapper--border'>Request Forms</h2>
               <Table
                 data={requestForms}
                 dispatch={this.props.dispatch}
-                tableColumns={tableColumns} /></>
-            : null}
-        </section>
+                tableColumns={tableColumns} />
+            </section>
+          : null}
         {canReview && (
-        <section className='page__section'>
+        <div className='page__section'>
           <div className='flex__row reject-approve'>
             <div className='flex__item--spacing'>
               <button onClick={() => this.navigateBack()}
@@ -211,7 +220,7 @@ class AdditionalReviewQuestion extends React.Component {
               </button>
             </div>
           </div>
-        </section>
+        </div>
         )}
       </div>
     );

@@ -14,7 +14,7 @@ const Hero = () => {
           Get Started
         </button>
       </div>
-      <img src={mainLogo} alt="Background Globe" className="hero-globe" />
+      <img src={mainLogo} alt="Background Globe" className="hero-globe" width="1933" height="352" />
     </section>
   );
 };

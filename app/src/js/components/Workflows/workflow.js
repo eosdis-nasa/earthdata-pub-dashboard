@@ -1,6 +1,6 @@
 'use strict';
 import React from 'react';
-import AceEditor from 'react-ace';
+import AceEditor from '../AceEditor';
 import PropTypes from 'prop-types';
 import ReactFlow from 'reactflow';
 import 'reactflow/dist/style.css';
@@ -24,14 +24,16 @@ function onLoad (reactFlowInstance) {
 
 const getStepBreadcrumb = (steps) => {
   const breadcrumb = [];
+  const seen = new Set();
   let currentStep = 'init';
 
-  while (currentStep && steps[currentStep]) {
+  while (currentStep && steps && steps[currentStep] && !seen.has(currentStep)) {
+    seen.add(currentStep);
     breadcrumb.push(currentStep);
     currentStep = steps[currentStep].next_step_name;
   }
 
-  if (!breadcrumb.includes('close') && steps['close']) {
+  if (!breadcrumb.includes('close') && steps && steps.close) {
     breadcrumb.push('close');
   }
 
@@ -58,21 +60,19 @@ class Workflows extends React.Component {
   // Fetch submission count for a workflow (called on Edit click)
   async fetchWorkflowSubmissionCount(workflowId) {
     const { dispatch } = this.props;
+    let count = 0;
     try {
       const workflowCount = await dispatch(submissionsByWorkflowId(workflowId));
-      const count = workflowCount?.data?.submission_count;
-
-      this.setState({
-        workflowRequestCount: count,
-        showConfirmPopup: true
-      });
+      if (workflowCount?.data?.submission_count != null) {
+        count = workflowCount.data.submission_count;
+      }
     } catch (error) {
       console.error('Error fetching workflow count:', error);
-      this.setState({
-        workflowRequestCount: 0,
-        showConfirmPopup: false
-      });
     }
+    this.setState({
+      workflowRequestCount: count,
+      showConfirmPopup: true
+    });
   }
 
   async componentDidMount () {
@@ -163,7 +163,7 @@ class Workflows extends React.Component {
         <div className='page__component'>
       </div>
         <div className='page__section'>
-          {record.inflight}
+          {record.inflight
             ? <Loading />
             : record.error
               ? <ErrorReport report={record.error} />

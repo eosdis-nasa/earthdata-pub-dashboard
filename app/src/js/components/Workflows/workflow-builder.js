@@ -56,7 +56,7 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
       const buildNodes = () => {
         const generatedNodes = [];
         let currentStep = "init";
-        const initialFlowDataSteps = initialFlowData.steps;
+        const initialFlowDataSteps = initialFlowData.steps || {};
         while (currentStep && currentStep !== "close") {
           const currentNode = initialFlowDataSteps[currentStep];
           if (!currentNode) break;
@@ -70,13 +70,11 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
         }
 
         if (currentStep === "close") {
-          const closeNode = initialFlowDataSteps["close"];
-          if (closeNode) {
-            generatedNodes.push({
-              ...closeNode,
-              name: formatName("close"),
-            });
-          }
+          const closeNode = initialFlowDataSteps.close;
+          generatedNodes.push({
+            ...(closeNode || { step_id: "close", type: "close" }),
+            name: formatName("close"),
+          });
         }
 
         return generatedNodes;
@@ -92,10 +90,11 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
   }, [initialFlowData]);
 
   useEffect(() => {
+    const stepOptions = Array.isArray(initialNodeOptions) ? initialNodeOptions : [];
     const usedStepNames = nodes.map((node) =>
       node.name.toLowerCase().replace(/ /g, "_")
     );
-    const availableOptions = initialNodeOptions.filter(
+    const availableOptions = stepOptions.filter(
       (option) => !usedStepNames.includes(option.step_name)
     );
     setNodeOptions(availableOptions);
@@ -105,7 +104,8 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
     if (!selectedNodes.length || selectedNodeIndex === null) return;
   
     const newNodes = selectedNodes.map((selected) => {
-      const fullNodeDetails = initialNodeOptions.find(
+      const stepOptions = Array.isArray(initialNodeOptions) ? initialNodeOptions : [];
+      const fullNodeDetails = stepOptions.find(
         (option) => option.step_id === selected.step_id
       );
       return {
@@ -114,10 +114,11 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
       };
     });
   
-    const getConflictingSteps = (workflows, currentWorkflowId, stepList) => {
+    const getConflictingSteps = (workflowList, currentWorkflowId, stepList) => {
+      const list = Array.isArray(workflowList) ? workflowList : [];
       return stepList
         .filter(({ step_name }) =>
-          workflows.some(({ id, steps }) =>
+          list.some(({ id, steps }) =>
             id !== currentWorkflowId && steps?.hasOwnProperty(step_name)
           )
         )
@@ -157,7 +158,7 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
 
       const nodeData =
       initialFlowData?.steps?.[node.name.toLowerCase().replace(/ /g, "_")] ||
-        initialNodeOptions.find(
+        (Array.isArray(initialNodeOptions) ? initialNodeOptions : []).find(
           (option) =>
             option.step_name === node.name.toLowerCase().replace(/ /g, "_")
         ) ||
@@ -197,16 +198,18 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
     <div className="flow-container">
       { 
         <div className="metadata-form">
-          <label className='heading--small' htmlFor="Short Name">Short Name</label>
+          <label className='heading--small' htmlFor="workflow_short_name">Short Name</label>
             <input
+              id="workflow_short_name"
               type="text"
               value={metadata.short_name}
               onChange={(e) =>
                 setMetadata({ ...metadata, short_name: e.target.value })
               }
             />
-          <label className='heading--small'>Version </label>
+          <label className='heading--small' htmlFor="workflow_version">Version</label>
             <input
+              id="workflow_version"
               type="number"
               value={metadata.version}
               onChange={(e) =>
@@ -214,8 +217,9 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
               }
             />
          
-          <label className='heading--small'>Long Name</label>
+          <label className='heading--small' htmlFor="workflow_long_name">Long Name</label>
             <input
+              id="workflow_long_name"
               type="text"
               value={metadata.long_name}
               onChange={(e) =>
@@ -223,8 +227,9 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
               }
             />
           
-          <label className='heading--small'>Description</label>
+          <label className='heading--small' htmlFor="workflow_description">Description</label>
             <textarea
+              id="workflow_description"
               rows="6"
               cols="50"
               value={metadata.description}
@@ -245,14 +250,16 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
                 </div>
                 {node.type !== "init" && node.type !== "close" && (
                   <button
+                    type="button"
                     className="delete-button"
+                    aria-label={`Remove ${node.name}`}
                     onClick={() =>
                       setNodes((prev) =>
                         prev.filter((n) => n.step_id !== node.step_id)
                       )
                     }
                   >
-                  <FontAwesomeIcon icon={faTimes} size="1x"/>
+                  <FontAwesomeIcon icon={faTimes} size="1x" aria-hidden="true"/>
                   </button>
                 )}
               </div>
@@ -261,7 +268,9 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
               <div className="edge-container">
                 <div className="edge-line"></div>
                 <button
+                  type="button"
                   className="insert-button"
+                  aria-label={`Insert a step after ${node.name}`}
                   onClick={(e) => {
                     const rect = e.target.getBoundingClientRect();
                     setPopupPosition({
@@ -272,7 +281,7 @@ const Demo = ({ initialFlowData, initialNodeOptions, workflows, onSaveFlow, work
                     setSelectedNodeIndex(index + 1);
                   }}
                 >
-                <FontAwesomeIcon icon={faPlus} />
+                <FontAwesomeIcon icon={faPlus} aria-hidden="true" />
                 </button>
               </div>
             )}

@@ -101,7 +101,7 @@ export const RenderedNoteVisibility = ({ dispatch, note, conversationId, privile
                     </div>
                 ))
             ) : (
-                <div style={{ fontStyle: 'italic', color: '#777' }}>No viewers added</div>
+                <div style={{ fontStyle: 'italic', color: '#545454' }}>No viewers added</div>
             )}
             {canAddUser && (
                 <div style={{ marginTop: '6px' }}>
@@ -140,7 +140,7 @@ export const RenderedNoteVisibility = ({ dispatch, note, conversationId, privile
                     </div>
                 ))
             ) : (
-                <div style={{ fontStyle: 'italic', color: '#777' }}>No viewer roles added</div>
+                <div style={{ fontStyle: 'italic', color: '#545454' }}>No viewer roles added</div>
             )}
             {canAddUser && (
                 <div style={{ marginTop: '6px' }}>
