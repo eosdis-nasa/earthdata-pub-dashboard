@@ -30,6 +30,13 @@
     width: 200px;
   }
 }
+
+.filterGrid--pair {
+  grid-template-columns: max-content max-content;
+  justify-content: start;
+  column-gap: 1.25rem;
+  width: auto;
+}
 /**************************************************/
 
 /**************************************************
@@ -1288,9 +1295,15 @@ div#producerSelect.selectButton {
 }
 div#roleSelect.selectButton,
 div#groupSelect.selectButton {
+  position: relative;
   min-width: 188.5px;
-  z-index: unset!important;
+  z-index: 1;
   padding: 0;
+}
+
+div#roleSelect.selectButton:focus-within,
+div#groupSelect.selectButton:focus-within {
+  z-index: 20;
 }
 div.selectButton div {
   border-radius: 0.5em;

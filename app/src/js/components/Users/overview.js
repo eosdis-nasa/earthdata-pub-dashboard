@@ -116,7 +116,7 @@ const UsersOverview = ({ users, privileges, groups, roles }) => {
           filterIdx='name'
           filterPlaceholder='Search Users'
         >
-          <div className="filterGrid" style={{ padding: '1em 0' }}>
+          <div className="filterGrid filterGrid--pair" style={{ padding: '1em 0' }}>
             <label>Group
             <Select
               id="groupSelect"

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-const PAGE_SIZES = [5, 10, 20, 30, 40, 50];
+const PAGE_SIZES = [5, 10, 20, 30, 50];
 // With this many pages or fewer the footer already lists every page as a button.
 const PAGE_SELECT_MIN = 6;
 // Longer page lists are split into option groups of this size.
